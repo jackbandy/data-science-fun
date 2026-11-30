@@ -348,11 +348,11 @@
 ## Week 14, Day 1 (2026-11-23)
 
 * Project presentations
-	* 🔭1️⃣ Flock Group One
-	* 🏈 Football Group
-	* 🤖📝 "Ed with Ed ⚕️ AI"
-	* 🕸️ "Social Media and Society"
-	* ⚽️ Futbol Group
+	* [🔭1️⃣ Flock Group One](https://docs.google.com/presentation/d/1UQ4vq_D9fDpvULP757ykX_z5d0nVSwMlWXKKCrPZ5dM/edit?usp=sharing)
+	* [🏈 Football Group](https://docs.google.com/presentation/d/1BQ6c04vIz8kvf8V-i1GFFvS1VYf55w060CaeaFYvO34/edit?usp=sharing)
+	* [🤖📝 "Ed with Ed ⚕️ AI"](https://docs.google.com/presentation/d/10xQBWvhzxjKBS_2ZDSWoS0LaeswuJIra99nlnGCaoXM/edit?slide=id.p6#slide=id.p6)
+	* [🕸️ "Social Media and Society"](https://uic365-my.sharepoint.com/:p:/g/personal/kpate611_uic_edu/IQBhpFQVwNy3T4tGFGAjPDnZAX8G-leWOGrXYhjghRWUsHI?e=i9NCly)
+	* [⚽️ Futbol Group](https://docs.google.com/presentation/d/1kljcNDOBEdCEGTMX4iBF1-6L4J5Eklhl-4HgkLGG75U/edit?usp=sharing)
 
 ### Sources
 
@@ -366,8 +366,8 @@
 ## Week 15, Day 1 (2026-11-30)
 
 * Project presentations
-	* 🎣 "Phishing Phor Phun"
-	* 🎰 UFC Fight Analysis Group
+	* [🎣 "Phishing Phor Phun"](https://docs.google.com/presentation/d/1PQ4v0ka-EgRT7xdYx_o8dBskP67bb0j0U7VYje25Acg/edit?usp=sharing)
+	* [🎰 UFC Fight Analysis Group](https://docs.google.com/presentation/d/182SPB5pGHhIR8Kp58spXwTqTIz6iaTVC42FzkEsahXo/edit?usp=sharing)
 	* 🏥 "Socioeconomic Health Disparities"
 	* ⚖️ "Everybody Votes" (Comparing Democracies)
 	* 🚦 Chicago Traffic Analytics Group
