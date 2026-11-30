@@ -350,12 +350,13 @@
 * Project presentations
 	* [🔭1️⃣ Flock Group One](https://docs.google.com/presentation/d/1UQ4vq_D9fDpvULP757ykX_z5d0nVSwMlWXKKCrPZ5dM/edit?usp=sharing)
 	* [🏈 Football Group](https://docs.google.com/presentation/d/1BQ6c04vIz8kvf8V-i1GFFvS1VYf55w060CaeaFYvO34/edit?usp=sharing)
-	* [🤖📝 "Ed with Ed ⚕️ AI"](https://docs.google.com/presentation/d/10xQBWvhzxjKBS_2ZDSWoS0LaeswuJIra99nlnGCaoXM/edit?slide=id.p6#slide=id.p6)
+	* [🤖📝 "Ed with Ed c̄ AI"](https://docs.google.com/presentation/d/10xQBWvhzxjKBS_2ZDSWoS0LaeswuJIra99nlnGCaoXM/edit?slide=id.p6#slide=id.p6)
 	* [🕸️ "Social Media and Society"](https://uic365-my.sharepoint.com/:p:/g/personal/kpate611_uic_edu/IQBhpFQVwNy3T4tGFGAjPDnZAX8G-leWOGrXYhjghRWUsHI?e=i9NCly)
 	* [⚽️ Futbol Group](https://docs.google.com/presentation/d/1kljcNDOBEdCEGTMX4iBF1-6L4J5Eklhl-4HgkLGG75U/edit?usp=sharing)
 
 ### Sources
 
+* *The Art of Data Science*, [Section 9.1: Principles of Interpretation](https://bookdown.org/rdpeng/artofdatascience/principles-of-interpretation.html)
 * *The Art of Data Science*, [Chapter 10: Communication](https://bookdown.org/rdpeng/artofdatascience/chapter-communication.html)
 * *Ethics in Data Science* (course mini-book), [Chapter 5: Ethics in Reporting, Decision-Making, and Problem-Solving](/ethics-in-data-science/book/05-ethics-in-reporting-decisions-solutions.html)
 
@@ -374,8 +375,9 @@
 
 ### Sources
 
-* *The Art of Data Science*, [Chapter 9: Interpreting Your Results](https://bookdown.org/rdpeng/artofdatascience/chapter-interpretation.html)
-* *Data Science: A First Introduction*, [Chapter 11: Combining Code and Text with Jupyter](https://python.datasciencebook.ca/jupyter.html)
+* *The Art of Data Science*, [Section 9.1: Principles of Interpretation](https://bookdown.org/rdpeng/artofdatascience/principles-of-interpretation.html)
+* *The Art of Data Science*, [Chapter 10: Communication](https://bookdown.org/rdpeng/artofdatascience/chapter-communication.html)
+* *Ethics in Data Science* (course mini-book), [Chapter 5: Ethics in Reporting, Decision-Making, and Problem-Solving](/ethics-in-data-science/book/05-ethics-in-reporting-decisions-solutions.html)
 
 ## Week 15, Day 2 (2026-12-02)
 
@@ -390,3 +392,10 @@
 
 * *Learning Data Science*, [Chapter 1: The Data Science Lifecycle](https://learningds.org/ch/01/lifecycle_intro.html) (revisited)
 * *Ethics in Data Science* (course mini-book), [Chapter 6: Conclusion](/ethics-in-data-science/book/06-conclusions.html)
+
+## Finals Week, Day 1 (2026-12-07)
+
+* **Final exam, 9:00 to 10:00 am in Lecture Center C1**
+	* One reference sheet allowed: a single page of 8.5 x 11 inch paper, front and back
+* [Practice Final on PrairieLearn](https://us.prairielearn.com/pl/course_instance/216433): opens at 3:00 pm on Monday, November 30, is worth zero points, and you can take as many variants as you want
+* [Sample open-ended questions](/final-exam.html#sample-open-ended-questions)

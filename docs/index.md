@@ -32,15 +32,21 @@ extra_css:
   <tbody>
   {%- for week in weeks -%}
     {%- assign station = site.data.stations[week.name] -%}
-    {%- if station -%}
-      {%- assign dot = "Week " | append: week.name | append: ", " | append: station -%}
-    {%- else -%}
+    {%- assign weeknumber = week.name | plus: 0 | append: "" -%}
+    {%- if weeknumber == week.name -%}
       {%- assign dot = "Week " | append: week.name -%}
+      {%- assign dotclass = "schedule-week-dot" -%}
+    {%- else -%}
+      {%- assign dot = week.name -%}
+      {%- assign dotclass = "schedule-week-dot schedule-week-dot-named" -%}
+    {%- endif -%}
+    {%- if station -%}
+      {%- assign dot = dot | append: ", " | append: station -%}
     {%- endif -%}
     {%- for row in week.items %}
     <tr>
       {%- if forloop.first %}
-      <th scope="row" rowspan="{{ week.items | size }}"><span class="schedule-week-dot" data-label="{{ dot | escape }}" aria-label="{{ dot | escape }}" tabindex="0">{{ week.name | escape }}</span></th>
+      <th scope="row" rowspan="{{ week.items | size }}"><span class="{{ dotclass }}" data-label="{{ dot | escape }}" aria-label="{{ dot | escape }}" tabindex="0">{{ week.name | escape }}</span></th>
       {%- endif %}
       <td>{{ row["Class Day"] | escape }}<span class="schedule-day-date">({{ row["Date"] | date: "%b %-d" | replace: "Sep ", "Sept " }})</span></td>
       <td>{{ row["Topic"] | escape }}</td>

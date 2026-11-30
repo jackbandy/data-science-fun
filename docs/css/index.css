@@ -431,7 +431,7 @@ h1 a:hover {
   top: 50%;
 }
 
-.schedule-table tbody tr:nth-last-child(2) th::before {
+.schedule-table tbody tr:last-child th::before {
   bottom: 50%;
 }
 
@@ -451,6 +451,15 @@ h1 a:hover {
   font-weight: 900;
   line-height: 1;
   cursor: help;
+}
+
+.schedule-week-dot-named {
+  width: auto;
+  height: auto;
+  padding: 5px 4px;
+  border-radius: 12px;
+  font-size: 0.68rem;
+  line-height: 1.1;
 }
 
 #schedule-tooltip {
