@@ -15,7 +15,7 @@ is third-party artwork — the *data* has outside provenance, listed below.
 | Figures | Data | Source |
 | --- | --- | --- |
 | `two-categorical-*`, `box-by-category`, `violin-by-category`, `overlaid-*`, `three-univariate`, `conditioning-*`, `skew-*`, `overplot-*`, `smoothing-conditioned`, `color-*`, `histogram-area`, `uncertainty-intervals`, `correlation-matrix`, `scatterplot-matrix` | Cook County single-family home sales, 2025 | `datasets/cook-county-home-sales-2025` (Cook County Assessor's Office via the county open-data portal); see that dataset's README |
-| `context-*`, `stacked-area`, `unstacked-lines`, `log-lines`, `time-series-line`, `proportional-ink` | CTA annual boarding totals by mode, 1988– | `datasets/cta-ridership/Annual_Boarding_Totals_20260527.csv`, Chicago Data Portal |
+| `context-*`, `stacked-area`, `unstacked-lines`, `log-lines`, `time-series-line`, `proportional-ink`, `truncated-baseline-bars` | CTA annual boarding totals by mode, 1988– (the last figure: median 2019 weekday entries at two stops) | `datasets/cta-ridership/Annual_Boarding_Totals_20260527.csv`, `datasets/cta-ridership/Station_Entries_-_Daily_Totals_20261111.csv`, Chicago Data Portal |
 | `area-vs-length`, `geospatial-stations` | Median 2019 weekday station entries, grouped by `'L'` line | `datasets/cta-ridership` daily station entries joined to `datasets/chicago-l-stations` route flags |
 | `scale-two-axes`, `scale-one-axis`, `scale-percent` | Planned Parenthood cancer-screening and abortion service counts, 2006 and 2013 | The four numbers printed on the chart Rep. Jason Chaffetz displayed at the House Oversight Committee hearing of 29 September 2015, which reproduced a figure from an Americans United for Life report. Only the drawing changes between the three figures; the numbers do not. |
 | `kepler-linear`, `kepler-loglog` | Semi-major axis (AU) and orbital period (days) for six planets | Standard orbital elements, as printed on the reference slide; they agree with the IAU values to the digits shown |
@@ -29,6 +29,11 @@ is third-party artwork — the *data* has outside provenance, listed below.
   Bins and data are ours; the argument is theirs.
 * `proportional-ink` follows Carl Bergstrom and Jevin West, *Calling Bullshit*,
   [7.3 "The Principle of Proportional Ink"](https://www.callingbullshit.org/tools/tools_proportional_ink.html).
+* `truncated-baseline-bars` is the same argument on two bars instead of five:
+  UIC-Halsted's median 2019 weekday entries are 23% above Diversey's, and the
+  bars start at 5,000, so the drawn heights differ by 2.9 times. It is the
+  exhibit for the final exam practice page's misleading-axes question, not a
+  Week 5 slide.
 * `geospatial-stations` and `uncertainty-intervals` illustrate idioms from
   Claus O. Wilke, *Fundamentals of Data Visualization* (O'Reilly, 2019),
   [ch. 5](https://clauswilke.com/dataviz/directory-of-visualizations.html) and

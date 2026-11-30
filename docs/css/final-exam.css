@@ -1,0 +1,23 @@
+/* Final exam practice page.
+   The site styles its other tables per page (.schedule-table, .project-gallery);
+   this is the same hairline treatment for the spam filter's two-by-two table. */
+
+main.container table {
+  margin: 0.8em 0;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+main.container table th,
+main.container table td {
+  border: 1px solid #e5e5e5;
+  padding: 7px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+main.container table thead th {
+  background: #2e2e2e;
+  color: #fff;
+  font-weight: 800;
+}

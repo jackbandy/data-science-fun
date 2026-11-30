@@ -208,6 +208,22 @@ def entries_by_line() -> pl.DataFrame:
     return _cache["byline"]
 
 
+def weekday_2019(station: str) -> float:
+    """Median 2019 weekday entries at one station, the measure `entries_by_line` sums."""
+    if "weekday2019" not in _cache:
+        _cache["weekday2019"] = pl.read_csv(
+            DATASETS / "cta-ridership" / "Station_Entries_-_Daily_Totals_20261111.csv",
+            ignore_errors=True,
+        ).with_columns(
+            pl.col("rides").cast(pl.Utf8).str.replace_all(",", "").cast(pl.Int64)
+        ).filter(
+            pl.col("date").str.ends_with("2019") & (pl.col("daytype") == "W")
+        ).group_by("stationname").agg(
+            pl.col("rides").median().alias("rides"), pl.len().alias("n")
+        ).filter(pl.col("n") >= 200)
+    return float(_cache["weekday2019"].filter(pl.col("stationname") == station)["rides"][0])
+
+
 # --------------------------------------------------------------------------
 # Bivariate relationships
 # --------------------------------------------------------------------------
@@ -1871,6 +1887,36 @@ def proportional_ink():
 
     fig.subplots_adjust(wspace=0.26)
     fig.text(0.005, -0.03, "Data: CTA Annual Boarding Totals, Chicago Data Portal.",
+             fontsize=10.5, color=MUTED, ha="left")
+    return fig
+
+
+@figure("truncated-baseline-bars")
+def truncated_baseline_bars():
+    """A 23% gap drawn from 5,000 reads as a near-threefold gap.
+
+    The exhibit for the final exam's misleading-axes question: two stops, the
+    usual axis, then the same two bars starting at 5,000. Nothing but the
+    baseline changes, and the reader's comparison flips from "a bit busier" to
+    "three times as busy".
+    """
+    base = 5_000.0
+    names = ["Diversey", "UIC-Halsted"]
+    rides = np.array([weekday_2019(name) for name in names])
+
+    fig, ax = new_fig(height=560)
+    xs = np.arange(len(names))
+    ax.bar(xs, rides - base, bottom=base, width=0.5, color=[QUIET, ORANGE], zorder=3)
+    ax.set_xticks(xs)
+    ax.set_xticklabels(names, fontsize=14, color=INK)
+    top = np.ceil(rides.max() / 500) * 500 + 500
+    ax.set_ylim(base, top)
+    ax.set_yticks(np.arange(base, top + 1, 500))
+    ax.set_yticklabels([f"{v:,.0f}" for v in np.arange(base, top + 1, 500)])
+    tidy(ax, grid=None)
+    title(ax, "Median weekday entries, 2019", size=16)
+    fig.text(0.005, -0.02,
+             "Data: CTA 'L' station entries, Chicago Data Portal.",
              fontsize=10.5, color=MUTED, ha="left")
     return fig
 
