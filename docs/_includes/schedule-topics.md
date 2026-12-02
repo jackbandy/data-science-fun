@@ -369,9 +369,9 @@
 * Project presentations
 	* [🎣 "Phishing Phor Phun"](https://docs.google.com/presentation/d/1PQ4v0ka-EgRT7xdYx_o8dBskP67bb0j0U7VYje25Acg/edit?usp=sharing)
 	* [🎰 UFC Fight Analysis Group](https://docs.google.com/presentation/d/182SPB5pGHhIR8Kp58spXwTqTIz6iaTVC42FzkEsahXo/edit?usp=sharing)
-	* 🏥 "Socioeconomic Health Disparities"
-	* ⚖️ "Everybody Votes" (Comparing Democracies)
-	* 🚦 Chicago Traffic Analytics Group
+	* [🏥 "Socioeconomic Health Disparities"](https://docs.google.com/presentation/d/1uKaetue698CDKZ_fHDNoGamqygI1Cplk63z08pRQ9Qk/edit?usp=drivesdk)
+	* [⚖️ "Everybody Votes" (Comparing Democracies)](https://github.com/SaiKamalaksha/cs418-comparing-democracies/tree/main/Checkpoint%207%20-%20Presentation)
+	* [🚦 Chicago Traffic Analytics Group](https://docs.google.com/presentation/d/1vE51C3EO5r44cWcKZ2aoc4bjK0U-Vnlgm-gIRrs7mFk/)
 
 ### Sources
 
@@ -382,10 +382,10 @@
 ## Week 15, Day 2 (2026-12-02)
 
 * Project presentations
+	* 🏎️ F1 Group
 	* 💸 "Economic Trajectories" Group
 	* 🔭2️⃣ Flock Group Two
 	* 🏆 "Personal Exercise and Fitness Analytics"
-	* 🏎️ F1 Group
 	* 🪾 "Family Backgrounds and Outcomes"
 
 ### Sources
