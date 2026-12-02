@@ -5,6 +5,16 @@
 
 ---
 
+## Site footprint (December 2, 2026)
+
+The Pages artifact reached 940 MB (limit 1 GB) and the December 2 deploy timed out syncing it. Unused assets (~65 MB) moved to `photos/`, and JPGs over 2,400 px were resized in place with originals in `photos/` (~245 MB). Remaining options:
+
+- [ ] Shrink the slide PDFs: the 13 deck PDFs total ~285 MB locally (CI copies unmeasured). Compress them in the PDF export step (e.g. Ghostscript downsampling to 150 dpi), or move them to GitHub Release assets and link there. Re-measure first, since the JPG resize already shrinks them.
+- [ ] Convert the penguin GIFs to looping muted MP4: `docs/assets/penguins/` has ~81 MB of GIFs (`madagascar/dance-4.gif` is 10 MB at 400 px wide); likely ~70 MB saved. Each slide using one needs `<img>` changed to `<video autoplay loop muted playsinline>`.
+- [ ] Rasterize the dense scatterplot SVGs: `viz-basics/overplot-{solid,alpha,smooth}.svg` and `scatterplot-matrix.svg` are 2.5–2.7 MB each (one vector shape per point); PNG would be ~200 KB each, ~10 MB saved. Change their generator scripts to write PNG.
+- [ ] Move the remaining unreferenced assets (~15 MB) to `photos/`: `bayes-diagnostic/*.png`, `signals/all-signals.svg`, `lifecycle/business-cycle.png`, `lifecycle/belo-doing-data-science-lifecycle.png`, `reactions/{happy-then-sad-4x.jpg,thumbsup.png}`, `sele/parabaloid.jpg`, `pyramid/pyramide-guimar.jpg`, `datasaurus/datasaurus-dozen-v1.gif`, `branding/datasaurus-og-v1.gif`. Check `signals/` against `faq.md` and `syllabus/FA26_CS418_jxb.pdf` (deliberate archive copy) before moving.
+- [ ] Add `SOURCES.md` credits for images that have none: `pyramid/upside-down-pyramid-bratislava.jpg`, `subpixels/lcd-pixel-macro-2023-golden*.jpg`, `spotlight-tweets/figures/figure-*.jpg`.
+
 ## Slide spillover at 16:10 (October 22, 2026)
 
 Checked every slide of all 13 decks (1,018 slides) in headless Chrome at two 16:10 projector sizes, 1280×800 and 1920×1200, with all fragments shown, plus 1280×720 (16:9) as a baseline. Reveal scales the 1280×720 slide to fit and letterboxes it on 16:10, so **nothing spills only because of 16:10**: every problem below is also there at 16:9 unless noted. Most of the real ones are `.split` slides, which `autofit-after-body.html` skips on purpose (grid layout), so a long left column pushes the figure down and runs under the footer. Fix by trimming text, moving it to notes, or splitting the slide. The check scripts are in `sandbox/slide-spill-check/` (see its README); re-run them after edits. Hidden elements can cause false flags, so confirm a flag with `shoot.mjs` before editing.

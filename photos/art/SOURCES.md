@@ -1,0 +1,342 @@
+# Art Attribution and Licensing
+
+## Hanabusa Itchō (Public Domain)
+
+Itchō died in 1724. This 1888 woodblock print reproduction is a faithful photographic reproduction of a public-domain, two-dimensional work of art, so it carries no separate copyright.
+
+### Itchō Files
+
+1. **itcho_blind_monks_examining_elephant_1888.jpg**
+   - Title: Blind Monks Examining an Elephant (衆瞽探象之圖)
+   - Artist: Hanabusa Itchō (1652–1724)
+   - Date: 1888 woodblock print reproduction
+   - Dimensions: 4,030 × 2,920 pixels (3.1 MB)
+   - Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Blind_monks_examining_an_elephant.jpg)
+   - License: Public Domain
+
+---
+
+## Wassily Kandinsky (Public Domain)
+
+All Kandinsky works are in the public domain. Kandinsky died in 1944, and his works qualify for public domain protection (in most jurisdictions: life + 80 years or fewer).
+
+The idea to use Kandinsky's work came from Vicki Boykis's [*What are embeddings?*](https://github.com/veekaybee/what_are_embeddings/tree/main).
+
+### Kandinsky Files
+
+1. **kandinsky_composition_viii_1923.jpg**
+   - Title: Composition VIII
+   - Year: 1923
+   - Dimensions: 3,400 × 2,380 pixels
+   - Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wassily_Kandinsky_Composition_VIII.jpg)
+   - License: Public Domain
+   - Data Science Theme: Complex geometric relationships; useful for visualizing linear regression, classification boundaries, or model interactions
+
+2. **kandinsky_circles_in_circle_1923.jpg**
+   - Title: Circles in a Circle
+   - Year: 1923
+   - Dimensions: 1,074 × 1,074 pixels
+   - Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky,_1923_-_Circles_in_a_Circle.jpg)
+   - License: Public Domain
+   - Data Science Theme: Clustering, data organization, hierarchical relationships (Weeks 10-11)
+
+3. **kandinsky_composition_ix_1936.jpg**
+   - Title: Composition IX
+   - Year: 1936
+   - Dimensions: 6,093 × 3,551 pixels
+   - Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky,_1936_-_Composition_9.jpg)
+   - License: Public Domain
+   - Data Science Theme: Pattern recognition, hypothesis testing, statistical discovery (Weeks 7-8)
+
+4. **kandinsky_kleine_welten_1_1922.jpg**
+   - Title: Kleine Welten I (Small Worlds I) — Drypoint
+   - Year: 1922
+   - Dimensions: 2,048 × 2,621 pixels
+   - Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky,_1922_-_Kleine_Welten_I_(new_file).jpg)
+   - License: Public Domain
+   - Data Science Theme: Exploratory analysis, discovering hidden structure (Week 4)
+
+---
+
+## M.C. Escher — Early Works (Public Domain in US)
+
+Escher died in 1972. His works published outside the US prior to January 1, 1931 are in the public domain in the United States (confirmed by Wikipedia's file tagging). Note: these files are NOT cleared for use outside the US — they remain under copyright in the Netherlands until 2042 and should not be transferred to Wikimedia Commons. The iconic later works (tessellations, impossible objects, *Day and Night* 1938, *Circle Limit III* 1959, etc.) are still under US copyright until at least 2042.
+
+### Escher Early Work Files
+
+1. **escher_tower_of_babel_1928.jpg**
+   - Title: Tower of Babel
+   - Year: 1928
+   - Medium: Woodcut (62.1 × 38.6 cm); held at Nationalmuseum, Stockholm
+   - Dimensions: 3,203 × 5,000 pixels (4.72 MB)
+   - Source: [Wikipedia — File:Babel-escher.jpg](https://en.wikipedia.org/wiki/File:Babel-escher.jpg)
+   - License: Public Domain in the United States (first published outside the US prior to January 1, 1931)
+
+2. **escher_third_day_of_creation_1926.jpg**
+   - Title: The Third Day of the Creation (*I sei giorni della creazione*, no. 3)
+   - Year: 1926
+   - Medium: Woodcut (37.3 × 27.8 cm image); part of a six-print Creation series
+   - Dimensions: 1,520 × 2,000 pixels (1.6 MB)
+   - Source: [Arthive](https://arthive.com/escher/works/200298~Third_day_of_creation) (NGA collection reference: [54088](https://www.nga.gov/collection/art-object-page.54088.html))
+   - License: Public Domain in the United States (first published outside the US prior to January 1, 1931)
+
+3. **escher_dolphins_1923.jpg**
+   - Title: Dolphins (Dolphins in Phosphorescent Sea)
+   - Year: 1923
+   - Medium: Woodcut
+   - Dimensions: 3,398 × 2,000 pixels (1.0 MB)
+   - Source: [Wikipedia — File:Escher, Dolphins.jpg](https://en.wikipedia.org/wiki/File:Escher,_Dolphins.jpg)
+   - License: Public Domain in the United States (first published outside the US prior to January 1, 1931)
+
+---
+
+## Escher-like Tessellations (Creative Commons)
+
+These are mathematical tessellations inspired by M.C. Escher's style, created digitally.
+
+### Escher-like Files
+
+1. **tiling_1.png**
+   - Title: Escher like tiling (Fractal visualization)
+   - Description: A mathematical tessellation based on a [Julia set](https://en.wikipedia.org/wiki/Julia_set), creating repeating patterns similar to M.C. Escher's work. Julia sets are fractals generated by iterating complex numbers.
+   - Dimensions: 2,000 × 2,000 pixels (803 KB)
+   - Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Escher_like_tiling.png)
+   - License: Creative Commons Attribution-ShareAlike 4.0 International
+   - Data Science Theme: Fractals, self-similarity, recursive patterns (Weeks 5-6, 10)
+
+2. **tiling_basilica_julia.png**
+   - Title: Escher like tiling — Basilica Julia set
+   - Description: The [Basilica Julia set](https://en.wikipedia.org/wiki/Julia_set#Examples) is generated from the quadratic polynomial f(z) = z² - z, creating a distinctive pattern with two main lobes. Named for its resemblance to a basilica, it demonstrates how different parameters produce radically different fractal structures.
+   - Dimensions: 2,000 × 2,000 pixels (567 KB)
+   - Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Escher_like_tiling_Basilica_Julia_set.png)
+   - License: Creative Commons Attribution-ShareAlike 4.0 International
+   - Data Science Theme: Complex mathematical patterns, boundary detection (Weeks 8-10)
+
+3. **tiling_douady_rabbit_julia.png**
+   - Title: Escher like tiling — Fat Douady rabbit Julia set
+   - Description: The [Douady rabbit](https://en.wikipedia.org/wiki/Julia_set#Examples) is a Julia set with a rabbit-like shape, named after mathematician Adrien Douady. The "fat" version shows the full filled set with thick connecting filaments, illustrating how [iterative processes](https://en.wikipedia.org/wiki/Iteration) create intricate self-similar boundaries from simple mathematical rules.
+   - Dimensions: 2,000 × 2,000 pixels (646 KB)
+   - Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Escher_like_tiling_Fat_Douady_rabbit_Julia_set.png)
+   - License: Creative Commons Attribution-ShareAlike 4.0 International
+   - Data Science Theme: Iterative refinement, parameter exploration, manifold geometry (Week 10)
+
+---
+
+## Pieter Bruegel the Elder (Public Domain)
+
+Bruegel died in 1569; his works are in the public domain worldwide.
+
+### Bruegel Files
+
+1. **bruegel_tower_of_babel_1563.jpg**
+   - Title: The Tower of Babel (Vienna version)
+   - Year: c. 1563
+   - Medium: Oil on panel (114 × 155 cm); held at Kunsthistorisches Museum, Vienna
+   - Dimensions: 3840 × 2810 pixels (3.7 MB; thumbnail of Google Art Project scan)
+   - Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_(Vienna)_-_Google_Art_Project_-_edited.jpg)
+   - License: Public Domain (CC PDM 1.0)
+
+---
+
+## Endre Rozsda (Creative Commons)
+
+Rozsda died in 1999. This work was released under CC BY-SA 4.0 by the rights holder, confirmed by the Wikimedia Foundation via OTRS.
+
+### Rozsda Files
+
+1. **rozsda_tower_of_babel_1958.jpg**
+   - Title: La tour de Babel (The Tower of Babel)
+   - Year: 1958
+   - Dimensions: 3618 × 2925 pixels (11.7 MB)
+   - Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Endre_Rozsda_-_La_tour_de_Babel_(1958).jpg)
+   - License: Creative Commons Attribution-Share Alike 4.0 International (CC BY-SA 4.0)
+
+---
+
+## Claude Monet (Public Domain)
+
+Monet died in 1926; his works are in the public domain worldwide.
+
+### Monet Files
+
+1. **monet_rouen_cathedral_1894.jpg**
+   - Title: Rouen Cathedral, West Facade, Sunlight
+   - Year: 1894
+   - Medium: Oil on canvas; held at National Gallery of Art, Washington, D.C.
+   - Dimensions: 1578 × 2395 pixels (1.1 MB)
+   - Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Rouen_Cathedral,_West_Facade,_Sunlight.jpg)
+   - License: Public Domain (CC PDM 1.0)
+
+---
+
+## Richard Pococke (Public Domain)
+
+Pococke died in 1765; this engraving was first published in 1743/1745 and is in the public domain worldwide.
+
+### Pococke Files
+
+1. **pococke_great_pyramid_section_1743.jpg**
+   - Title: A Section of the Great Pyramid, and a View of the Head of the Sphynx
+   - Year: 1743 (published 1743–1745)
+   - Medium: Engraving; from *A Description of the East, and some other Countries* (London: W. Bowyer, 1743–1745)
+   - Dimensions: 1005 × 1500 pixels
+   - Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_Section_of_the_Great_Pyramid,_and_a_View_of_the_Head_of_the_Sphynx_-_Pococke_Richard_-_1743.jpg)
+   - License: Public Domain (CC PDM 1.0)
+
+---
+
+## Emilio García (Creative Commons)
+
+### Market / Bazaar Files
+
+1. **mahane_yehuda_market_2018.jpg**
+   - Title: Mahane Yehuda (I)
+   - Year: 2018 (August 10)
+   - Medium: Photograph (Fujifilm X-T1, 35mm, f/1)
+   - Subject: Mahane Yehuda Market, Jerusalem (31°47′5.28″N 35°12′46.08″E)
+   - Dimensions: 3840 × 2560 pixels (thumbnail from original 4879 × 3253 px, 2.0 MB)
+   - Photographer: Emilio García (from Parla, Spain)
+   - Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mahane_Yehuda_(I)_(45298221191).jpg)
+   - License: Creative Commons Attribution-ShareAlike 2.0 Generic (CC BY-SA 2.0)
+
+---
+
+## Paul Gauguin (Public Domain)
+
+Gauguin died in 1903; his works are in the public domain worldwide.
+
+### Gauguin Files
+
+1. **gauguin_where_do_we_come_from.jpg**
+   - Title: Where Do We Come From? What Are We? Where Are We Going? (*D'où venons-nous? Que sommes-nous? Où allons-nous?*)
+   - Year: 1897–1898
+   - Medium: Oil on canvas (139.1 × 374.6 cm); held at Museum of Fine Arts, Boston (accession 36.270)
+   - Local file: 1,600 × 600 pixels (reduced from original)
+   - Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Paul_Gauguin_-_D%27ou_venons-nous.jpg) (original 3,090 × 1,175 pixels)
+   - License: Public Domain (CC PDM 1.0)
+
+---
+
+## Alexander Calder — Flamingo (Creative Commons)
+
+Flamingo (1973–1974) is a 53-foot painted steel stabile by Alexander Calder, installed at Federal Plaza, Chicago. The sculpture itself is believed to be in the public domain (published in 1974 without the required copyright notice). The photographs below are individually licensed under Creative Commons.
+
+### Calder Mobile Files
+
+1. **calder_untitled_mobile_1976.jpg**
+   - Title: Untitled (the large mobile in the East Building atrium)
+   - Year: 1976
+   - Medium: Aluminum honeycomb, tubing, and paint; 910 × 2,316 cm (76 feet wide, 920 lbs)
+   - Location: National Gallery of Art, East Building atrium, Washington, D.C. (Gift of the Collectors Committee, 1977.76.1)
+   - Dimensions: 3,008 × 2,000 pixels (3.4 MB)
+   - Photographer: Rob Young (UK), via Flickr
+   - Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:National_Gallery_of_Art_-_East_Building_(5945994409).jpg)
+   - License: Creative Commons Attribution 2.0 Generic (CC BY 2.0)
+   - Note: Calder's last major work, completed weeks before his death; his largest mobile.
+
+2. **calder_four_elements_1961.jpg**
+   - Title: The Four Elements (*De fyra elementen*)
+   - Year: 1961
+   - Medium: Painted sheet metal, motor; approximately 9 m (30 feet) high
+   - Location: Moderna Museet sculpture park, Stockholm, Sweden
+   - Dimensions: 4,424 × 3,053 pixels (763 KB)
+   - Photographer: Frankie Fouganthin (FrankieF), February 19, 2015
+   - Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Four_Elements_(Alexander_Calder)_at_Moderna_Museet_in_Stockholm.jpg)
+   - License: Creative Commons Attribution-Share Alike 4.0 International (CC BY-SA 4.0)
+   - Note: One of Calder's few motorized mobiles; commissioned for Moderna Museet's 1958 opening.
+
+3. **calder_carmen_1974.jpg**
+   - Title: Carmen
+   - Year: 1974
+   - Medium: Painted sheet metal and wire (mobile)
+   - Location: Patio del Edificio Sabatini, Museo Nacional Centro de Arte Reina Sofía, Madrid, Spain
+   - Dimensions: 3,738 × 3,438 pixels (8.5 MB)
+   - Photographer: Francesco Bini (Sailko), February 21, 2022
+   - Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alexander_calder,_carmen,_1974,_01.jpg)
+   - License: Creative Commons Attribution-Share Alike 4.0 International (CC BY-SA 4.0)
+   - Note: One of Calder's last large outdoor mobiles; installed in the museum's open courtyard.
+
+### Calder Flamingo Files
+
+1. **calder_flamingo_staub.jpg**
+   - Photographer: David K. Staub (uploaded as DS1953)
+   - Dimensions: 1,513 × 1,541 pixels (264 KB)
+   - Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Calder-flamingo.jpg)
+   - License: Creative Commons Attribution-Share Alike 2.5 Generic (CC BY-SA 2.5)
+
+2. **calder_flamingo_lund.jpg**
+   - Photographer: Ken Lund, Reno, Nevada, USA
+   - Dimensions: 3,000 × 4,000 pixels (2.41 MB)
+   - Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Flamingo,_Federal_Plaza,_Kluczynski_Federal_Building,_Chicago,_Illinois_(9179411899).jpg)
+   - License: Creative Commons Attribution-Share Alike 2.0 Generic (CC BY-SA 2.0)
+
+3. **calder_flamingo_desjardins.jpg**
+   - Photographer: Vincent Desjardins (endymion120)
+   - Dimensions: 4,368 × 2,912 pixels (12.45 MB)
+   - Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Chicago_(ILL)_Alexander_Calder,_%22Flamingo%22,_1974._Acier._(4826653538).jpg)
+   - License: Creative Commons Attribution 2.0 Generic (CC BY 2.0)
+
+---
+
+## René Magritte (Public Domain in US)
+
+Magritte died in 1967. This work was first published in 1929; US copyright rules place all works published before 1930 in the public domain in the United States as of January 1, 2025. Note: the work remains under copyright in Belgium and the EU (life + 70 years) until 2037, so this file is not cleared for reuse outside the US.
+
+### Magritte Files
+
+1. **magritte_treachery_of_images_1929.webp**
+   - Title: The Treachery of Images (This is Not a Pipe) (*La trahison des images [Ceci n'est pas une pipe]*)
+   - Year: 1929
+   - Medium: Oil on canvas; held at Los Angeles County Museum of Art (LACMA)
+   - Dimensions: 2560 × 1918 pixels (135 KB)
+   - Source: [LACMA Collections](https://collections.lacma.org/object/31931)
+   - License: Public Domain in the United States (published before 1930); still under copyright in Belgium/EU until 2037
+
+---
+
+## Royal Belgian Football Association / adidas (Copyrighted — used under fair use)
+
+Unlike the other works in this folder, this file is a **copyrighted commercial photograph**, not public domain. It is included here for editorial/commentary purposes in a non-commercial course slide deck, discussing the jersey's design as a direct homage to Magritte's *The Treachery of Images*. It should not be reused outside that context without separate permission.
+
+### Jersey Files
+
+1. **belgium_2026_away_jersey_collar_tag.jpg**
+   - Subject: Belgium national team 2026 World Cup away jersey, collar detail reading "Ceci n'est pas un maillot" ("This is not a jersey")
+   - Designer: adidas, in collaboration with the Royal Belgian Football Association
+   - Dimensions: 1820 × 1125 pixels (golden-ratio crop, center-cropped from the original 2000 × 1125; 194 KB)
+   - Source: [Hyperallergic, "Belgium's Magritte-Inspired Soccer Jersey Mirrors a Surreal World Cup"](https://hyperallergic.com/belgiums-magritte-inspired-soccer-jersey-mirrors-a-surreal-world-cup/)
+   - License: Copyrighted (adidas / Royal Belgian FA); used here under fair use for non-commercial educational commentary
+
+---
+
+## Cheryl Warrick (Copyrighted — used under fair use)
+
+Warrick (b. 1956) is a living artist, and this work is licensed for prints through Wild Apple, so it is **not** public domain or openly licensed. The file is the largest copy the print seller serves publicly (900 px wide), included for illustration and commentary in a non-commercial course slide deck. It should not be reused outside that context without separate permission.
+
+### Warrick Files
+
+1. **warrick_mid_century_ii.jpg**
+   - Title: Mid Century II (also listed as "Mid Century Colorful Circles")
+   - Artist: Cheryl Warrick
+   - Dimensions: 900 × 602 pixels (179 KB)
+   - Source: [Wild Apple Prints](https://wildappleprints.com/featured/mid-century-ii-cheryl-warrick.html) (image file: `images.imagerenderer.com/images/artworkimages/mediumlarge/2/mid-century-ii-cheryl-warrick.jpg`)
+   - License: Copyrighted (Cheryl Warrick / Wild Apple); used here under fair use for non-commercial educational purposes
+
+2. **warrick_mid_century_ii_large.jpg**
+   - Title: Mid Century II
+   - Artist: Cheryl Warrick
+   - Dimensions: 1187 × 794 pixels
+   - Source: [Overstock, iCanvas "Mid Century II" by Cheryl Warrick Canvas Print](https://www.overstock.com/Home-Garden/iCanvas-Mid-Century-II-by-Cheryl-Warrick-Canvas-Print/15124330/product.html) (product photo `ak1.ostkcdn.com/images/products/is/images/direct/7252383ee6698987b81f2403f9b0817a8895ba5c/…`, 1500 × 1500)
+   - Processing: the product photo shows the canvas at an angle; the front face was perspective-corrected to a flat rectangle at the artwork's 3:2 ratio. Because the canvas is gallery-wrapped, roughly 5% of each edge (including the signature, bottom right) is cut off; use the 900 px file above when the full composition matters.
+   - License: Copyrighted (Cheryl Warrick / Wild Apple); used here under fair use for non-commercial educational purposes
+
+---
+
+## Usage Notes
+
+- **Kandinsky**: All files are in the public domain and may be freely reused, modified, and distributed without restriction.
+- **Escher-like Tessellations**: These files are licensed under CC-BY-SA 4.0. When reusing these images, you must:
+  - Give credit to the original creator
+  - Link to the license
+  - Indicate if changes were made
+  - Apply the same license to any derivative works
