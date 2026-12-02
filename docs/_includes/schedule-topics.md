@@ -382,11 +382,11 @@
 ## Week 15, Day 2 (2026-12-02)
 
 * Project presentations
-	* 🏎️ F1 Group
-	* 💸 "Economic Trajectories" Group
-	* 🔭2️⃣ Flock Group Two
-	* 🏆 "Personal Exercise and Fitness Analytics"
-	* 🪾 "Family Backgrounds and Outcomes"
+	* [🏎️ F1 Group](https://docs.google.com/presentation/d/1Ky-mSxeTkzouPoSQAueCtRdG56BH8QsLKSLZM3SPTIE/edit?usp=sharing)
+	* [💸 "Economic Trajectories" Group](https://docs.google.com/presentation/d/1lSfzsq5_l0yB3kE5CA6Qu0qcGplcZIi4bysq-Rypzew/edit?usp=sharing)
+	* [🔭2️⃣ Flock Group Two](https://onedrive.live.com/:p:/g/personal/405ba8c73517990e/IQBgJRwfW7NeToJV00XJRVOVAe74eAkwfZo7ZeiObuMbBBg?rtime=CNXsYBNL30g&redeem=aHR0cHM6Ly8xZHJ2Lm1zL3AvYy80MDViYThjNzM1MTc5OTBlL0lRQmdKUndmVzdOZVRvSlYwMFhKUlZPVkFlNzRlQWt3ZlpvN1plaU9idU1iQkJnP2U9NDpVZ3pGSkMmc2hhcmluZ3YyPXRydWUmZnJvbVNoYXJlPXRydWUmYXQ9OQ)
+	* [🏆 "Personal Exercise and Fitness Analytics"](https://docs.google.com/presentation/d/1UeONcRfIME1A-71VrokaOpvuAwKCQoS8O4ZrQVqZ_h4/edit?usp=sharing)
+	* [🪾 "Family Backgrounds and Outcomes"](https://canva.link/30c4g1xkm7uvcvf)
 
 ### Sources
 
