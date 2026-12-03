@@ -3,7 +3,7 @@ summary: Tell the story in one page for a general audience
 topic: Storytelling
 due: Friday, December 11 (end of finals week)
 ai_policy: yellow-over-red
-draft: true
+draft: false
 ---
 
 # Checkpoint Six: Public-Facing Report
