@@ -5,7 +5,10 @@
      Keep the two in sync. -->
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
-<link rel="author" type="text/plain" href="/humans.txt">
+<!-- Not "/humans.txt": Quarto reads a leading "/" as this book project's root
+     and rewrites it to "./humans.txt", which 404s. The chapters all render
+     to book/*.html, two levels below the site root. -->
+<link rel="author" type="text/plain" href="../../humans.txt">
 <!-- Privacy/security half, mirroring docs/_includes/crawler-policy.html. Quarto
      writes inline <script> blocks into every chapter, so script-src keeps
      'unsafe-inline' here even where the hand-written pages no longer need it.
