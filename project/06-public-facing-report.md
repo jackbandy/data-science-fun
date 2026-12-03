@@ -23,9 +23,9 @@ I will take off points for generic filler text (vague claims, padded sentences, 
 Work in the same GitHub repository as the previous checkpoints.
 
 1. **Frame the problem for a lay reader.** From the UChicago rubric: "you want the link between the high-level problem and your work to be obvious to the reader."
-2. **Translate.** Try to keep the specific numbers, but say what they mean. "Riders waited about 4 minutes longer on weekends (out of a typical 12-minute wait)" is better than both "weekend wait times were significantly elevated (p < 0.01)" and "weekends were worse." Leave out names of methods and tools ("we used a random forest in scikit-learn"), unless the reader truly needs them to understand a finding. If a term needs a definition, consider whether you need the term at all.
-3. **Choose two or three visuals that carry the story.** Most of these can (and should) be revised versions of the figures from your narrative analysis. Each figure should have a title that states its point, readable labels, and at least one sentence in the text that explains it. Avoid what UChicago calls "low information figures": plots with little variation, plots that show something everyone already knows, or exploratory plots without explanation.
-4. **Revise, and get a second reader.** Read the report aloud. Then give it to someone outside the class and ask them to tell you, in their own words, what you found. If they can't, revise. The [Hemingway app](https://hemingwayapp.com/) (free in the browser) flags hard-to-read sentences, which can be a helpful tool.
+2. **Translate.** Try to keep the specific numbers, just be sure to say what they mean. "Riders waited about 4 minutes longer on weekends (out of a typical 12-minute wait)" is good, "weekend wait times were significantly elevated (p < 0.01)" is too technical for this checkpoint, and "weekends were worse" is too vague.
+3. **Choose two or three visuals that carry the story.** Most of these can (and should) be revised versions of the figures from your narrative analysis or presentation. Try to avoid what UChicago calls "low information figures": plots with little variation, plots that show something everyone already knows, or exploratory plots without explanation.
+4. **Revise.** Try reading the report aloud, or giving it to someone outside the class and making sure they can understand it.
 
 ### Requirements
 
