@@ -407,7 +407,7 @@ A little table
 - `auto-animate` on a single slide will do nothing
 - needs back-to-back slides
 - **Give matched elements a `data-id`.**
-- Reveal will auto-matche text by content and images by `src`
+- Reveal will auto-match text by content and images by `src`
 - an explicit `data-id` wins and keeps a figure connected
 :::
 

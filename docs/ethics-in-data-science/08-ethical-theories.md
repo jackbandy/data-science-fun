@@ -2,7 +2,7 @@
 
 **[← Back to Course Homepage](../../index.html)**
 
-⬜ *Chapter Status: early development. Crrently just an outline.*
+⬜ *Chapter Status: early development. Currently just an outline.*
 
 A thorough introduction to ethical theory is outside the scope of this book. For data scientists, computer scientists, and others seeking such an introduction, I suggest @burton_computing_2023.
 
@@ -36,7 +36,7 @@ TK
 
 ### Care Ethics
 
-Care ethics is a theory of morality focused on concepts of caring: "attentiveness, responsibility, nurturance, compassion, [and] meeting others' needs" [@tronto_moral_1993]. The theory begins from the observation that all humans need care, particularly as we all begin our lives as "helpless children" [@baier1987need], and that that "human progress and flourishing hinge fundamentally on the care that those needing it receive" [@held2006ethics].
+Care ethics is a theory of morality focused on concepts of caring: "attentiveness, responsibility, nurturance, compassion, [and] meeting others' needs" [@tronto_moral_1993]. The theory begins from the observation that all humans need care, particularly as we all begin our lives as "helpless children" [@baier1987need], and that "human progress and flourishing hinge fundamentally on the care that those needing it receive" [@held2006ethics].
 
 Given its emphasis on interdependence and affect, some authors refer to ethics of care as "relational ethics" or "ethics of love." @sanderstaudt_care_2011 also observes that "care ethics, feminine ethics, and feminist ethics are often treated as synonymous." Consistent with the pluralistic nature of feminism more broadly, care ethics is just one branch of feminist ethics [@norlock_feminist_2025; @mackay_feminism_2019], and it traces its origins to the work of psychologist Carol Gilligan.
 

@@ -243,7 +243,7 @@ Study to reproduce: [Did Taylor Swift kill a bunch of people?](https://statmodel
 
 Pudding article - [Words used to teach English Language Learners](https://pudding.cool/2026/07/essential-words/)
 
-Data journlism - [Taller men more likely to be married?](https://www.economist.com/graphic-detail/2026/06/19/the-deceptive-rise-of-the-short-king)
+Data journalism - [Taller men more likely to be married?](https://www.economist.com/graphic-detail/2026/06/19/the-deceptive-rise-of-the-short-king)
 
 John Tukey 1962, [The Future of Data Analysis](https://www.jstor.org/stable/2237638)
 

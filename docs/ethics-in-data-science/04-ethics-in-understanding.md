@@ -110,7 +110,7 @@ TK
 
 ### Causes and confounds
 
-Attempts to understand the world, perhaps moreso than attempts understanding the data, often lead to questions of *causation.* [Chapter 1](01-working-toward-wisdom.md) noted that the frequentist/Bayesian debate has largely been subsumed by the question of causal inference [@mcelreath_statistical_rethinking_2020]. That is, many scientists have converged around wanting to answer questions of the form, "what can we expect to happen as a result of a given intervention?"
+Attempts to understand the world, perhaps more so than attempts to understand the data, often lead to questions of *causation.* [Chapter 1](01-working-toward-wisdom.md) noted that the frequentist/Bayesian debate has largely been subsumed by the question of causal inference [@mcelreath_statistical_rethinking_2020]. That is, many scientists have converged around wanting to answer questions of the form, "what can we expect to happen as a result of a given intervention?"
 
 Causal modeling offers helpful methods for addressing questions of causality. It offers standards for structural modeling via causal graphs (specifically, directed acyclic graphs, or DAGs) [@sep-causal-models], however, it also opens up additional cans of worms for those who truly want to understand; namely, what does it actually mean for one thing to "cause" another thing? Here are some common complications in causal analysis:
 

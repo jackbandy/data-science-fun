@@ -108,7 +108,7 @@ Indirect questions also depend on who posed them - they are subjective. For inst
 
 To assess the Quality of different questions, it is also helpful to recognize presuppositions. A *presupposition* can be defined as a background claim that must be true in order for the question to have a meaningful or correct answer. If someone denies that background claim (i.e. the presupposition), they are correcting the question itself, and it may not be possible to answer the original question.
 
-As an introductory example, consider the question "Who was the the Roman emperor in 2020?" It presupposes that the Roman Empire was active in 2020, and that an emperor was in place. Neither presupposition is true, so the question has no meaningful answer.
+As an introductory example, consider the question "Who was the Roman emperor in 2020?" It presupposes that the Roman Empire was active in 2020, and that an emperor was in place. Neither presupposition is true, so the question has no meaningful answer.
 
 Below are some examples of presuppositions associated with example questions, drawn from the Stanford Encyclopedia of Philosophy [@sep-questions].
 
