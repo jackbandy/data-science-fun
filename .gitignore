@@ -105,6 +105,7 @@ docs/exercises/
 # Same reasoning as the coding exercises above. Only the generated .md pages are
 # ignored -- docs/project/index.html is the hand-written index and IS committed.
 docs/project/*.md
+!docs/project/README.md
 
 # Wrangler's local state for the AI-usage counter: account id, deploy metadata,
 # and (after `wrangler dev`) a local copy of the KV data. Machine-specific, and

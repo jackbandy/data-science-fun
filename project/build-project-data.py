@@ -67,7 +67,8 @@ def main():
 
     PAGES_DIR.mkdir(parents=True, exist_ok=True)
     for stale in PAGES_DIR.glob("*.md"):
-        stale.unlink()
+        if stale.name != "README.md":
+            stale.unlink()
 
     built = 0
     for source in sources:

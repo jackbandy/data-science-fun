@@ -75,6 +75,9 @@ exclude:
   # Obscure Films source notes (the published page is index.html; the README
   # stays source-only, same reason as the assets notes above).
   - obscure-films/*.md
+  # docs/project/README.md is a maintainer note, not a page. Only the README:
+  # the other project/*.md files are the generated checkpoint pages.
+  - project/README.md
   # Build-time only, and all of it was being served. The figure scripts under
   # assets/ generate images ahead of a build, the slide helpers run in CI, and
   # Quarto inlines shared/includes/*.html at render time -- nothing here is
