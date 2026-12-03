@@ -1,14 +1,17 @@
 name: Repo checks
 
-# Three quick checks that don't need the site to be built. They run in
-# parallel and finish in well under a minute.
+# Quick checks that don't need the site to be built, in two jobs:
+#
+#   checks           lint plus the duplicate-file count. Read-only, runs on
+#                    every push to main and every pull request. One job rather
+#                    than one per check because each takes seconds and most of
+#                    a job's time is starting the runner.
+#   generated-files  pull requests only. Repairs drift in docs/slides/index.html
+#                    and pushes the fix back to the branch, so it needs write
+#                    access -- which is why it stays a job of its own.
 #
 # None of these are required checks, so they show up as a red X but don't
 # block merging. See .github/workflows/deploy-pages.yml for the build.
-#
-# generated-files is the exception to "check": on a pull request it repairs the
-# drift it finds and pushes the result, so most of the time it never goes red
-# at all. The others only report.
 
 on:
   push:
@@ -27,28 +30,30 @@ jobs:
   # GitHub's web editor (CONTRIBUTING.md says prose fixes need no local setup),
   # where a git hook cannot run, so CI is the only place that catch can happen.
   #
-  # On a push to main there is no branch to fix up, so it stays a plain check:
-  # red means something reached main without passing through either this job or
-  # the .githooks/pre-commit hook.
+  # It does not run on pushes to main. There is no branch to fix up there, and
+  # the deployed site never depends on the committed copy: deploy-pages.yml
+  # regenerates index.html at build time. Direct commits are covered by the
+  # .githooks/pre-commit hook instead.
   generated-files:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    # Only this job writes; lint and duplicate-assets stay read-only.
+    # Only this job writes; the checks job stays read-only.
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # A pull_request build checks out a detached merge commit, which
-          # cannot be pushed back. Take the PR's own branch instead. The
-          # fallbacks are what a push to main already checks out.
-          ref: ${{ github.event.pull_request.head.ref || github.ref }}
-          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          # cannot be pushed back. Take the PR's own branch instead.
+          ref: ${{ github.event.pull_request.head.ref }}
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
 
       - name: Re-run the slide index generator
         run: python3 docs/slides/shared/sync_slide_index.py docs/slides
 
+      # A push made with GITHUB_TOKEN deliberately does not start another
+      # workflow run, so this cannot set off a loop.
       - name: Push the result back to the pull request
-        if: github.event_name == 'pull_request'
         run: |
           if git diff --quiet -- docs/slides/index.html; then
             echo "index.html already matches the generator output."
@@ -78,23 +83,7 @@ jobs:
           echo ""
           echo "Pushed. Pull before you make further changes to this branch."
 
-      # A push made with GITHUB_TOKEN deliberately does not start another
-      # workflow run, so nothing re-runs this job in a loop above.
-      - name: Check the result matches what's committed
-        if: github.event_name != 'pull_request'
-        run: |
-          if ! git diff --exit-code -- docs/slides/index.html; then
-            echo ""
-            echo "docs/slides/index.html is out of date."
-            echo "The diff above is what sync_slide_index.py would change."
-            echo ""
-            echo "Fix it by running this and committing the result:"
-            echo "  python3 docs/slides/shared/sync_slide_index.py docs/slides"
-            exit 1
-          fi
-          echo "index.html matches the generator output."
-
-  lint:
+  checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -115,9 +104,13 @@ jobs:
       - name: Check Python scripts
         run: ruff check --select=E9,F63,F7,F82 --exclude=sandbox .
 
+      # The checks are independent, so `!cancelled()` on the rest lets each one
+      # report even when an earlier one fails, as they did as separate jobs.
+      #
       # shellcheck comes preinstalled on GitHub's Ubuntu runners.
       # sandbox/ is scratch work, so it is not worth gating on.
       - name: Check shell scripts
+        if: ${{ !cancelled() }}
         run: |
           scripts=$(git ls-files '*.sh' | grep -v '^sandbox/')
           echo "Checking:"; echo "$scripts"
@@ -126,14 +119,10 @@ jobs:
           # shellcheck disable=SC2086
           shellcheck --severity=error $scripts
 
-  # Flags files under docs/ that are byte-for-byte copies of each other.
-  # Duplicates make the repo bigger and make it unclear which copy is the real
-  # one when you go to update an image.
-  duplicate-assets:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
+      # Flags files under docs/ that are byte-for-byte copies of each other.
+      # Duplicates make the repo bigger and make it unclear which copy is the
+      # real one when you go to update an image.
+      #
       # Known sets of duplicates left in docs/, all deliberate:
       #   - lifecycle-steps/ds-lifecycle-step5.svg and lifecycle/
       #     ds-lifecycle-v5.svg, the same final frame emitted by two generators
@@ -151,6 +140,7 @@ jobs:
       # Note that the run will keep suggesting a lower number while the count
       # sits under it -- that suggestion is advisory, not a failure.
       - name: Check for new duplicate files
+        if: ${{ !cancelled() }}
         env:
           BASELINE: 5
         run: |

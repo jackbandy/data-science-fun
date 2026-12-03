@@ -155,11 +155,11 @@ I'm trying to avoid Google Slides, and the current markdown-based slide workflow
 - Slides use SVGs and other vector formats whenever possible.
 - More complicated than Google Slides? Yes. Worth it for freedom, portability, accessibility, etc.? For now, yes, I think...
 - `deploy-pages.yml` renders the decks on every push (cache output and re-render only changed sources)
-- Each compiled deck produces an HTML file, a `_files/` support directory (CSS, JavaScript, other assets), and usually a PDF: HTML is required, PDF export is best-effort (non-blocking)
+- Each compiled deck produces an HTML file, a `_files/` support directory (CSS, JavaScript, other assets), and usually a PDF: HTML is required, PDF export is best-effort (non-blocking) and runs only in the Thursday scheduled build or a manual run, so a deck edited midweek keeps last week's PDF until then
 - Jupyter-engine decks keep their executed notebook as `docs/slides/weekN.ipynb` - makes it easy to download and run the code
 	- **knitr**-engine decks (R + Python combos like Week 5) can't produce a notebook, so they link their `weekN.qmd` source instead
 	- The Python Yard bundles these notebooks too. A chunk marked `#| tags: [slides-only]` needs plotnine or seaborn (which Pyodide doesn't ship), or a result from a chunk that does; `docs/yard/slides_only.py` turns it into a text cell in the Yard's copy, and the downloadable notebook keeps it as code. Weeks 2, 4, 6, 8, and 11 have these, as a stopgap.
-- `shared/sync_slide_index.py` owns four regions of `docs/slides/index.html`, and pulls each from a different source. **Nothing it writes should ever be hand-edited** — `repo-checks.yml` re-runs the script and fails the build on any drift.
+- `shared/sync_slide_index.py` owns four regions of `docs/slides/index.html`, and pulls each from a different source. **Nothing it writes should ever be hand-edited** — the deploy regenerates them at build time, and on a pull request `repo-checks.yml` re-runs the script and pushes any fix back to the branch.
 	- **the topic bullets** ← the deck's own `{.section-header}` headings, one bullet each, deep-linked to that slide (add `.no-index` to a header to leave it off the list)
 	- **the "More:" bullet** ← the PDF, plus a notebook link if one exists, else the deck source
 	- **the parenthetical after each "Week N Slide Deck" title, and the Topics column of the slide-count table** ← `docs/_data/schedule.csv`, *not* the deck. This catches people out: to reword a deck's parenthetical you edit the CSV's `Topic` cells, and a stale `index.html` will look like the script is inventing changes when it is really just propagating a CSV edit you already made.

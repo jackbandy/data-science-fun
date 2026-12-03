@@ -65,7 +65,7 @@ A few important conventions:
 - Link any issue your PR resolves so it closes on merge.
 - Contributions are licensed the same way as the rest of the repo: MIT for code, CC BY-NC-SA 4.0 for everything else (see the License section of the [README](README.md#license)).
 
-The checks in `.github/workflows/repo-checks.yml` run on every PR: the slide index generator must match what's committed, Python and shell scripts must pass a lint for real errors, and no new duplicate files under `docs/`. These are currently non-blocking, but please look at the output.
+The checks in `.github/workflows/repo-checks.yml` run on every PR: if the slide index is out of date, CI regenerates it and pushes the fix to your branch; Python and shell scripts must pass a lint for real errors, and no new duplicate files under `docs/`. These are currently non-blocking, but please look at the output.
 
 The slide index one repairs itself rather than just complaining: if your branch is out of step, CI regenerates `docs/slides/index.html` and pushes that commit to your branch, so **pull before you push again**. On a pull request from a fork the token is read-only and it can't do that, so there it fails with the command to run yourself.
 

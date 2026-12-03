@@ -8,8 +8,9 @@
 # Parts of index.html -- the per-deck bullets and the slide-count table -- are
 # written by sync_slide_index.py from the week*.qmd decks and schedule.csv.
 # Editing a deck changes what the generator would produce, so forgetting to
-# re-run it leaves the committed file behind and turns the generated-files
-# check in repo-checks.yml red. Rather than block the commit, this regenerates
+# re-run it leaves the committed file behind. repo-checks.yml only repairs
+# that on pull requests, so for direct commits to main this hook is the only
+# guard. Rather than block the commit, this regenerates
 # the file and stages it, which is the fix you would have applied by hand.
 #
 # Note this reads the working tree, not the index, so a partial commit (staged

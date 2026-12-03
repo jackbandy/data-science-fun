@@ -26,7 +26,7 @@ cd docs/slides
 uv venv --python 3.12 .venv
 uv pip sync --python .venv shared/requirements.lock
 QUARTO_PYTHON="$PWD/.venv/bin/python3" quarto render week3.qmd --to revealjs
-python3 shared/sync_slide_index.py .                    # required, or repo-checks.yml fails on index drift
+python3 shared/sync_slide_index.py .                    # required (the pre-commit hook and PR checks run it too)
 ```
 
 Most render failures (`Unable to locate an installed version of Python`, `Jupyter kernel not found`, `ModuleNotFoundError` for `polars`/`seaborn`/`plotnine`/`pymc`) mean Quarto picked the wrong interpreter — set `QUARTO_PYTHON` as above, or just use the build script.

@@ -25,6 +25,9 @@ on:
   # even in a week with no site edits. Thursdays at 12:00 UTC, an hour after
   # link-check-external.yml, so the counts and the rot report describe the
   # same set of links.
+  #
+  # This is also the only run (with workflow_dispatch) that exports slide
+  # PDFs; see "List slide PDFs to export" below.
   schedule:
     - cron: "0 12 * * 4"
   workflow_dispatch:
@@ -174,43 +177,27 @@ jobs:
             slides-v2-
             slides-
 
-      # Exporting all 13 decks takes ~2.5 minutes, so only the decks that need a PDF get one. Two things put a deck on that list:
+      # Slide PDFs are exported once a week (see "List slide PDFs to export"), so they get a cache of their own, written only by that weekly run. Every other run restores the newest one and deploys those PDFs as they are, which means a deck edited midweek keeps last Thursday's PDF until the next weekly run.
       #
-      #   1. Its source changed on this push (steps.changed.outputs.render_slides).
-      #   2. It has no PDF on disk. The cache above carries PDFs between runs, but a cold cache, a restore-keys partial hit, or a cache written by a PR run (where PDF export is skipped) all leave some or all of them missing. Checking the filesystem covers every one of those without having to reason about which happened.
+      # This must come after the slides cache restore. That cache still lists week*.pdf in its paths (dropping it would change the cache version and force a cold re-render of every deck), so it can bring back older PDFs; restoring this one second overwrites them with the weekly set. The run_id key is new every week, so the save below always writes, and restore-keys picks the most recent.
+      - name: Restore slide PDF cache
+        if: github.event_name != 'pull_request'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: docs/slides/week*.pdf
+          key: slide-pdfs-${{ github.run_id }}
+          restore-keys: slide-pdfs-
+
+      # Exporting every deck takes ~3 minutes, more than the rest of a typical build put together, so it only happens on the Thursday schedule and on manual runs (Actions tab → Deploy GitHub Pages → Run workflow), which is also how to refresh a PDF sooner. Those runs export every deck rather than only changed ones, because a week's worth of edits is not visible from a single run's diff.
       #
-      # This runs before Quarto, Node, and Chromium are set up so each of them can be skipped when the list is empty. An empty list means every PDF is already present and current, so the export is skipped outright — RENDER_SLIDES="" would mean "all decks" to the build script, which is the opposite of what we want here. Skipped on PRs, which leaves the list empty there too.
+      # This runs before Quarto, Node, and Chromium are set up so each of them can be skipped when the list is empty, as it is on every other run.
       - name: List slide PDFs to export
         id: pdfs
-        if: github.event_name != 'pull_request'
-        env:
-          CHANGED_SLIDES: ${{ steps.changed.outputs.render_slides }}
-          SLIDES_CACHE_HIT: ${{ steps.slides-cache.outputs.cache-hit }}
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
           cd docs/slides
-
-          # An empty CHANGED_SLIDES is ambiguous on its own: the detect step writes it both for "a shared input changed, so rebuild everything" and for "no slide source changed at all". The slides cache tells the two apart. Its key covers exactly the files the detect step looks at, so an exact hit can only mean nothing slide-related changed — which is also why the HTML render step below can get away with testing the cache alone.
-          if [[ -z "${CHANGED_SLIDES// }" && "$SLIDES_CACHE_HIT" != "true" ]]; then
-            NEEDED=$(ls week*.qmd week*.md 2>/dev/null | tr '\n' ' ')
-          else
-            NEEDED="$CHANGED_SLIDES"
-            for src in week*.qmd week*.md; do
-              [[ -e "$src" ]] || continue
-              base="${src%.*}"
-              if [[ ! -f "$base.pdf" ]]; then
-                NEEDED="$NEEDED $src"
-              fi
-            done
-          fi
-
-          # Collapse duplicates (a changed deck with no PDF is listed twice).
-          NEEDED=$(echo "$NEEDED" | tr ' ' '\n' | grep -v '^$' | sort -u | tr '\n' ' ' | sed 's/ *$//')
-
-          if [[ -z "$NEEDED" ]]; then
-            echo "Every slide PDF is present and up to date; skipping export."
-          else
-            echo "PDFs to export: $NEEDED"
-          fi
+          NEEDED=$(ls week*.qmd week*.md 2>/dev/null | tr '\n' ' ' | sed 's/ *$//')
+          echo "PDFs to export: $NEEDED"
           echo "needed=$NEEDED" >> "$GITHUB_OUTPUT"
 
       # Quarto costs 10-16s to set up and most pushes render nothing, so it is only installed when one of the three steps that call it will run: the book render, the HTML slide render, or the PDF export (build_all_quarto.sh exits if quarto is missing, even with SKIP_HTML).
@@ -225,10 +212,13 @@ jobs:
         if: steps.quarto.outcome == 'success'
         run: quarto --version
 
+      # uv is needed on every run (the Python Yard build below uses it), but the lock is only for code that Quarto executes in the book and decks. Every other build script here uses only the standard library, so the lock is skipped whenever Quarto isn't set up.
+      - name: Install uv
+        run: pip install uv
+
       - name: Install Python dependencies
-        run: |
-          pip install uv
-          uv pip install --system -r docs/slides/shared/requirements.lock
+        if: steps.quarto.outcome == 'success'
+        run: uv pip install --system -r docs/slides/shared/requirements.lock
 
       - name: Render Quarto book
         if: steps.changed.outputs.build_book == 'true' || steps.book-cache.outputs.cache-hit != 'true'
@@ -290,7 +280,7 @@ jobs:
           cd docs/slides
           bash shared/build_all_quarto.sh
 
-      # PDF export is a bonus: it needs a headless browser plus Node >=22. These steps are non-blocking (if the browser, Node, or any deck's export fails, continue-on-error lets the HTML-only deploy proceed) and only run when "List slide PDFs to export" found something to export, which is never on PRs.
+      # PDF export is a bonus: it needs a headless browser plus Node >=22. These steps are non-blocking (if the browser, Node, or any deck's export fails, continue-on-error lets the HTML-only deploy proceed) and only run when "List slide PDFs to export" has a list, which is only on the weekly and manual runs.
       - name: Set up Node (>=22 for global WebSocket)
         if: steps.pdfs.outputs.needed != ''
         continue-on-error: true
@@ -317,6 +307,15 @@ jobs:
           cd docs/slides
           bash shared/build_all_quarto.sh
 
+      # Saved even after a partial export failure: any deck that failed keeps the PDF restored above, so the saved set is never worse than last week's. Non-blocking for the same reason as the export.
+      - name: Save slide PDF cache
+        if: steps.pdfs.outputs.needed != ''
+        continue-on-error: true
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: docs/slides/week*.pdf
+          key: slide-pdfs-${{ github.run_id }}
+
       # The generated regions of docs/slides/index.html are rewritten here, not
       # taken from the commit. build_all_quarto.sh already runs this script, but
       # only when it runs at all — an exact slides-cache hit skips the render
@@ -330,10 +329,11 @@ jobs:
       # re-export of every PDF) to refresh a file the script builds from the
       # sources in well under a second. Nothing here needs the decks built:
       # the anchors come from the deck sources, which is what lets the
-      # repo-checks.yml drift check run against a tree with no decks in it.
+      # repo-checks.yml PR job run against a tree with no decks in it.
       #
-      # This only fixes what gets deployed. The committed index.html can still
-      # drift, and repo-checks.yml is still the thing that says so.
+      # This only fixes what gets deployed. The committed index.html is kept in
+      # step by the .githooks/pre-commit hook and, on pull requests, by
+      # repo-checks.yml; nothing checks it on a direct push to main.
       - name: Sync the generated regions of the slide index
         run: python3 docs/slides/shared/sync_slide_index.py docs/slides
 
