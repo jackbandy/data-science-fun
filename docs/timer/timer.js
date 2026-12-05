@@ -31,7 +31,9 @@
 
   // When today is more than this many days from the nearest class date
   // (e.g. over a break, or before/after the semester), fall back to the
-  // Orange Line's last stop rather than guessing at a class week.
+  // Orange Line's last stop rather than guessing at a class week. The same
+  // goes for a class date with no station of its own: finals week is past
+  // week 15's stop, so the final exam waits at Midway, the end of the line.
   var FALLBACK_STATION = 'Midway';
   var FALLBACK_THRESHOLD_DAYS = 16;
 
@@ -47,7 +49,7 @@
         bestStation = entry.station;
       }
     });
-    if (bestStation === null || bestDiffDays > FALLBACK_THRESHOLD_DAYS) return FALLBACK_STATION;
+    if (!bestStation || bestDiffDays > FALLBACK_THRESHOLD_DAYS) return FALLBACK_STATION;
     return bestStation;
   }
 

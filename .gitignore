@@ -24,7 +24,7 @@ docs/slides/**/*.quarto_ipynb*
 docs/slides/_quarto_internal_scss_error.scss
 docs/css/quarto-reveal-*.css
 docs/slides/.*-pdf-export.html
-docs/slides/week*_files/
+docs/slides/*_files/
 docs/slides/*.html
 docs/slides/*.pdf
 docs/slides/_libs/
