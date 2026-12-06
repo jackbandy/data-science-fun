@@ -27,6 +27,9 @@ https://fred\.stlouisfed\.org
 # These require logging in, so the checker only ever reaches the login page.
 https://uic\.instructure\.com
 https://.*\.uic\.edu/.*login
+# Student project decks in docs/_includes/schedule-topics.md, shared with UIC accounts only (401 to the checker).
+^https://docs\.google\.com/presentation/d/182SPB5pGHhIR8Kp58spXwTqTIz6iaTVC42FzkEsahXo
+^https://docs\.google\.com/presentation/d/1UeONcRfIME1A-71VrokaOpvuAwKCQoS8O4ZrQVqZ_h4
 
 # www.uic.edu serves an out-of-order certificate chain: where the "InCommon RSA
 # Server CA 2" intermediate belongs it sends the "AAA Certificate Services"
