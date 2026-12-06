@@ -160,6 +160,8 @@ jobs:
             docs/slides/week*.html
             docs/slides/week*_files
             docs/slides/week*.pdf
+            docs/slides/final.html
+            docs/slides/final_files
             docs/slides/_libs
           # The key must cover every input the rendered decks depend on: deck
           # sources plus the shared metadata/includes/theme that inject footer
