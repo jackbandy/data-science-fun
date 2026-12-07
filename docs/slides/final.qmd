@@ -321,3 +321,14 @@ format:
   }
 })();
 </script>
+
+# Credits {.sources}
+
+::: {.credits}
+- GitHub source: <https://github.com/jackbandy/data-science-fun/blob/main/docs/slides/final.qmd>.
+- Thank you to [Brian Ziebart](https://cs.uic.edu/profiles/brian-ziebart/), [Elena Zheleva](https://cs.uic.edu/profiles/elena-zheleva/), and [Gonzalo Bello Lander](https://cs.uic.edu/profiles/gonzalo-bello/) for sharing their CS 418 materials, which also draw on work by the Berkeley DS 100 team, Marine Carpuat, and Lise Getoor.
+- Exam-hour artwork animated from Cheryl Warrick, *Mid Century II*. See [GitHub](https://github.com/jackbandy/data-science-fun/tree/main/docs/assets/art) for sources.
+- Title video: simulation of *Rara Avis* (2001), Ralph Helmick and Stuart Schecter, Chicago Midway International Airport ([City of Chicago DCASE](https://chicago.gov/city/en/depts/dca/supp_info/chicago_s_publicartralphhelmickandstuartschectersraraavis.html); [CultureNow](https://culturenow.org/site/a61ac0e6-142a-474e-a938-7ce74b0fd97a)).
+- Slide deck built with [Quarto](https://quarto.org/) revealjs; supporting code modified and in some cases generated with LLM coding harnesses ([Pi](https://pi.dev), Codex, Claude Code, Copilot), using open-source models via [Ollama](https://ollama.com) and proprietary models.
+- Title font is Big Shoulders; Body font is [Libre Franklin](https://en.wikipedia.org/wiki/Franklin_Gothic#Libre_Franklin).
+:::
