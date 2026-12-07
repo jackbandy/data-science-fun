@@ -1,0 +1,149 @@
+<!doctype html>
+<!-- NOTICE: This teaching demo was drafted with assistance from OpenAI Codex. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What happens to the average when one person reads 100 books?</title>
+  <style>
+    :root { --ink: #1a1a1a; --orange: #b63417; --teal: #156775; --rule: #d8d5cd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #faf9f5; color: var(--ink); font: 1rem/1.5 Arial, sans-serif; }
+    main { width: min(100% - 2rem, 46rem); margin: 2rem auto 4rem; }
+    a { color: var(--teal); text-underline-offset: .2em; }
+    h1, h2, p, figure { margin: 0; }
+    h1 { max-width: 21ch; margin: .6rem 0 1.5rem; font: bold clamp(2rem, 6vw, 3.5rem)/1.04 Georgia, serif; }
+    h2, figcaption { font: bold 1.5rem/1.2 Georgia, serif; }
+    figure { padding: 1.2rem; background: white; border: 1px solid var(--rule); border-top: 4px solid var(--ink); }
+    .unit { margin: .25rem 0 .75rem; color: #535353; font-size: .9rem; }
+    .row { display: grid; grid-template-columns: 4.1rem minmax(0, 1fr) 3rem; align-items: center; gap: .7rem; min-height: 1.8rem; }
+    .track { position: relative; border-top: 1px solid var(--rule); }
+    .mark { position: absolute; left: var(--position); top: 0; transform: translate(-50%, -50%); }
+    .reader .mark { width: .65rem; height: .65rem; border-radius: 50%; background: currentColor; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .value { text-align: right; font-variant-numeric: tabular-nums; }
+    .adjustable, .mean { color: var(--orange); font-weight: bold; }
+    .median { color: var(--teal); font-weight: bold; }
+    .summary .mark { height: 1.2rem; border-left: 3px solid currentColor; }
+    .mean .mark { border-left-style: dashed; }
+    .mean { margin-top: .6rem; }
+    .ticks { position: relative; grid-column: 2; height: 1.2rem; color: #535353; font-size: .75rem; }
+    .ticks span { position: absolute; transform: translateX(-50%); }
+    section { margin-top: 1.6rem; }
+    section p { margin: .5rem 0 .8rem; }
+    .controls { display: flex; align-items: center; gap: 1rem; }
+    input { accent-color: var(--orange); flex: 1; min-width: 0; height: 2rem; }
+    button { padding: .5rem .9rem; font: inherit; color: var(--ink); background: white; border: 1px solid currentColor; border-radius: .25rem; cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+    details { margin-top: .65rem; }
+    summary { cursor: pointer; color: var(--teal); }
+    .survey { border-top: 1px solid var(--rule); padding-top: 1.4rem; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { padding: .45rem; text-align: right; border-bottom: 1px solid var(--rule); }
+    th:first-child { text-align: left; }
+    thead { background: #eeede6; }
+    @media (max-width: 32rem) {
+      main { margin-top: 1rem; }
+      figure { padding: .8rem; }
+      .row { grid-template-columns: 3.6rem minmax(0, 1fr) 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <a href="https://dodatascience.fun/slides/week4#/the-shape-of-a-distribution">CS 418 · Week 4 · The Shape of a Distribution</a>
+  <h1>What happens to the average when one person reads 100 books?</h1>
+
+  <figure>
+    <figcaption>Five fictional readers</figcaption>
+    <p class="unit">Books read in the past year</p>
+    <div id="plot"></div>
+    <div class="row" aria-hidden="true">
+      <div class="ticks">
+        <span style="left:0%">0</span><span style="left:25%">25</span><span style="left:50%">50</span><span style="left:75%">75</span><span style="left:100%">100</span>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to explore the dot plot.</noscript>
+  </figure>
+
+  <section>
+    <h2>Make a prediction</h2>
+    <p>If Sam changes their answer from 8 to 100, which way will the mean move? What about the median?</p>
+    <label for="books">Sam’s book count</label>
+    <div class="controls">
+      <input id="books" type="range" min="8" max="100" step="1" value="8" aria-describedby="keys">
+      <button id="reset" type="button">Reset</button>
+    </div>
+    <span class="sr-only" role="status" id="stats"></span>
+    <small id="keys">Use the arrow keys for one book at a time, or press End to try 100.</small>
+    <details>
+      <summary>Check your reasoning</summary>
+      <p id="reason"></p>
+    </details>
+  </section>
+
+  <section class="survey">
+    <h2>What did survey respondents report?</h2>
+    <p>These are observed summaries from Coding Exercise 2, Q2.4, using Pew Research Center’s 2022 National Public Opinion Reference Survey. Each number describes books read in the past year.</p>
+    <table aria-label="Books read by respondents in two age groups">
+      <thead><tr><th scope="col">Respondent age</th><th scope="col">Mean</th><th scope="col">Median</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">18–29</th><td>8.1</td><td>3</td></tr>
+        <tr><th scope="row">75+</th><td>12.0</td><td>4</td></tr>
+      </tbody>
+    </table>
+    <p>Which statistic would you use to describe a typical respondent in each group, and why?</p>
+  </section>
+</main>
+<script>
+  const slider = document.querySelector('#books');
+  const plot = document.querySelector('#plot');
+  const fixedBooks = [1, 2, 4, 5];
+
+  // A row has a label, a mark on the shared scale, and an exact value.
+  function addRow(label, classes) {
+    const row = document.createElement('div');
+    row.className = 'row ' + classes;
+    row.innerHTML = '<span class="label"></span><span class="track" aria-hidden="true"><span class="mark"></span></span><span class="value"></span>';
+    row.querySelector('.label').textContent = label;
+    plot.append(row);
+    return row;
+  }
+
+  function place(row, books) {
+    // The axis runs from 0 to 100, so a book count is also a percentage.
+    row.style.setProperty('--position', books + '%');
+    row.querySelector('.value').textContent = books;
+  }
+
+  const names = ['Ari', 'Bo', 'Kai', 'Lee'];
+  names.forEach((name, index) => place(addRow(name, 'reader'), fixedBooks[index]));
+  const samRow = addRow('Sam', 'reader adjustable');
+  const meanRow = addRow('Mean', 'summary mean');
+  const medianRow = addRow('Median', 'summary median');
+  function update() {
+    const sam = slider.valueAsNumber;
+    const counts = [...fixedBooks, sam];
+    const total = counts.reduce((sum, count) => sum + count, 0);
+    const mean = total / counts.length;
+    const median = counts[2]; // Already sorted: Sam always has at least 8 books.
+    place(samRow, sam);
+    place(meanRow, mean);
+    place(medianRow, median);
+    document.querySelector('#stats').textContent = 'Mean ' + mean + ', median ' + median + '.';
+    document.querySelector('#reason').textContent =
+      'The five readers total ' + total + ' books, so the mean is ' + total + ' ÷ 5 = ' + mean +
+      '. In order, their counts are ' + counts.join(', ') + '. The third count is ' + median +
+      ', so it is the median. Adding five books to Sam’s count raises the mean by one book and leaves the middle reader in place.';
+  }
+
+  slider.addEventListener('input', update);
+  document.querySelector('#reset').addEventListener('click', () => {
+    slider.value = 8;
+    update();
+    slider.focus();
+  });
+  update();
+</script>
+</body>
+</html>
