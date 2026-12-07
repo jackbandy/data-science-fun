@@ -1663,6 +1663,6 @@ Community detection showing key nodes *(placeholder)*
 - GitHub source: <https://github.com/jackbandy/data-science-fun/blob/main/docs/slides/week12.qmd>.
 - Slides developed using materials from [Elena Zheleva](https://www.cs.uic.edu/~elena/) and [Gonzalo Bello Lander](https://cs.uic.edu/profiles/gonzalo-bello/), the Berkeley DS 100 team, Marine Carpuat, and Brian Ziebart. Network analysis content heavily adapted from Gonzalo Bello's **CS 418 - Lecture Slides 20 - Network Analysis.pdf**.
 - Euler dates: the [Euler Archive](https://scholarlycommons.pacific.edu/euler-works/53/) lists the Königsberg paper (E53) as written in 1735; it appears in the *Commentarii* volume for 1736, printed in 1741, so the slides cite it as Euler (1741).
-- Slide deck built with [Quarto](https://quarto.org/) revealjs.
+- Slide deck built with [Quarto](https://quarto.org/) revealjs; supporting code modified and in some cases generated with LLM coding harnesses ([Pi](https://pi.dev), Codex, Claude Code, Copilot), using open-source models via [Ollama](https://ollama.com) and proprietary models.
 - Title font is Big Shoulders; Body font is [Libre Franklin](https://en.wikipedia.org/wiki/Franklin_Gothic#Libre_Franklin).
 :::

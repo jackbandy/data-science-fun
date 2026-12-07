@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rara Avis (simulation)</title>
+<!--
+NOTICE: This file was written by an LLM coding agent (Claude Opus 5.5) in December 2026 and has not yet been reviewed line by line. Treat it as generated work until it has been checked.
+
+A 3D simulation, not a photograph, of Rara Avis (2001) by Ralph Helmick and Stuart Schecter, a suspended sculpture in Chicago Midway International Airport. Sources and modelling notes are in SOURCES.md next to this file.
+
+How it is modelled, following the published photos:
+- Vertical wires hang on a square grid from the ceiling down to a plane of white weights.
+- Red aircraft cutouts are clipped onto the wires. Wherever the cardinal's surface crosses a wire there is one cutout (two through the thick body and head, top and bottom). The grid spacing is searched so the count passes 2,500, the figure both sources give.
+- The cardinal's plan view (broad wings with rounded ends, a pointed bell of a head and crest, a wide tail) is read off the photo looking up from below. Its 3D form follows the other photos: the wings rise in a V of about 25 degrees (the end-on Flickr photo through the terminal glass) and the tail hangs steeply under the body (the photos looking up from the floor).
+- Eight silhouettes stand in for the artwork's 50+ aircraft types.
+The camera stays on a sphere around the bird. Its azimuth and elevation follow sums of slow sines with phases chosen at random on each load, so the path wanders in loops and spirals and differs from one load to the next.
+
+URL parameters: embed (hides the credit line, for slides that cite it themselves), focusX / focusY (where the bird sits, as a fraction of the frame; default 0.5), az / el (fixed camera azimuth and elevation in degrees, for stills), zoom (bird size; default 1), light (white background; cutouts in the slide theme's Orange Line orange, #f9461c, shaded down to its dark orange, #c83214), fly (the bird flies back-up with its nose pitched 8 to 32 degrees upward, the pitch drifting as the camera circles it from slightly above; pitch sets a fixed angle in degrees for stills; no wires), above (the bird hangs level and the camera circles 15 to 40 degrees above it, looking down at its back; ignored with fly), wires (also draw the ceiling grid, wires and weights; off by default so the bird stands alone).
+
+The final-exam title slide does not run this page live: it plays a pre-rendered loop, docs/assets/rara-avis/rara-avis-orbit.mp4, made with ?capture (see capture_server.py for the steps). The loop uses fly: the bird climbs nose-up while the camera circles it from slightly above. (above, or neither option, keep the bird hanging level as installed.) capture also takes n (frames), revs (turns per loop), az (starting azimuth) and scale (supersampling).
+-->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #121a23; }
+  canvas { display: block; width: 100%; height: 100%; }
+  .credit {
+    position: fixed; left: 14px; bottom: 12px; max-width: 46em;
+    font: 12px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: rgba(255, 255, 255, 0.72);
+  }
+  .credit a { color: inherit; }
+  body.embedded .credit { display: none; }
+  body.light { background: #fff; }
+  body.light .credit { color: rgba(0, 0, 0, 0.65); }
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="Simulated 3D view of Rara Avis: thousands of small red aircraft on hanging wires forming a cardinal with spread wings" role="img"></canvas>
+<p class="credit">Simulation of <em>Rara Avis</em> (2001), Ralph Helmick and Stuart Schecter, Chicago Midway International Airport. <span id="count"></span> Sources: <a href="https://chicago.gov/city/en/depts/dca/supp_info/chicago_s_publicartralphhelmickandstuartschectersraraavis.html" target="_blank" rel="noopener">City of Chicago DCASE</a>, <a href="https://culturenow.org/site/a61ac0e6-142a-474e-a938-7ce74b0fd97a" target="_blank" rel="noopener">CultureNow</a>.</p>
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  if (params.has("embed")) document.body.classList.add("embedded");
+  const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+  const FOCUS_X = clamp(parseFloat(params.get("focusX")) || 0.5, 0.15, 0.85);
+  const FOCUS_Y = clamp(parseFloat(params.get("focusY")) || 0.5, 0.15, 0.85);
+  const SHOW_WIRES = params.has("wires") && !params.has("fly"); // wires only make sense with the bird hanging level
+  const ZOOM = clamp(parseFloat(params.get("zoom")) || 1, 0.3, 3);
+  const CAPTURE = params.has("capture");
+  // light: white background and the slide theme's Orange Line oranges, for projection.
+  // fly: the bird keeps its back up and climbs gently, nose pitched between PITCH_MIN and PITCH_MAX, seen from slightly above.
+  const LIGHT_BG = params.has("light");
+  const FLY = params.has("fly");
+  // above: the bird hangs level as installed, and the camera circles 15 to 40 degrees above it, looking down at its back.
+  const ABOVE = params.has("above") && !FLY;
+  const DEG = Math.PI / 180, PITCH_MIN = 8 * DEG, PITCH_MAX = 32 * DEG;
+  const PITCH_MID = (PITCH_MIN + PITCH_MAX) / 2, PITCH_AMP = (PITCH_MAX - PITCH_MIN) / 2;
+  if (LIGHT_BG) document.body.classList.add("light");
+
+  // Seeded layout, so the sculpture is the same on every load; only the camera path is random.
+  function mulberry32(seed) {
+    return () => {
+      seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const rand = mulberry32(2001);
+
+  // ------------------------------------------------------------ the bird ---
+  // Plan view, looking straight up the wires, in units of the half-span: x runs across the wings (-1..1),
+  // z from the tail tip (Z_LO) to the crest tip (Z_HI). Read off the photo looking up from under the tail
+  // (the artists' site hero image, also CultureNow's): span about 915 px, wing chord about 290 px with
+  // broad rounded ends that bulge forward past the shoulders, head and crest a pointed bell about 210 px
+  // wide at the shoulders and 175 px past the wings, tail about 220 px wide and widening. The artists'
+  // site gives 15 ft wide by 15 ft deep, so tip to tail is close to the span.
+  const Z_LO = -0.92, Z_HI = 0.74;            // tail tip, crest tip
+  const LE = 0.3, TE = -0.33;                 // wing leading and trailing edges at the shoulder
+  const LE_BULGE = 0.06;                      // how far the outer leading edge comes forward
+  const TIP = 0.3;                            // radius of the rounded wing ends
+  const HEAD0 = 0.22;                         // where the head leaves the shoulders
+  const TAIL0 = -0.3, TAIL_W0 = 0.2, TAIL_W1 = 0.28;
+  const headW = (t) => 0.23 * Math.pow(Math.max(0, 1 - t), 0.8); // head half-width, t = 0 at the shoulders, 1 at the crest tip
+  const leAt = (a) => LE + LE_BULGE * clamp((a - 0.25) / 0.45, 0, 1) ** 2 * (3 - 2 * clamp((a - 0.25) / 0.45, 0, 1));
+  function part(x, z) {
+    const a = Math.abs(x);
+    if (z >= HEAD0 && z <= Z_HI) {
+      const t = (z - HEAD0) / (Z_HI - HEAD0);
+      if (a <= headW(t)) return t > 0.55 ? "crest" : "head";
+    }
+    if ((x / 0.19) ** 2 + (z / 0.45) ** 2 <= 1) return "body";
+    if (z <= TAIL0 && z >= Z_LO) {
+      const s = (TAIL0 - z) / (TAIL0 - Z_LO);
+      if (a <= TAIL_W0 + (TAIL_W1 - TAIL_W0) * s && !(s > 0.95 && a < 0.06)) return "tail";
+    }
+    const te = TE - 0.04 * Math.abs(Math.sin(a * Math.PI * 4.5)); // scalloped feather tips on the trailing edge
+    if (a <= 1 - TIP) return z <= leAt(a) && z >= te ? "wing" : null;
+    if (a <= 1) {
+      const le = leAt(1 - TIP), c = (le + TE) / 2, h = (le - TE) / 2;
+      if (((a - (1 - TIP)) / TIP) ** 2 + ((z - c) / h) ** 2 <= 1) return "wing"; // rounded ends
+    }
+    return null;
+  }
+  // Height of the surface. Seen end-on (the Flickr photo through the terminal glass) the wings rise in a V,
+  // about 25 degrees, curling up more toward the tips; in the photos from below the tail hangs steeply
+  // under the body, and the head and crest lift a little.
+  const DIHEDRAL = 0.45, TAIL_DROP = 0.62, DROP0 = -0.15;
+  const wingLift = (a) => DIHEDRAL * (Math.max(0, a - 0.12) / 0.88) ** 1.15;
+  function baseY(p, x, z) {
+    let y = wingLift(Math.abs(x)) + (FLY ? 0 : 0.14) * z; // in flight the climb comes from the pitch instead
+    if (z > HEAD0) y += 0.16 * ((z - HEAD0) / (Z_HI - HEAD0)) ** 1.5;
+    if (p !== "wing" && z < DROP0) y -= TAIL_DROP * ((DROP0 - z) / (DROP0 - Z_LO)) ** 1.6;
+    return y;
+  }
+  // Body and head are solid, so they get a top and a bottom surface.
+  function halfThick(p, x, z) {
+    if (p === "body") return 0.13 * Math.sqrt(Math.max(0, 1 - (x / 0.19) ** 2 - (z / 0.45) ** 2));
+    if (p === "head") {
+      const t = (z - HEAD0) / (Z_HI - HEAD0), w = headW(t);
+      return 0.11 * Math.sqrt(Math.max(0, 1 - (x / w) ** 2)) * Math.sqrt(1 - t);
+    }
+    return 0;
+  }
+
+  // Wires stand on lattice points i*s, j*s. One cutout per wire where it crosses the surface.
+  function layout(s) {
+    const out = [];
+    const nI = Math.ceil(1.02 / s);
+    for (let i = -nI; i <= nI; i++) {
+      for (let j = Math.floor(Z_LO / s); j <= Math.ceil(Z_HI / s); j++) {
+        const x = i * s, z = j * s;
+        const p = part(x, z);
+        if (!p) continue;
+        const y0 = baseY(p, x, z);
+        if (p === "crest") { out.push([x, y0, z]); continue; }
+        const t = halfThick(p, x, z);
+        if (t > 0.02) { out.push([x, y0 + t, z]); out.push([x, y0 - t, z]); }
+        else out.push([x, y0, z]);
+      }
+    }
+    return out;
+  }
+  // Finest grid that still gives "over 2,500" cutouts.
+  const TARGET = 2500;
+  let S = 0.09, cloud = layout(S);
+  while (cloud.length < TARGET) { S *= 0.995; cloud = layout(S); }
+
+  // ------------------------------------------------------- the cutouts ---
+  // Side-profile silhouettes in local units: x is forward (nose at +1), y is up.
+  // Stand-ins for the 50+ types the sources list, from da Vinci designs and balloons to airliners and spacecraft.
+  const GLYPHS = [
+    ["airliner", 3, "M1 0.02C1 0.12 0.9 0.15 0.75 0.15L-0.68 0.15L-0.92 0.55L-1 0.55L-0.96 0.08L-0.88 -0.06L0.75 -0.1C0.92 -0.1 1 -0.06 1 0.02Z M0.2 -0.04L-0.3 -0.04L-0.5 -0.24L-0.36 -0.24Z"],
+    ["propeller plane", 3, "M0.85 0.02L0.85 0.14L-0.6 0.12L-0.88 0.42L-0.98 0.42L-0.95 0.02L-0.6 -0.04L0.6 -0.08Z M0.88 -0.32L0.95 -0.32L0.95 0.4L0.88 0.4Z M0.35 0L-0.15 0L-0.2 -0.1L0.3 -0.1Z"],
+    ["biplane", 2, "M0.8 -0.06L-0.75 0L-0.98 0.3L-0.86 0.3L-0.7 0.1L0.8 0.1Z M0.55 0.36L-0.25 0.36L-0.25 0.43L0.55 0.43Z M0.55 -0.2L-0.25 -0.2L-0.25 -0.13L0.55 -0.13Z M0.4 -0.14L0.44 -0.14L0.44 0.37L0.4 0.37Z M-0.1 -0.14L-0.06 -0.14L-0.06 0.37L-0.1 0.37Z M0.82 -0.3L0.88 -0.3L0.88 0.28L0.82 0.28Z"],
+    ["balloon", 2, "M0 0.95C0.5 0.95 0.58 0.42 0.16 -0.18L-0.16 -0.18C-0.58 0.42 -0.5 0.95 0 0.95Z M-0.11 -0.32L0.11 -0.32L0.11 -0.5L-0.11 -0.5Z M-0.14 -0.18L-0.1 -0.32L-0.07 -0.32L-0.11 -0.18Z M0.14 -0.18L0.1 -0.32L0.07 -0.32L0.11 -0.18Z"],
+    ["jet", 2, "M1 0L0.35 0.09L-0.6 0.1L-0.88 0.48L-1 0.48L-0.96 -0.04L0.35 -0.08Z M0.15 -0.03L-0.55 -0.03L-0.6 -0.2Z"],
+    ["helicopter", 1, "M0.6 0C0.6 0.3 -0.08 0.32 -0.2 0.1L-0.95 0.1L-1 0.32L-1.04 0.32L-1.04 -0.02L-0.22 -0.02C-0.08 -0.26 0.6 -0.26 0.6 0Z M-0.75 0.44L0.75 0.44L0.75 0.49L-0.75 0.49Z M-0.03 0.2L0.03 0.2L0.03 0.45L-0.03 0.45Z M-0.25 -0.32L0.45 -0.32L0.45 -0.28L-0.25 -0.28Z"],
+    ["rocket", 1, "M0 1C0.16 0.72 0.17 0.3 0.16 -0.55L0.36 -0.9L-0.36 -0.9L-0.16 -0.55C-0.17 0.3 -0.16 0.72 0 1Z"],
+    ["ornithopter", 1, "M0.05 0C0.3 0.55 0.75 0.75 1 0.6C0.82 0.5 0.72 0.3 0.6 0.32C0.52 0.15 0.32 0.16 0.22 0.1Z M-0.05 0C-0.3 0.55 -0.75 0.75 -1 0.6C-0.82 0.5 -0.72 0.3 -0.6 0.32C-0.52 0.15 -0.32 0.16 -0.22 0.1Z M-0.3 -0.02L0.4 -0.02L0.4 0.06L-0.3 0.06Z"],
+  ];
+  const PATHS = GLYPHS.map((g) => new Path2D(g[2]));
+  const bag = GLYPHS.flatMap((g, k) => Array(g[1]).fill(k));
+  const G = (LIGHT_BG ? 0.7 : 0.55) * S; // half-length of a cutout, so neighbours nearly touch, as in the close-up photos; a little larger on white, for projection
+
+  const N = cloud.length;
+  const EX = new Float32Array(N), EY = new Float32Array(N), EZ = new Float32Array(N);
+  const NX = new Float32Array(N), NZ = new Float32Array(N), LIT = new Float32Array(N);
+  const GL = new Uint8Array(N);
+  const LIGHT = (() => { const l = [0.3, 0.8, 0.5], m = Math.hypot(...l); return l.map((c) => c / m); })(); // skylight and the glass wall
+  for (let k = 0; k < N; k++) {
+    const [x, y, z] = cloud[k];
+    const yj = y + (rand() - 0.5) * 0.02;
+    EX[k] = x; EY[k] = yj; EZ[k] = z;
+    const h = rand() * Math.PI * 2; // heading of the cutout
+    NX[k] = Math.sin(h) * G; NZ[k] = Math.cos(h) * G;
+    // A flat cutout catches light by its face normal, which is horizontal and perpendicular to the heading.
+    LIT[k] = Math.abs(Math.cos(h) * LIGHT[0] - Math.sin(h) * LIGHT[2]) / Math.hypot(LIGHT[0], LIGHT[2]);
+    GL[k] = bag[Math.floor(rand() * bag.length)];
+  }
+
+  // The wire field: a rectangle of wires a little larger than the bird, from ceiling to weights.
+  const Y_TOP = 1.5, Y_BOT = -1.15;
+  const wires = [];
+  {
+    const nI = Math.ceil(1.2 / S), nJ = Math.ceil((Math.max(-Z_LO, Z_HI) + 0.17) / S);
+    for (let i = -nI; i <= nI; i++) for (let j = -nJ; j <= nJ; j++) wires.push([i * S, j * S]);
+  }
+  const W_N = wires.length;
+  const countEl = document.getElementById("count");
+  if (countEl) countEl.textContent = N.toLocaleString() + " cutouts on " + W_N.toLocaleString() + " wires.";
+
+  // Colour: painted-red cutouts, brighter where the face catches the light, receding into the atrium's dusk with depth.
+  const BG = LIGHT_BG ? [255, 255, 255] : [18, 26, 35];
+  const RED = [242, 50, 64];
+  const ORANGE = [249, 70, 28], ORANGE_DARK = [200, 50, 20]; // $orange #f9461c and $orange-dark #c83214 in docs/slides/shared/theme/uic-orange-reveal.scss
+  const SHADES = 6, FOGS = 6;
+  const PALETTE = [];
+  for (let f = 0; f < FOGS; f++) {
+    for (let s = 0; s < SHADES; s++) {
+      const t = s / (SHADES - 1);
+      const b = 0.62 + 0.38 * t;
+      const fog = (LIGHT_BG ? 0.12 : 0.5) * (f / (FOGS - 1)); // little fog on white, where it would only wash the colour out
+      // On white: faces in shadow take the theme's $orange-dark, lit faces its $orange (the CTA Orange Line colour).
+      const base = LIGHT_BG ? ORANGE_DARK.map((ch, i) => ch + (ORANGE[i] - ch) * t) : RED.map((ch) => ch * b);
+      const c = base.map((ch, i) => Math.round(ch * (1 - fog) + BG[i] * fog));
+      PALETTE.push("rgb(" + c.join(",") + ")");
+    }
+  }
+
+  // --------------------------------------------------------- the camera ---
+  // A point on a sphere around the bird. Azimuth turns at a slowly wandering rate that sometimes stalls or reverses;
+  // elevation drifts between looking almost straight up the wires and a shallow upward look across the atrium.
+  // Together they trace loops and spirals; the phases are new on every load.
+  const R = 5.2, TARGET_Y = FLY ? -0.3 : -0.15; // aim between the raised wingtips and the hanging tail, which swings lower as the nose pitches up
+  const ph = Array.from({ length: 5 }, () => Math.random() * Math.PI * 2);
+  const omega = (t) => 0.055 + 0.07 * Math.sin(0.011 * t + ph[0]) + 0.035 * Math.sin(0.027 * t + ph[1]);
+  const elev = FLY
+    ? (t) => 0.1 + 0.07 * Math.sin(0.017 * t + ph[2]) // about 2 to 10 degrees above
+    : ABOVE
+    ? (t) => 0.47 + 0.17 * Math.sin(0.017 * t + ph[2]) + 0.06 * Math.sin(0.043 * t + ph[3]) // about 14 to 40 degrees above
+    : (t) => -0.72 + 0.34 * Math.sin(0.017 * t + ph[2]) + 0.12 * Math.sin(0.043 * t + ph[3]); // about -70 to -15 degrees
+  const livePitch = (t) => (FLY ? PITCH_MID + PITCH_AMP * Math.sin(0.021 * t + ph[3]) : 0);
+  let theta = ph[4], time = Math.random() * 600;
+  // az / el (degrees) freeze the camera, for stills and checking a view.
+  const FIXED = params.has("az") || params.has("el");
+  if (FIXED) theta = (parseFloat(params.get("az")) || 0) * Math.PI / 180;
+  const elParam = parseFloat(params.get("el"));
+  const fixedEl = (Number.isFinite(elParam) ? elParam : -40) * Math.PI / 180;
+
+  // ------------------------------------------------------------- render ---
+  const canvas = document.getElementById("scene");
+  const ctx = canvas.getContext("2d");
+  let W = 0, H = 0, DPR = 1, bgFill = null;
+  function resize() {
+    if (CAPTURE) {
+      // Fixed 1280x720 layout (the slide size), rendered at `scale` times that for supersampling.
+      W = 1280; H = 720; DPR = parseFloat(params.get("scale")) || 2;
+    } else {
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = canvas.clientWidth; H = canvas.clientHeight;
+    }
+    canvas.width = Math.max(1, Math.round(W * DPR));
+    canvas.height = Math.max(1, Math.round(H * DPR));
+    bgFill = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    bgFill.addColorStop(0, LIGHT_BG ? "#ffffff" : "#2a3746");
+    bgFill.addColorStop(1, LIGHT_BG ? "#ffffff" : "#0e141b");
+  }
+
+  const ZC = new Float32Array(N), SX = new Float32Array(N), SY = new Float32Array(N);
+  const order = new Uint16Array(N).map((_, k) => k);
+
+  // pitch tips the bird nose-up about its wingspan axis (x).
+  function draw(phi, pitch = 0) {
+    const ca = Math.cos(pitch), sa = Math.sin(pitch);
+    const cp = Math.cos(phi), sp = Math.sin(phi), ct = Math.cos(theta), st = Math.sin(theta);
+    const px = R * cp * st, py = TARGET_Y + R * sp, pz = R * cp * ct;  // camera position
+    const fx = -cp * st, fy = -sp, fz = -cp * ct;                       // forward
+    const rx = ct, rz = -st;                                            // right (always level)
+    const ux = -rz * fy, uy = rz * fx - rx * fz, uz = rx * fy;          // up = right x forward (right.y = 0)
+    const F = 1.35 * ZOOM * Math.min(W, H * 1.78) * DPR;
+    const cx = FOCUS_X * W * DPR, cy = FOCUS_Y * H * DPR;
+
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = bgFill;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const proj = (x, y, z, out) => {
+      const dx = x - px, dy = y - py, dz = z - pz;
+      const zc = dx * fx + dy * fy + dz * fz;
+      if (zc < 0.2) return false;
+      out[0] = cx + F * (dx * rx + dz * rz) / zc;
+      out[1] = cy - F * (dx * ux + dy * uy + dz * uz) / zc;
+      out[2] = zc;
+      return true;
+    };
+    const a = [0, 0, 0], b = [0, 0, 0];
+
+    // Ceiling, wires and weights only with ?wires; by default the bird stands alone.
+    if (SHOW_WIRES) {
+    // Ceiling grid, every eighth wire line.
+    ctx.strokeStyle = "rgba(200, 212, 224, 0.1)";
+    ctx.lineWidth = 1.2 * DPR;
+    ctx.beginPath();
+    const xs = Math.ceil(1.2 / S), zs = Math.ceil((Math.max(-Z_LO, Z_HI) + 0.17) / S);
+    for (let i = -xs; i <= xs; i += 8) {
+      if (proj(i * S, Y_TOP, -zs * S, a) && proj(i * S, Y_TOP, zs * S, b)) { ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); }
+    }
+    for (let j = -zs; j <= zs; j += 8) {
+      if (proj(-xs * S, Y_TOP, j * S, a) && proj(xs * S, Y_TOP, j * S, b)) { ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); }
+    }
+    ctx.stroke();
+
+    // Wires, then the white weights at their ends.
+    ctx.strokeStyle = "rgba(225, 232, 240, 0.04)";
+    ctx.lineWidth = 0.6 * DPR;
+    ctx.beginPath();
+    for (let w = 0; w < W_N; w++) {
+      const [x, z] = wires[w];
+      if (proj(x, Y_TOP, z, a) && proj(x, Y_BOT, z, b)) { ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); }
+    }
+    ctx.stroke();
+    ctx.fillStyle = "rgba(238, 242, 246, 0.16)";
+    for (let w = 0; w < W_N; w++) {
+      const [x, z] = wires[w];
+      if (!proj(x, Y_BOT, z, a)) continue;
+      const r = Math.max(0.6 * DPR, 0.003 * F / a[2]);
+      ctx.fillRect(a[0] - r, a[1] - r, 2 * r, 2 * r);
+    }
+    }
+
+    // Cutouts, far to near.
+    for (let k = 0; k < N; k++) {
+      if (proj(EX[k], EY[k] * ca + EZ[k] * sa, EZ[k] * ca - EY[k] * sa, a)) { SX[k] = a[0]; SY[k] = a[1]; ZC[k] = a[2]; }
+      else ZC[k] = -1;
+    }
+    order.sort((i, j) => ZC[j] - ZC[i]);
+    for (let n = 0; n < N; n++) {
+      const k = order[n];
+      const zc = ZC[k];
+      if (zc < 0) continue;
+      const kk = F / zc;
+      const fog = clamp(Math.floor(((zc - (R - 1.6)) / 3.2) * FOGS), 0, FOGS - 1);
+      const shade = clamp(Math.floor(LIT[k] * SHADES), 0, SHADES - 1);
+      ctx.fillStyle = PALETTE[fog * SHADES + shade];
+      if (kk * G < 1.1) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.fillRect(SX[k] - DPR, SY[k] - DPR, 2 * DPR, 2 * DPR);
+        continue;
+      }
+      // Screen images of the cutout's nose and up directions. Each cutout is a plane through its wire, tipped with the bird's pitch.
+      const nx = NX[k], ny = NZ[k] * sa, nz = NZ[k] * ca;
+      let bx = -kk * G * sa * rz, by = -kk * G * (ca * uy - sa * uz);
+      // Floor on the height: real cutouts have thickness and still read edge-on. Bolder on white.
+      const bl = Math.hypot(bx, by), bmin = 0.75 * kk * G;
+      if (bl < 1e-6) { bx = 0; by = -bmin; }
+      else if (bl < bmin) { bx *= bmin / bl; by *= bmin / bl; }
+      const thick = LIGHT_BG ? 1.9 : 1;
+      ctx.setTransform(
+        kk * (nx * rx + nz * rz), -kk * (nx * ux + ny * uy + nz * uz),
+        bx * thick, by * thick,
+        SX[k], SY[k]
+      );
+      ctx.fill(PATHS[GL[k]]);
+    }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+  }
+
+  // ---------------------------------------------------------------- loop ---
+  const still = FIXED || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  let raf = null, last = 0, onScreen = true;
+  function frame(now) {
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+    last = now;
+    time += dt;
+    theta += omega(time) * dt;
+    draw(elev(time), livePitch(time));
+    raf = requestAnimationFrame(frame);
+  }
+  function run() {
+    const want = !still && onScreen && document.visibilityState === "visible";
+    if (want && raf === null) { last = 0; raf = requestAnimationFrame(frame); }
+    if (!want && raf !== null) { cancelAnimationFrame(raf); raf = null; }
+  }
+
+  resize();
+
+  // ?capture renders the seamless video loop frame by frame and POSTs each frame to /frame/<i>
+  // (served by capture_server.py next to this file). The loop is REVS full turns at constant speed; every other
+  // motion is periodic over the whole loop, so the last frame leads straight into the first.
+  if (CAPTURE) {
+    const n = parseInt(params.get("n"), 10) || 1800;
+    const REVS = parseInt(params.get("revs"), 10) || 3;
+    // fly: the camera rides 2 to 10 degrees above the bird, and the climb angle makes one full swing between
+    // PITCH_MIN and PITCH_MAX over the loop, so each turn shows the bird at a different angle.
+    // Otherwise: spiral down and back up below the hanging bird.
+    const loopElev = FLY ? (s) => (6 + 4 * Math.sin(4 * Math.PI * s)) * DEG
+      : ABOVE ? (s) => (27.5 + 12.5 * Math.cos(2 * Math.PI * s)) * DEG
+      : (s) => -0.72 + 0.32 * Math.cos(2 * Math.PI * s);
+    const loopPitch = FLY ? (s) => PITCH_MID + PITCH_AMP * Math.sin(2 * Math.PI * s) : () => 0;
+    const theta0 = (parseFloat(params.get("az")) || 30) * Math.PI / 180;
+    (async () => {
+      const start = parseInt(params.get("start"), 10) || 0; // resume an interrupted capture
+      for (let i = start; i < n; i++) {
+        const s = i / n;
+        theta = theta0 + REVS * 2 * Math.PI * s;
+        draw(loopElev(s), loopPitch(s));
+        const blob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", 0.95));
+        await fetch("/frame/" + i, { method: "POST", body: blob });
+        document.title = "frame " + (i + 1) + " / " + n;
+      }
+      document.title = "capture done";
+    })();
+    return;
+  }
+
+  const STILL_EL = FIXED ? fixedEl : FLY ? 6 * DEG : ABOVE ? 27 * DEG : -0.7;
+  const pitchParam = parseFloat(params.get("pitch"));
+  const STILL_PITCH = FLY ? (Number.isFinite(pitchParam) ? pitchParam * DEG : PITCH_MID) : 0;
+  if (still) { if (!FIXED) theta = 0.6; draw(STILL_EL, STILL_PITCH); }
+  window.addEventListener("resize", () => { resize(); if (still || raf === null) draw(still ? STILL_EL : elev(time), still ? STILL_PITCH : livePitch(time)); });
+  document.addEventListener("visibilitychange", run);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => { onScreen = entries[entries.length - 1].isIntersecting; run(); }).observe(canvas);
+  }
+  run();
+})();
+</script>
+</body>
+</html>

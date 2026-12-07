@@ -3,8 +3,33 @@
 slide-level: 1
 format:
   revealjs:
-    footer: '<span class="footer-text">CS 418, Intro to Data Science — Final Exam</span><span class="footer-text"><a href="https://dodatascience.fun/slides/final.html">dodatascience.fun/slides/final</a></span>'
+    footer: '<span class="footer-text">CS 418, Intro to Data Science, Final Exam</span><span class="footer-text"><a href="https://dodatascience.fun/slides/final.html">dodatascience.fun/slides/final</a></span>'
 ---
+
+# Final Exam {#final-title .course-title data-state="photo-title final-title" background-video="../assets/rara-avis/rara-avis-orbit.mp4" background-video-loop="true" background-video-muted="true" background-color="#ffffff" data-radio-src="https://radio.stereoscenic.com/asp-h" data-radio-label="Ambient" data-radio-only="true"}
+
+<p class="rara-credit">Simulation of <em>Rara Avis</em> (2001), Ralph Helmick and Stuart Schecter, Chicago Midway International Airport (<a href="https://chicago.gov/city/en/depts/dca/supp_info/chicago_s_publicartralphhelmickandstuartschectersraraavis.html">City of Chicago DCASE</a>; <a href="https://culturenow.org/site/a61ac0e6-142a-474e-a938-7ce74b0fd97a">CultureNow</a>).</p>
+
+<style>
+/* Title slide: dark title on the white Rara Avis loop, which is rendered white for projection. data-state="photo-title" stays for the frosted footer and the radio pill; the section drops its own background and the orange top rule so the video shows edge to edge. The credit sits under the bird, clear of the title on the left. */
+.reveal .slides section#final-title {
+  background: transparent !important;
+  border-top: none !important;
+}
+/* photo-title turns the footer's top hairline translucent white, which vanishes on white; bring back the standard decks' hairline. */
+.final-title .reveal.reveal .footer { border-top-color: #e8e8e8; }
+.reveal .slides section#final-title p.rara-credit {
+  position: absolute;
+  right: 40px;
+  bottom: 24px;
+  width: 560px;
+  margin: 0;
+  font-size: 0.5rem;
+  line-height: 1.35;
+  text-align: right;
+}
+.reveal .slides section#final-title p.rara-credit a { color: inherit; text-decoration: underline; }
+</style>
 
 # don't start the final until 9am {#before-nine .split}
 

@@ -194,6 +194,6 @@ Take a picture of your worksheet, upload it in Canvas
 - Bergstrom & West, *Calling Bullshit*, [3.5: Common Causes](https://www.youtube.com/watch?v=5iVN13tbVNc) (video, 10 min).
 - Slides developed using materials from [Elena Zheleva](https://www.cs.uic.edu/~elena/), [Gonzalo Bello Lander](https://cs.uic.edu/profiles/gonzalo-bello/), the Berkeley DS 100 team, Marine Carpuat, and Brian Ziebart.
 - Orange Line photo: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:20040428_29_CTA_Orange_Line_Kedzie_Station_(7518020040).jpg), CC BY 2.0, David Wilson. See `docs/assets/orange-line-stops-better/SOURCES.md`.
-- Slide deck built with [Quarto](https://quarto.org/) revealjs.
+- Slide deck built with [Quarto](https://quarto.org/) revealjs; supporting code modified and in some cases generated with LLM coding harnesses ([Pi](https://pi.dev), Codex, Claude Code, Copilot), using open-source models via [Ollama](https://ollama.com) and proprietary models.
 - Title font is Big Shoulders; Body font is [Libre Franklin](https://en.wikipedia.org/wiki/Franklin_Gothic#Libre_Franklin).
 :::

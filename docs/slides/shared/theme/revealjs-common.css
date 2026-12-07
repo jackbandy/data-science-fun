@@ -48,6 +48,12 @@
   border-radius: 999px 0 0 999px;
 }
 
+/* A one-station deck (data-radio-only) has no caret, so the play button is the whole pill. */
+.reveal .footer .radio-toggle.radio-single .radio-toggle-main {
+  padding-right: 10px;
+  border-radius: 999px;
+}
+
 .reveal .footer .radio-toggle .radio-toggle-caret {
   padding: 3px 8px 3px 6px;
   border-left: 1px solid currentColor;

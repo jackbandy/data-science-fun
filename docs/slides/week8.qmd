@@ -2019,7 +2019,7 @@ $$P(\text{spam} \mid \text{free}) = \frac{0.25 \times 0.5}{0.25 \times 0.5 + 0.0
 1. GitHub source: <https://github.com/jackbandy/data-science-fun/blob/main/docs/slides/week8.qmd>.
 2. Lane 8 & Robby East, ["Penguin Parade"](https://lane8.bandcamp.com/track/penguin-parade), from *Penguin Parade / Adelie* (2026), via Bandcamp. Day 2 title-slide music.
 3. Slides developed using materials from [Elena Zheleva](https://www.cs.uic.edu/~elena/) and [Gonzalo Bello Lander](https://cs.uic.edu/profiles/gonzalo-bello/), the Berkeley DS 100 team, Marine Carpuat, and Brian Ziebart.
-4. Slide deck built with [Quarto](https://quarto.org/) revealjs.
+4. Slide deck built with [Quarto](https://quarto.org/) revealjs; supporting code modified and in some cases generated with LLM coding harnesses ([Pi](https://pi.dev), Codex, Claude Code, Copilot), using open-source models via [Ollama](https://ollama.com) and proprietary models.
 5. Title font is Big Shoulders; Body font is [Libre Franklin](https://en.wikipedia.org/wiki/Franklin_Gothic#Libre_Franklin).
 6. Sam Lau, Joey Gonzalez, and Deb Nolan, *[Learning Data Science](https://learningds.org/)* (O'Reilly, 2023), ch. 4 ("Modeling with Summary Statistics"), ch. 15 ("Linear Models"), §16.1 ("Overfitting"), and §16.6 ("Model Bias and Variance").
 7. Scott Fortmann-Roe, ["Understanding the Bias-Variance Tradeoff"](https://web.archive.org/web/20130301064623/http://scott.fortmann-roe.com/docs/BiasVariance.html) (June 2012). The bulls-eye figure is redrawn after his.

@@ -2013,7 +2013,7 @@ Discuss with your elbow neighbor(s):
 1. GitHub source: <https://github.com/jackbandy/data-science-fun/blob/main/docs/slides/week1.qmd>.
 2. Slides developed using materials from [Elena Zheleva](https://www.cs.uic.edu/~elena/), [Gonzalo Bello Lander](https://cs.uic.edu/profiles/gonzalo-bello/), the [Berkeley DS 100 team](https://ds100.org/), [Marine Carpuat](https://www.cs.umd.edu/~marine/), and [Brian Ziebart](https://cs.uic.edu/profiles/brian-ziebart).
 3. [Elda Shatro](https://github.com/eldashatro4) contributed to these slides.
-4. Slide deck built with [Quarto](https://quarto.org/) revealjs.
+4. Slide deck built with [Quarto](https://quarto.org/) revealjs; supporting code modified and in some cases generated with LLM coding harnesses ([Pi](https://pi.dev), Codex, Claude Code, Copilot), using open-source models via [Ollama](https://ollama.com) and proprietary models.
 5. Title font is Big Shoulders; Body font is [Libre Franklin](https://en.wikipedia.org/wiki/Franklin_Gothic#Libre_Franklin).
 6. Colleen McClain, Monica Anderson, Olivia Sidoti, and William Bishop, ["How Teens Use and View AI"](https://www.pewresearch.org/internet/2026/02/24/how-teens-use-and-view-ai/), Pew Research Center, February 24, 2026; the chart of teen AI chatbot uses is reproduced from that report.
 7. Drew Conway, [*The Data Science Venn Diagram*](http://drewconway.com/zia/2013/3/26/the-data-science-venn-diagram) (2010), [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/); the remixed Venn diagrams in this deck are derived from it.

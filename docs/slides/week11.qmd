@@ -208,5 +208,5 @@ Consider utility as **watch percentage** (blank = never clicked/watched)
 2. Recommendation systems content follows Leskovec, Rajaraman & Ullman, [*Mining of Massive Datasets*](http://www.mmds.org/), Chapter 9.
 3. Linden, Smith & York, "Amazon.com recommendations: item-to-item collaborative filtering," *IEEE Internet Computing* 7:1 (2003). <https://doi.org/10.1109/MIC.2003.1167344>
 4. Slides developed using materials from [Elena Zheleva](https://www.cs.uic.edu/~elena/) and [Gonzalo Bello Lander](https://cs.uic.edu/profiles/gonzalo-bello/), the Berkeley DS 100 team, Marine Carpuat, and Brian Ziebart.
-5. Slide deck built with [Quarto](https://quarto.org/) revealjs.
+5. Slide deck built with [Quarto](https://quarto.org/) revealjs; supporting code modified and in some cases generated with LLM coding harnesses ([Pi](https://pi.dev), Codex, Claude Code, Copilot), using open-source models via [Ollama](https://ollama.com) and proprietary models.
 6. Title font is Big Shoulders; Body font is [Libre Franklin](https://en.wikipedia.org/wiki/Franklin_Gothic#Libre_Franklin).

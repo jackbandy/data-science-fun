@@ -2083,7 +2083,7 @@ A family of distances for continuous attributes, with $p$ attributes:
 
 1. GitHub source: <https://github.com/jackbandy/data-science-fun/blob/main/docs/slides/week9.qmd>.
 2. Slides developed using materials from [Elena Zheleva](https://www.cs.uic.edu/~elena/) and [Gonzalo Bello Lander](https://cs.uic.edu/profiles/gonzalo-bello/), the Berkeley DS 100 team, Marine Carpuat, and Brian Ziebart.
-3. Slide deck built with [Quarto](https://quarto.org/) revealjs.
+3. Slide deck built with [Quarto](https://quarto.org/) revealjs; supporting code modified and in some cases generated with LLM coding harnesses ([Pi](https://pi.dev), Codex, Claude Code, Copilot), using open-source models via [Ollama](https://ollama.com) and proprietary models.
 4. Title font is Big Shoulders; Body font is [Libre Franklin](https://en.wikipedia.org/wiki/Franklin_Gothic#Libre_Franklin).
 5. Hal Daumé III, *[A Course in Machine Learning](http://ciml.info/)*, v0.99, [ch. 1](http://ciml.info/dl/v0_99/ciml-v0_99-ch01.pdf) ("Decision Trees"), [ch. 2](http://ciml.info/dl/v0_99/ciml-v0_99-ch02.pdf) ("Limits of Learning"), [ch. 3](http://ciml.info/dl/v0_99/ciml-v0_99-ch03.pdf) ("Geometry and Nearest Neighbors"), [ch. 7](http://ciml.info/dl/v0_99/ciml-v0_99-ch07.pdf) ("Linear Models"), and [ch. 11](http://ciml.info/dl/v0_99/ciml-v0_99-ch11.pdf) ("Kernel Methods").
 6. Gonzalo Bello Lander, CS 418 Lecture 12 ("Classification (I): Basic Concepts & Decision Trees") and Lecture 13 ("Classification (II): More Classification Techniques"), 2026. The tax-cheating tree and Exercises 12.2–12.4 and 13.1 are from these slides.

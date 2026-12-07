@@ -2610,7 +2610,7 @@ Week 9's RBF-kernel SVM, bill length and flipper length, 5-fold cross-validated.
 
 1. GitHub source: <https://github.com/jackbandy/data-science-fun/blob/main/docs/slides/week10.qmd>.
 2. Slides developed using materials from [Elena Zheleva](https://www.cs.uic.edu/~elena/) and [Gonzalo Bello Lander](https://cs.uic.edu/profiles/gonzalo-bello/), the Berkeley DS 100 team, Marine Carpuat, and Brian Ziebart.
-3. Slide deck built with [Quarto](https://quarto.org/) revealjs.
+3. Slide deck built with [Quarto](https://quarto.org/) revealjs; supporting code modified and in some cases generated with LLM coding harnesses ([Pi](https://pi.dev), Codex, Claude Code, Copilot), using open-source models via [Ollama](https://ollama.com) and proprietary models.
 4. Title font is Big Shoulders; Body font is [Libre Franklin](https://en.wikipedia.org/wiki/Franklin_Gothic#Libre_Franklin).
 5. Elena Zheleva, CS 418 lecture slides, Mar. 10 and Mar. 19, 2026 (using materials by the Berkeley DS 100 team, Marine Carpuat, and Brian Ziebart).
 6. Gonzalo Bello Lander, CS 418 Lecture 14 ("Clustering (I): Basic Concepts & Hierarchical Clustering") and Lecture 15 ("Clustering (II): More Clustering Techniques"), 2026. Exercises 14.1, 14.2, 15.2, 15.3, and 15.4 are from these slides. Sensitivity, specificity, ROC, and AUC follow his Bonus Lecture, "Classification (III): Ensemble Methods and the Class Imbalance Problem" (Mar. 4, 2026).

@@ -795,6 +795,6 @@ How many people enter the Adams/Wabash station on a typical weekday?
 - Battery-life example and tip-percentage estimators adapted from Elena Zheleva's CS 418 slides on hypothesis testing and estimation (2026), which use materials from the Berkeley DS 100 team and Gonzalo Bello.
 - 2020 Census differential privacy: U.S. Census Bureau, ["Understanding Differential Privacy"](https://www.census.gov/programs-surveys/decennial-census/decade/2020/planning-management/process/disclosure-avoidance/differential-privacy.html).
 - Slides developed using materials from [Elena Zheleva](https://www.cs.uic.edu/~elena/) and [Gonzalo Bello Lander](https://cs.uic.edu/profiles/gonzalo-bello/), the Berkeley DS 100 team, Marine Carpuat, and Brian Ziebart.
-- Slide deck built with [Quarto](https://quarto.org/) revealjs.
+- Slide deck built with [Quarto](https://quarto.org/) revealjs; supporting code modified and in some cases generated with LLM coding harnesses ([Pi](https://pi.dev), Codex, Claude Code, Copilot), using open-source models via [Ollama](https://ollama.com) and proprietary models.
 - Title font is Big Shoulders; Body font is [Libre Franklin](https://en.wikipedia.org/wiki/Franklin_Gothic#Libre_Franklin).
 :::

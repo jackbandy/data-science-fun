@@ -1,5 +1,5 @@
 <script>
-// Footer radio pill: Chicago student and independent stations plus Lofi Girl's "Lofi House Vol. 1" album. The caret opens the station menu; the pill plays or stops the selected one. Shows on photo-title slides only, and stays visible while playing so it can always be stopped. A slide with data-radio-src (and optional data-radio-label) offers that file on loop instead, until a station is picked from the menu.
+// Footer radio pill: Chicago student and independent stations plus Lofi Girl's "Lofi House Vol. 1" album. The caret opens the station menu; the pill plays or stops the selected one. Shows on photo-title slides only, and stays visible while playing so it can always be stopped. A slide with data-radio-src (and optional data-radio-label) offers that file on loop instead, until a station is picked from the menu. Adding data-radio-only to that slide makes its source the deck's only option: the menu and caret go away.
 // Radio streams are plain Shoutcast/Icecast URLs an <audio> element plays directly (UIC Radio's comes from https://us7.maindigitalstream.com/4672/?pl=vlc). Every stream host must also be in media-src in includes/crawler-policy.html.
 // The album plays in Bandcamp's own embed (frame-src bandcamp.com), since it is all rights reserved. The embed has no autoplay, loop, or control API, so stopping removes the iframe.
 (() => {
@@ -205,6 +205,13 @@
       '<button type="button" class="radio-toggle-caret" aria-haspopup="menu" aria-expanded="false" aria-label="Choose a station" title="Choose a station"><span class="radio-toggle-icon" aria-hidden="true">' + CARET + "</span></button>";
     main = pill.querySelector(".radio-toggle-main");
     caret = pill.querySelector(".radio-toggle-caret");
+    // A deck can offer one station only: data-radio-only on the slide that carries data-radio-src (the final exam's title slide does). That stream then stands in for the station menu on every slide.
+    const only = document.querySelector(".reveal .slides section[data-radio-only][data-radio-src]");
+    if (only) {
+      chosen = current = { id: "only", name: only.dataset.radioLabel || "Music", note: "this deck's music", stream: only.dataset.radioSrc };
+      pill.classList.add("radio-single");
+      caret.remove();
+    }
     buildMenu();
     setState(false, false);
     main.addEventListener("click", toggle);

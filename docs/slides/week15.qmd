@@ -116,6 +116,6 @@ Jack Bandy, 2026
 - Lau, Gonzalez & Nolan, *[Learning Data Science](https://learningds.org/)*, [Chapter 1: The Data Science Lifecycle](https://learningds.org/ch/01/lifecycle_intro.html).
 - *Ethics in Data Science* (course mini-book), [Chapter 6: Conclusion](../ethics-in-data-science/book/06-conclusions.html).
 - Orange Line photo: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Chicago_Midway_Airport_Aerial_(50561587736).jpg), CC BY-SA 2.0, formulanone. See `docs/assets/orange-line-stops-better/SOURCES.md`.
-- Slide deck built with [Quarto](https://quarto.org/) revealjs.
+- Slide deck built with [Quarto](https://quarto.org/) revealjs; supporting code modified and in some cases generated with LLM coding harnesses ([Pi](https://pi.dev), Codex, Claude Code, Copilot), using open-source models via [Ollama](https://ollama.com) and proprietary models.
 - Title font is Big Shoulders; Body font is [Libre Franklin](https://en.wikipedia.org/wiki/Franklin_Gothic#Libre_Franklin).
 :::

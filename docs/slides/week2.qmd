@@ -2828,7 +2828,7 @@ $$\text{median} = \frac{80+84}{2} = 82
 
 1. GitHub source: <https://github.com/jackbandy/data-science-fun/blob/main/docs/slides/week2.qmd>.
 2. Slides developed using materials from [Elena Zheleva](https://www.cs.uic.edu/~elena/) and [Gonzalo Bello Lander](https://cs.uic.edu/profiles/gonzalo-bello/), the Berkeley DS 100 team, Marine Carpuat, and Brian Ziebart.
-3. Slide deck built with [Quarto](https://quarto.org/) revealjs.
+3. Slide deck built with [Quarto](https://quarto.org/) revealjs; supporting code modified and in some cases generated with LLM coding harnesses ([Pi](https://pi.dev), Codex, Claude Code, Copilot), using open-source models via [Ollama](https://ollama.com) and proprietary models.
 4. Title font is Big Shoulders; Body font is [Libre Franklin](https://en.wikipedia.org/wiki/Franklin_Gothic#Libre_Franklin).
 5. [Elda Shatro](https://github.com/eldashatro4) contributed to the Statistics Review slides.
 6. The Statistics Review follows Gonzalo Bello's CS 418 lectures 02–04, "Preliminaries: Probability & Statistics (I)–(III)," which in turn cite Diez, Barr & Çetinkaya-Rundel, *OpenIntro Statistics* (2015); Grus, *Data Science from Scratch* (2015); and OpenStax, *Introductory Statistics* (2016).
