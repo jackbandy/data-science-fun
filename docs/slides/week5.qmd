@@ -1513,11 +1513,11 @@ For each question, discuss with your elbow neighbors which plot(s) you could use
 ## Pie vs. Bar Example: The Pies {.image-frame-slide}
 
 ::: {.content-visible when-format="html"}
-![](../assets/pi-donut-demos/piecharts-remix01.svg)
+![](../assets/pi-donut-demos/piecharts-remix01.svg){alt="Three pie charts labeled A, B, and C, each with five slices numbered 1 to 5, where the slices in every chart look close to the same size"}
 :::
 
 ::: {.content-visible when-format="pdf"}
-![](../assets/pi-donut-demos/piecharts-remix01.svg)
+![](../assets/pi-donut-demos/piecharts-remix01.svg){alt="Three pie charts labeled A, B, and C, each with five slices numbered 1 to 5, where the slices in every chart look close to the same size"}
 :::
 
 ---
@@ -1525,11 +1525,11 @@ For each question, discuss with your elbow neighbors which plot(s) you could use
 ## Pie vs. Bar Example: The Bars {.image-frame-slide}
 
 ::: {.content-visible when-format="html"}
-![](../assets/pi-donut-demos/piecharts-remix02.svg)
+![](../assets/pi-donut-demos/piecharts-remix02.svg){alt="Three bar charts of the same data as pie charts A, B, and C, where the first chart rises from about 17 to 23, the second stays near 20 for every bar, and the third falls from about 23 to 17"}
 :::
 
 ::: {.content-visible when-format="pdf"}
-![](../assets/pi-donut-demos/piecharts-remix02.svg)
+![](../assets/pi-donut-demos/piecharts-remix02.svg){alt="Three bar charts of the same data as pie charts A, B, and C, where the first chart rises from about 17 to 23, the second stays near 20 for every bar, and the third falls from about 23 to 17"}
 :::
 
 ---
@@ -1537,11 +1537,11 @@ For each question, discuss with your elbow neighbors which plot(s) you could use
 ## Pie vs. Bar: Three Comparisons {.image-frame-slide}
 
 ::: {.content-visible when-format="html"}
-![](../assets/pi-donut-demos/Piecharts.svg)
+![](../assets/pi-donut-demos/Piecharts.svg){alt="Pie charts A, B, and C in the top row and bar charts of the same five values in the bottom row, where the bars show a rising, flat, and falling pattern that is hard to see in the pies"}
 :::
 
 ::: {.content-visible when-format="pdf"}
-![](../assets/pi-donut-demos/Piecharts.svg)
+![](../assets/pi-donut-demos/Piecharts.svg){alt="Pie charts A, B, and C in the top row and bar charts of the same five values in the bottom row, where the bars show a rising, flat, and falling pattern that is hard to see in the pies"}
 :::
 
 ::: {.caption}
@@ -1647,11 +1647,11 @@ Same six numbers, same order, same colors, as a donut (torus?)
 ## Donut in the Wild: FIFA World Cup 2026 {.image-frame-slide}
 
 ::: {.content-visible when-format="html"}
-![](../assets/pi-donut-demos/fifa-possession-example.jpeg)
+![](../assets/pi-donut-demos/fifa-possession-example.jpeg){alt="TV broadcast graphic from a 2026 FIFA World Cup Group K match between Colombia and DR Congo, tied 0 to 0 at 26:40, with a donut chart of possession showing Colombia 63 percent, DR Congo 27 percent, and in contest 10 percent"}
 :::
 
 ::: {.content-visible when-format="pdf"}
-![](../assets/pi-donut-demos/fifa-possession-example.jpeg)
+![](../assets/pi-donut-demos/fifa-possession-example.jpeg){alt="TV broadcast graphic from a 2026 FIFA World Cup Group K match between Colombia and DR Congo, tied 0 to 0 at 26:40, with a donut chart of possession showing Colombia 63 percent, DR Congo 27 percent, and in contest 10 percent"}
 :::
 
 

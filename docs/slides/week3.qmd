@@ -1431,7 +1431,7 @@ df.filter(pl.col("miles") > 15).select("trip", "miles")
 
 ## How Do We Store This Data? {.business-card-slide}
 
-![](../assets/slides-misc/tyler-durden-business-card.png)
+![](../assets/slides-misc/tyler-durden-business-card.png){alt="Tan business card for Paper Street Soap Co. with a drawing of two angels at a fountain, the words All Natural and Handmade, the name Tyler Durden, a phone number, and the address 537 Paper Street, Bradford, 19808"}
 
 ---
 
@@ -1662,11 +1662,11 @@ Tyler Durden | Paper Street Soap Co. | All Natural Handmade |
 ## What About More Complex Data? {.image-frame-slide}
 
 ::: {.content-visible when-format="html"}
-![](../assets/three-dimensional-array/three-dimensional-array.svg)
+![](../assets/three-dimensional-array/three-dimensional-array.svg){alt="Three grids drawn one after another along a dashed arrow labeled time, where each grid has rows labeled latitude and columns labeled longitude, showing data stored as a three-dimensional array"}
 :::
 
 ::: {.content-visible when-format="pdf"}
-![](../assets/three-dimensional-array/three-dimensional-array.svg)
+![](../assets/three-dimensional-array/three-dimensional-array.svg){alt="Three grids drawn one after another along a dashed arrow labeled time, where each grid has rows labeled latitude and columns labeled longitude, showing data stored as a three-dimensional array"}
 :::
 
 ---
