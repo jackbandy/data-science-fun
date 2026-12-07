@@ -1201,7 +1201,7 @@ lo, hi = q1 - 1.5 * iqr, q3 + 1.5 * iqr
 ## The Shape of a Distribution {.text-figure-slide}
 
 ::: {.aside-note}
-*Learning Data Science*, [Section 10.2: What to Look For in a Distribution](https://learningds.org/ch/10/eda_distributions.html#what-to-look-for-in-a-distribution)
+*Learning Data Science*, [Section 10.2: What to Look For in a Distribution](https://learningds.org/ch/10/eda_distributions.html#what-to-look-for-in-a-distribution) · Try it: [What happens to the average when one person reads 100 books?](/reading-averages/) (by Nishant Patel)
 :::
 
 :::: {.columns}

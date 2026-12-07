@@ -1,19 +1,25 @@
+---
+sitemap: false
+---
 <!doctype html>
 <!-- NOTICE: This teaching demo was drafted with assistance from OpenAI Codex. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include crawler-policy.html %}
   <title>What happens to the average when one person reads 100 books?</title>
   <style>
+    @font-face { font-family: "Big Shoulders"; src: url("../assets/fonts/big-shoulders/BigShoulders.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
+    @font-face { font-family: "Libre Franklin"; src: url("../assets/fonts/libre-franklin/LibreFranklin.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
     :root { --ink: #1a1a1a; --orange: #b63417; --teal: #156775; --rule: #d8d5cd; }
     * { box-sizing: border-box; }
-    body { margin: 0; background: #faf9f5; color: var(--ink); font: 1rem/1.5 Arial, sans-serif; }
+    body { margin: 0; background: #faf9f5; color: var(--ink); font: 1rem/1.5 "ITC Franklin Gothic", "Libre Franklin", "Franklin Gothic", "Franklin Gothic Medium", Arial, sans-serif; }
     main { width: min(100% - 2rem, 46rem); margin: 2rem auto 4rem; }
     a { color: var(--teal); text-underline-offset: .2em; }
     h1, h2, p, figure { margin: 0; }
-    h1 { max-width: 21ch; margin: .6rem 0 1.5rem; font: bold clamp(2rem, 6vw, 3.5rem)/1.04 Georgia, serif; }
-    h2, figcaption { font: bold 1.5rem/1.2 Georgia, serif; }
+    h1 { max-width: 21ch; margin: .6rem 0 1.5rem; font: 700 clamp(2rem, 6vw, 3.5rem)/1.04 "Big Shoulders", "Arial Narrow", Arial, sans-serif; }
+    h2, figcaption { font: 720 1.5rem/1.2 "ITC Franklin Gothic", "Libre Franklin", "Franklin Gothic", "Franklin Gothic Medium", Arial, sans-serif; }
     figure { padding: 1.2rem; background: white; border: 1px solid var(--rule); border-top: 4px solid var(--ink); }
     .unit { margin: .25rem 0 .75rem; color: #535353; font-size: .9rem; }
     .row { display: grid; grid-template-columns: 4.1rem minmax(0, 1fr) 3rem; align-items: center; gap: .7rem; min-height: 1.8rem; }
@@ -95,55 +101,6 @@
     <p>Which statistic would you use to describe a typical respondent in each group, and why?</p>
   </section>
 </main>
-<script>
-  const slider = document.querySelector('#books');
-  const plot = document.querySelector('#plot');
-  const fixedBooks = [1, 2, 4, 5];
-
-  // A row has a label, a mark on the shared scale, and an exact value.
-  function addRow(label, classes) {
-    const row = document.createElement('div');
-    row.className = 'row ' + classes;
-    row.innerHTML = '<span class="label"></span><span class="track" aria-hidden="true"><span class="mark"></span></span><span class="value"></span>';
-    row.querySelector('.label').textContent = label;
-    plot.append(row);
-    return row;
-  }
-
-  function place(row, books) {
-    // The axis runs from 0 to 100, so a book count is also a percentage.
-    row.style.setProperty('--position', books + '%');
-    row.querySelector('.value').textContent = books;
-  }
-
-  const names = ['Ari', 'Bo', 'Kai', 'Lee'];
-  names.forEach((name, index) => place(addRow(name, 'reader'), fixedBooks[index]));
-  const samRow = addRow('Sam', 'reader adjustable');
-  const meanRow = addRow('Mean', 'summary mean');
-  const medianRow = addRow('Median', 'summary median');
-  function update() {
-    const sam = slider.valueAsNumber;
-    const counts = [...fixedBooks, sam];
-    const total = counts.reduce((sum, count) => sum + count, 0);
-    const mean = total / counts.length;
-    const median = counts[2]; // Already sorted: Sam always has at least 8 books.
-    place(samRow, sam);
-    place(meanRow, mean);
-    place(medianRow, median);
-    document.querySelector('#stats').textContent = 'Mean ' + mean + ', median ' + median + '.';
-    document.querySelector('#reason').textContent =
-      'The five readers total ' + total + ' books, so the mean is ' + total + ' ÷ 5 = ' + mean +
-      '. In order, their counts are ' + counts.join(', ') + '. The third count is ' + median +
-      ', so it is the median. Adding five books to Sam’s count raises the mean by one book and leaves the middle reader in place.';
-  }
-
-  slider.addEventListener('input', update);
-  document.querySelector('#reset').addEventListener('click', () => {
-    slider.value = 8;
-    update();
-    slider.focus();
-  });
-  update();
-</script>
+<script src="reading-averages.js"></script>
 </body>
 </html>
