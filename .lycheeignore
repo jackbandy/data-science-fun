@@ -52,6 +52,9 @@ https://.*\.uic\.edu/.*login
 # range rather than being slow. The link itself is good.
 ^https://xcelab\.net/rm/statistical-rethinking/?$
 
+# WLUW's live audio stream (radio pill in docs/slides/shared/includes/radio-player-after-body.html). It answers 200 audio/aacp at once, but the body never ends, so lychee times out reading it. The link itself is good.
+^https://ice26\.securenetsystems\.net/WLUW$
+
 # --- Placeholders, not real links --------------------------------------------
 # Jekyll/Quarto template code that gets filled in when the site is built.
 .*\{\{.*\}\}.*
