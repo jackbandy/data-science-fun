@@ -6,7 +6,7 @@ ai_policy: double-red
 draft: false
 ---
 
-# Checkpoint Eight: Peer Assessment
+# Checkpoint Nine: Peer Assessment
 
 This last checkpoint is a short survey in Canvas. You will rate yourself and each group member on how well they contributed and fulfilled their responsibilities in the group project. These ratings should reflect each individual's level of participation, effort, cooperation, and sense of responsibility (not their technical/academic ability).
 
