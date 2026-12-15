@@ -370,7 +370,7 @@
           escapeHtml(point.data.domain) +
           "</b><br><span>" +
           plural(point.data.count, "link", "links") +
-          " &middot; " +
+          ", " +
           plural(point.data.unique, "unique URL", "unique URLs") +
           "</span>"
         );
@@ -443,7 +443,7 @@
           escapeHtml(point.data.word) +
           "</b><br><span>" +
           plural(point.data.count, "time", "times") +
-          " &middot; rank " +
+          ", rank " +
           num(point.x) +
           "</span>"
         );

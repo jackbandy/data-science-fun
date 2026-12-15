@@ -17,4 +17,4 @@ The photographer's site asserts full copyright and asks that the images not be r
 ## Links
 
 - Photo page — Carl Donohue, "Polar Bear in a Blizzard," Skolai Images: <https://www.skolaiimages.com/photo/polar-bear-in-a-blizzard-photo/>
-- Photographer: <https://www.skolaiimages.com/> · contact form on the photo page
+- Photographer: <https://www.skolaiimages.com/> (contact form on the photo page)

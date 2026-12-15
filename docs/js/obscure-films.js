@@ -328,7 +328,7 @@
       h.addEventListener("mouseenter", function () {
         var b = BARS[+h.getAttribute("data-i")];
         tt.innerHTML = "<b>more votes than " + fmtPct(moreThan(b.high)) + " – " + fmtPct(moreThan(b.low)) + "</b><br>" +
-          fmt(b.count) + " films · " + fmt(b.totalVotes) + " votes";
+          fmt(b.count) + " films, " + fmt(b.totalVotes) + " votes";
         tt.setAttribute("data-visible", "true");
       });
       h.addEventListener("mousemove", function (e) {
@@ -381,10 +381,9 @@
 
       var meta = document.createElement("p");
       meta.className = "obscure-card-meta";
-      var bits = [];
-      if (m.y && m.y !== "\\N") bits.push(m.y);
-      if (m.g && m.g !== "\\N") bits.push(m.g.replace(/,/g, ", "));
-      meta.textContent = bits.join(" · ");
+      var year = m.y && m.y !== "\\N" ? m.y : "";
+      var genres = m.g && m.g !== "\\N" ? m.g.replace(/,/g, ", ") : "";
+      meta.textContent = year && genres ? year + " (" + genres + ")" : year || genres;
 
       // Rating, votes, and the popularity percentile this film sits at — each on
       // its own line, grouped together.

@@ -10,16 +10,16 @@ Visual conventions for figures, diagrams, and slide assets. Mirrors the guide in
 
 From `docs/slides/shared/theme/uic-orange-reveal.scss`. Orange = brand accent; rest is neutral.
 
-- `#f9461c` — orange (brand / links) · `$orange`
-- `#c83214` — orange dark (hover / emphasis) · `$orange-dark`
-- `#1a1a1a` — ink (headings, strong text) · `$ink`
-- `#444` — body text · `$text`
-- `#565a5c` — steel · `$steel`
-- `#777` — muted · `$muted`
-- `#aaa` — quiet · `$quiet`
-- `#fff` — paper / background · `$paper`
-- `#f4f4f2` — soft gray (code/panels) · `$soft-gray`
-- `#ddd` — border · `$border`
+- `#f9461c` — orange (brand / links), `$orange`
+- `#c83214` — orange dark (hover / emphasis), `$orange-dark`
+- `#1a1a1a` — ink (headings, strong text), `$ink`
+- `#444` — body text, `$text`
+- `#565a5c` — steel, `$steel`
+- `#777` — muted, `$muted`
+- `#aaa` — quiet, `$quiet`
+- `#fff` — paper / background, `$paper`
+- `#f4f4f2` — soft gray (code/panels), `$soft-gray`
+- `#ddd` — border, `$border`
 
 Figures:
 - default to grayscale neutrals; orange only as an accent on the focal element
@@ -29,7 +29,7 @@ Figures:
 
 We follow the [CTA Trademark Guidelines for Developers](https://www.transitchicago.com/developers/branding/). The aesthetic is a **minimal** read of the CTA system: the official route color as a sparing accent, everything else neutral.
 
-- **Official `'L'` route colors** — CTA explicitly encourages developers to use these "to help people immediately associate the output of your application with…the same visual cues." This repo's accent is the **Orange Line `#F9461C`** (matches `$orange` exactly). Full spec for reference: Red `#C60C30` · Blue `#00A1DE` · Brown `#62361B` · Green `#009B3A` · Orange `#F9461C` · Purple `#522398` · Pink `#E27EA6` · Yellow `#F9E300`; **Sign Grey `#565A5C`** (official neutral = our `$steel`).
+- **Official `'L'` route colors** — CTA explicitly encourages developers to use these "to help people immediately associate the output of your application with…the same visual cues." This repo's accent is the **Orange Line `#F9461C`** (matches `$orange` exactly). Full spec for reference: Red `#C60C30`, Blue `#00A1DE`, Brown `#62361B`, Green `#009B3A`, Orange `#F9461C`, Purple `#522398`, Pink `#E27EA6`, Yellow `#F9E300`; **Sign Grey `#565A5C`** (official neutral = our `$steel`).
 - **No CTA logos or marks** — per the guidelines, "Don't use any CTA logo…or any approximations thereof" (incl. the CTA circle logo and text-based logos). Use route *colors* + an original transit motif only; never imply CTA affiliation. (Same disclaimer as the site FAQ.)
 - **Minimal by default** — orange as an accent on the focal element; neutrals carry everything else.
 

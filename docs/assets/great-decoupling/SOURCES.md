@@ -39,8 +39,8 @@ The article's second chart
 - Direct image, chart 1 (full resolution), hosted by AVC:
   <https://avc.com/content/uploads/2015/05/decoupling.png>
 - Archived copies of the HBR article (archive.today), which still carry the
-  full-size chart assets: <https://archive.ph/zFnxf> (30 May 2015) ·
-  <https://archive.ph/yRUQa> (24 May 2015) · <https://archive.ph/zkylw> (2023)
+  full-size chart assets: <https://archive.ph/zFnxf> (30 May 2015),
+  <https://archive.ph/yRUQa> (24 May 2015), <https://archive.ph/zkylw> (2023)
 
 ---
 

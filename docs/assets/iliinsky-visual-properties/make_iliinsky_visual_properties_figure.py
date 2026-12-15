@@ -169,7 +169,7 @@ def example_position(x, y, w, h) -> list[str]:
 
 
 def example_labels(x, y, w, h) -> list[str]:
-    return [text(x + w / 2, y + h / 2 + 4, "1, 2, 3 · A, B, C", size=12, fill=ACCENT, anchor="middle")]
+    return [text(x + w / 2, y + h / 2 + 4, "1, 2, 3, A, B, C", size=12, fill=ACCENT, anchor="middle")]
 
 
 def example_length(x, y, w, h) -> list[str]:

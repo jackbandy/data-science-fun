@@ -1725,7 +1725,7 @@ def predict(day, mon):
     mu = intercept_s + dow_s[:, day] + month_s[:, mon]
     return rng.normal(mu, sigma_s)
 
-scenarios = {"Tue · Dec": (1, 11), "Wed · Sep": (2, 8), "Sun · Oct": (6, 9)}
+scenarios = {"Tue (Dec)": (1, 11), "Wed (Sep)": (2, 8), "Sun (Oct)": (6, 9)}
 frames = []
 for k, v in scenarios.items():
     r = predict(*v)

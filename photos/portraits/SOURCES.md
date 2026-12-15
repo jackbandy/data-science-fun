@@ -31,7 +31,7 @@ Photo by Mary Garrity, c. 1893. **Public domain.**
 
 ---
 
-## John Tukey — `tukey-john-1.jpeg` · `tukey-john-2.jpg`
+## John Tukey — `tukey-john-1.jpeg`, `tukey-john-2.jpg`
 - box plot and EDA methods
 - FFT algorithm and statistical computing
 
@@ -293,7 +293,7 @@ Oil on canvas by Paulin Jean-Baptiste Guérin (1783–1855), posthumous portrait
 
 ---
 
-## Pete Crow-Armstrong — `pete-crow-armstrong.jpg` · `pete-crow-armstrong-batting.jpg` · `pete-crow-armstrong-batting-full.jpg`
+## Pete Crow-Armstrong — `pete-crow-armstrong.jpg`, `pete-crow-armstrong-batting.jpg`, `pete-crow-armstrong-batting-full.jpg`
 - Chicago Cubs center fielder; "PCA on PCA" running example (Week 10)
 
 `pete-crow-armstrong-batting.jpg`: Photo by Minda Haas Kuhlmann, August 8, 2023, batting for the Iowa Cubs at Werner Park. **CC BY 2.0.** Tight crop, golden rectangle.

@@ -43,10 +43,10 @@ All three panels
 - Standalone ai2html graphic (public, no paywall):
   <https://infographics.economist.com/2026/20260822_WOC963/index.html>
 - Archived copies of the article (archive.today):
-  <https://archive.ph/IpzHi> (19 Aug 2026) · <https://archive.ph/NgYh4> ·
+  <https://archive.ph/IpzHi> (19 Aug 2026), <https://archive.ph/NgYh4>,
   <https://archive.ph/w1eng>
 - Instagram carousel (@theeconomist), slides 1 and 2:
-  <https://www.instagram.com/p/DcOyBg6m2RQ/?img_index=1> ·
+  <https://www.instagram.com/p/DcOyBg6m2RQ/?img_index=1>,
   <https://www.instagram.com/p/DcOyBg6m2RQ/?img_index=2>
 - Direct image for the share card:
   <https://www.economist.com/content-assets/images/20260822_WOT963.png>

@@ -18,7 +18,7 @@ Don Bradman and G. O. "Gubby" Allen tossing for innings, first Test at Brisbane,
 
 ### `tossing-up-for-the-young-roscius-1804.jpg`
 *Theatrical Amusement, or Tossing-up for the Young Roscius!* Two theatre managers toss a coin over the child actor William Betty — "Heads I win — Tails you lose." Published by W. Holland, London, Dec. 5, 1804. **Public domain.** Scan includes the LoC mount and gray scale; crop before use.
-[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Theatrical_amusement_or_Tossing_-_up_for_the_young_Roscius_!_LCCN2006680898.jpg) · [Library of Congress](http://hdl.loc.gov/loc.pnp/cph.3g13954)
+[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Theatrical_amusement_or_Tossing_-_up_for_the_young_Roscius_!_LCCN2006680898.jpg), [Library of Congress](http://hdl.loc.gov/loc.pnp/cph.3g13954)
 
 ### `bartholomew-heads-i-win-tails-you-lose-1912.jpg`
 *Heads I Win, Tails You Lose.* Roosevelt flips a coin labeled "Roosevelt Agreement" while Taft and Uncle Sam look on. Charles Lewis "Bart" Bartholomew, *Minneapolis Journal*, Jan. 11, 1912. **Public domain.**
@@ -38,7 +38,7 @@ First page of the memorandum opinion in *Sandvig v. Barr*, No. 16-1368 (JDB) (D.
 
 ### `boy-who-cried-wolf-milo-winter-1919.jpg`
 The shepherd's boy and the wolf, from *The Æsop for Children* (Rand McNally, 1919), illustrated by Milo Winter. **Public domain** (Project Gutenberg etext 19994). Used on the Week 2 Type I / Type II errors slide.
-[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Boy_Who_Cried_Wolf_-_Project_Gutenberg_etext_19994.jpg) · [Project Gutenberg](https://www.gutenberg.org/ebooks/19994)
+[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Boy_Who_Cried_Wolf_-_Project_Gutenberg_etext_19994.jpg), [Project Gutenberg](https://www.gutenberg.org/ebooks/19994)
 
 ### `tyler-durden-business-card.png`
 Recreation of Tyler Durden's business card from *Fight Club*, made by Wikimedia user Michaelpreid (2017) — a fan remake, not a studio still. **CC BY-SA 4.0.**

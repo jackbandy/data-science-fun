@@ -87,7 +87,7 @@ side is the maximum that server delivers.
 **File:** `walkway-construction-butterfly-columns-1964.jpg` (1196 × 1500)
 **Source:** https://collections.carli.illinois.edu/digital/collection/uic_fac/id/583/
 **Direct image:** https://collections.carli.illinois.edu/iiif/2/uic_fac:583/full/full/0/default.jpg
-**Identifier:** `003-03-08-01_H-604-003-078-1964.04.01-PP` · **Date:** 1964-04-01
+**Identifier:** `003-03-08-01_H-604-003-078-1964.04.01-PP`, **Date:** 1964-04-01
 **Photographer:** The Gibson Studios
 Phase 1 construction of the walkway system: the precast concrete "butterfly" columns and the
 granite deck slabs they carry, still shored with timber bracing.
@@ -98,7 +98,7 @@ granite deck slabs they carry, still shored with timber bracing.
 **File:** `walkway-and-great-court-1965.jpg` (1500 × 1195)
 **Source:** https://collections.carli.illinois.edu/digital/collection/uic_fac/id/443/
 **Direct image:** https://collections.carli.illinois.edu/iiif/2/uic_fac:443/full/full/0/default.jpg
-**Identifier:** `003-03-08-01_H-604-001-266-1965.01.04-PP` · **Date:** 1965-01-04
+**Identifier:** `003-03-08-01_H-604-001-266-1965.01.04-PP`, **Date:** 1965-01-04
 **Photographer:** The Gibson Studios
 View north during Phase 1, showing the walkway leading to the Great Court above the Lecture
 Center. The Union (now Student Center East) is at the right.
@@ -109,7 +109,7 @@ Center. The Union (now Student Center East) is at the right.
 **File:** `beneath-walkway-sel-1968.jpg` (1500 × 1186)
 **Source:** https://collections.carli.illinois.edu/digital/collection/uic_fac/id/2926/
 **Direct image:** https://collections.carli.illinois.edu/iiif/2/uic_fac:2926/full/full/0/default.jpg
-**Identifier:** `003-03-08-01_H-699-001-088-1968.04.25-NE-PN` · **Date:** 1968-04-25
+**Identifier:** `003-03-08-01_H-699-001-088-1968.04.25-NE-PN`, **Date:** 1968-04-25
 **Photographer:** McShane Fleming Studios
 View northeast at ground level under the deck as the walkway passes through the Science &
 Engineering Laboratory. This stretch rides on rectangular concrete piers rather than
@@ -121,7 +121,7 @@ Engineering Laboratory. This stretch rides on rectangular concrete piers rather 
 **File:** `enclosed-walkway-over-comed-substation-1968.jpg` (1500 × 1161)
 **Source:** https://collections.carli.illinois.edu/digital/collection/uic_fac/id/2944/
 **Direct image:** https://collections.carli.illinois.edu/iiif/2/uic_fac:2944/full/full/0/default.jpg
-**Identifier:** `003-03-08-01_H-699-001-092-1968.05.28-S-PN` · **Date:** 1968-05-28
+**Identifier:** `003-03-08-01_H-699-001-092-1968.05.28-S-PN`, **Date:** 1968-05-28
 **Photographer:** McShane Fleming Studios
 View south of the enclosed box-truss span carrying the walkway from the Art & Architecture
 Building over the Vernon Park Commonwealth Edison substation (demolished 2017). A gate
@@ -133,7 +133,7 @@ designed by Netsch is at the substation entrance, right; Grant Hall in the cente
 **File:** `walkway-to-taft-hall-1990s.jpg` (1500 × 1006)
 **Source:** https://collections.carli.illinois.edu/digital/collection/uic_fac/id/3141/
 **Direct image:** https://collections.carli.illinois.edu/iiif/2/uic_fac:3141/full/full/0/default.jpg
-**Identifier:** `003-03-08-01_H-699-003-119-1990s-PP` · **Date:** early 1990s (color print)
+**Identifier:** `003-03-08-01_H-699-003-119-1990s-PP`, **Date:** early 1990s (color print)
 View southeast from the deck showing the second-floor entrance to Taft Hall, with Taft,
 Burnham and Addams Halls inscribed on the granite side panel of the main walkway branch.
 Shot shortly before demolition.
@@ -144,7 +144,7 @@ Shot shortly before demolition.
 **File:** `walkway-demolition-1990s.jpg` (1500 × 1020)
 **Source:** https://collections.carli.illinois.edu/digital/collection/uic_fac/id/3321/
 **Direct image:** https://collections.carli.illinois.edu/iiif/2/uic_fac:3321/full/full/0/default.jpg
-**Identifier:** `003-03-08-01_H-699-003-165-1990s-PP` · **Date:** 1990s (color print)
+**Identifier:** `003-03-08-01_H-699-003-165-1990s-PP`, **Date:** 1990s (color print)
 View northeast from University Hall showing the walkway at the north entrance to campus
 being torn out, rubble piled at the left. West Harrison Street runs up the left side; the
 Student Residence & Commons Addition (now Student Residence & Commons West) is at upper center.
