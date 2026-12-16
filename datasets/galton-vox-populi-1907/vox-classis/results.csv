@@ -3,7 +3,9 @@ year,measure,value,unit,as_of,source_url,note
 2026,il_voting_age_population,10171209,people,2026-11-07 02:35 UTC,https://election.lab.ufl.edu/data-downloads/turnoutdata/Turnout_2026G_v0.2.csv,Census Vintage 2025 extrapolated to Nov. 1 2026
 2026,il_noncitizen_pct,8.20,percent,2026-11-07 02:35 UTC,https://election.lab.ufl.edu/data-downloads/turnoutdata/Turnout_2026G_v0.2.csv,
 2026,il_ineligible_felons,29078,people,2026-11-07 02:35 UTC,https://election.lab.ufl.edu/data-downloads/turnoutdata/Turnout_2026G_v0.2.csv,prison only; probation and parole are 0
-2026,il_total_ballots_counted,4300000,ballots,2026-11-07 02:35 UTC,https://election.lab.ufl.edu/data-downloads/turnoutdata/Turnout_2026G_v0.2.csv,"UF v0.2 SOURCE ""Initial Estimate"" (VEP turnout 46.20%); equals NBC 2026-11-04 09:39 ET counted + remaining, rounded; blank in v0.1"
+2026,il_total_ballots_counted,4283581,ballots,2026-12-08 17:46 UTC,https://election.lab.ufl.edu/data-downloads/turnoutdata/Turnout_2026G_v0.3.csv,"UF v0.3 STATUS ""Official"", SOURCE https://www.elections.il.gov/ElectionOperations/ElectionResults.aspx; as_of is the file's Last-Modified header; VAP, noncitizen %, ineligible felons, and VEP unchanged from v0.2"
+2026,il_vep_turnout_pct,46.02,percent,2026-12-08 17:46 UTC,https://election.lab.ufl.edu/data-downloads/turnoutdata/Turnout_2026G_v0.3.csv,UF v0.3 VEP_TURNOUT_RATE = il_total_ballots_counted / il_voting_eligible_population
+2026,il_total_ballots_initial_estimate,4300000,ballots,2026-11-07 02:35 UTC,https://election.lab.ufl.edu/data-downloads/turnoutdata/Turnout_2026G_v0.2.csv,"UF v0.2 SOURCE ""Initial Estimate"" (VEP turnout 46.20%); equals NBC 2026-11-04 09:39 ET counted + remaining, rounded; blank in v0.1"
 2026,il_governor_votes_counted,4136819,votes,2026-11-04 21:23 UTC,https://www.nbcnews.com/politics/2026-elections/illinois-governor-results,"NBC total row; ""96.9% expected votes in""; page updatedAtUtc unchanged as of 2026-11-11; earlier snapshot 2026-11-04 09:39 ET was 3904937 at 90.8%"
 2026,il_governor_expected_vote_in_pct,96.9,percent,2026-11-04 21:23 UTC,https://www.nbcnews.com/politics/2026-elections/illinois-governor-results,
 2026,il_governor_votes_remaining_est,131000,votes,2026-11-04 21:23 UTC,https://www.nbcnews.com/politics/2026-elections/illinois-governor-results,"""Est. remaining 131,000""; earlier snapshot 2026-11-04 09:39 ET was 395000"
@@ -21,6 +23,7 @@ year,measure,value,unit,as_of,source_url,note
 2026,il_turnout_counted_so_far_pct,44.44,percent,2026-11-04 21:23 UTC,,derived: il_governor_votes_counted / il_voting_eligible_population
 2026,il_turnout_with_remaining_pct,45.85,percent,2026-11-04 21:23 UTC,,derived: (il_governor_votes_counted + il_governor_votes_remaining_est) / il_voting_eligible_population
 2026,uic_halsted_rides_2026_08_25,6469,rides,2026-10-28,https://data.cityofchicago.org/resource/5neh-572f.json?station_id=40350&date=2026-08-25T00:00:00.000,"CTA 'L' Station Entries - Daily Totals (5neh-572f) rides for station_id 40350; as_of is the dataset's rowsUpdatedAt"
+2026,cta_rail_boardings_2026_09_07,270972,boardings,2026-11-20,https://data.cityofchicago.org/resource/6iiy-9s97.json?service_date=2026-09-07T00:00:00.000,"CTA Daily Boarding Totals (6iiy-9s97) rail_boardings; day_type U (Sunday/holiday), Labor Day; as_of is the dataset's rowsUpdatedAt"
 2022,il_total_ballots_counted,4144125,ballots,final,https://election.lab.ufl.edu/data-downloads/turnoutdata/Turnout_2022G_v1.2.csv,UF Election Lab v1.2
 2022,il_voting_eligible_population,9019092,people,final,https://election.lab.ufl.edu/data-downloads/turnoutdata/Turnout_2022G_v1.2.csv,UF Election Lab v1.2
 2022,il_vep_turnout_pct,45.95,percent,final,https://election.lab.ufl.edu/data-downloads/turnoutdata/Turnout_2022G_v1.2.csv,UF Election Lab v1.2

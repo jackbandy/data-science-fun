@@ -42,7 +42,7 @@ turnout, uic, cta = pe.PLOTS
 pe.plot(*turnout, out_name=OUT_DIR / "vox-classis-turnout.svg")
 pe.plot(*uic, out_name=OUT_DIR / "vox-classis-uic-halsted.svg")
 pe.plot(*cta, out_name=OUT_DIR / "vox-classis-cta-rail.svg")
-pe.plot(*turnout, actual=pe.turnout_range(), out_name=OUT_DIR / "vox-classis-turnout-actual.svg")
-results = pe.pd.read_csv(pe.HERE / "results.csv").set_index(["year", "measure"])["value"]
-rides = results[2026, "uic_halsted_rides_2026_08_25"]
-pe.plot(*uic, actual={"value": rides, "label": f"actual: {rides:,.0f} rides"}, out_name=OUT_DIR / "vox-classis-uic-halsted-actual.svg")
+turnout_actual, uic_actual, cta_actual = pe.actuals()
+pe.plot(*turnout, actual=turnout_actual, out_name=OUT_DIR / "vox-classis-turnout-actual.svg")
+pe.plot(*uic, actual=uic_actual, out_name=OUT_DIR / "vox-classis-uic-halsted-actual.svg")
+pe.plot(*cta, actual=cta_actual, out_name=OUT_DIR / "vox-classis-cta-rail-actual.svg")

@@ -17,7 +17,7 @@ Each file has one column of estimates in random order. Values are as submitted, 
 | `uic-halsted-boardings-estimates-2026.csv` | `uic_halsted_boardings` | 65 | "Estimate the number of boardings at the CTA UIC-Halsted Blue Line station on Tuesday, August 25, 2026, the second day of instruction for the UIC fall semester." |
 | `cta-rail-boardings-estimates-2026.csv` | `cta_rail_boardings` | 65 | "Estimate the total number of CTA rail boardings on Monday, September 7, 2026." |
 
-`plot-estimates.py` draws a swarm plot (`.png`) for each CSV.
+`plot-estimates.py` draws a swarm plot (`.png`) for each CSV, plus a second one (`*-and-actual-2026.png`) that marks the actual value from `results.csv`.
 
 ## Plots
 
@@ -35,9 +35,9 @@ Each dot is one student's estimate. The vertical line marks the median, the stat
 
 ## Actual values
 
-- **Turnout:** TBD. Ballots counted divided by voting-eligible population, as reported by the [University of Florida Election Lab](https://election.lab.ufl.edu/voter-turnout/). Provisional estimate: 46.4% (95% interval 45.7–47.1%), from NBC's count of governor votes as of November 4, 2026 (96.9% of expected votes in) and UF Election Lab v0.2's voting-eligible population. Sources and the model are in `results.csv` and `turnout_range()` in `plot-estimates.py`.
+- **Turnout:** 46.02%. Ballots counted (4,283,581) divided by voting-eligible population (9,308,092), as reported by the [University of Florida Election Lab](https://election.lab.ufl.edu/voter-turnout/) in [`Turnout_2026G_v0.3.csv`](https://election.lab.ufl.edu/data-downloads/turnoutdata/Turnout_2026G_v0.3.csv) (status "Official", sourced from the [Illinois State Board of Elections](https://www.elections.il.gov/ElectionOperations/ElectionResults.aspx); file last modified December 8, 2026). Before the official count, a provisional estimate of 46.4% (95% interval 45.7–47.1%) was modeled from NBC's count of governor votes as of November 4, 2026 (96.9% of expected votes in); the official figure falls inside that interval. The provisional inputs are still in `results.csv`, and the model (`turnout_range()`) is in the git history of `plot-estimates.py`.
 
-![Swarm plot of Illinois voter turnout estimates with the provisional actual turnout range below it](illinois-voter-turnout-estimates-and-actual-2026.png)
+![Swarm plot of Illinois voter turnout estimates with the actual turnout, 46.0%, marked below it](illinois-voter-turnout-estimates-and-actual-2026.png)
 
 - **UIC-Halsted:** 6,469 rides. The `rides` figure for `station_id` 40350 in [CTA - Ridership - 'L' Station Entries - Daily Totals](https://data.cityofchicago.org/Transportation/CTA-Ridership-L-Station-Entries-Daily-Totals/5neh-572f/about_data) ([this row](https://data.cityofchicago.org/resource/5neh-572f.json?station_id=40350&date=2026-08-25T00:00:00.000)); the dataset's rows were last updated October 28, 2026. Historical data is in [`../../cta-ridership/`](../../cta-ridership/).
 
@@ -45,7 +45,11 @@ Each dot is one student's estimate. The vertical line marks the median, the stat
 
 *Not shown: one estimate of 731,135 boardings. The median and n include it.*
 
-- **CTA rail:** TBD. The `rail_boardings` figure in [CTA - Ridership - Daily Boarding Totals](https://data.cityofchicago.org/Transportation/CTA-Ridership-Daily-Boarding-Totals/6iiy-9s97/about_data). As of November 11, 2026 the dataset runs through August 31, 2026. September 7, 2026 was Labor Day, which the prompt did not mention.
+- **CTA rail:** 270,972 boardings. The `rail_boardings` figure in [CTA - Ridership - Daily Boarding Totals](https://data.cityofchicago.org/Transportation/CTA-Ridership-Daily-Boarding-Totals/6iiy-9s97/about_data) ([this row](https://data.cityofchicago.org/resource/6iiy-9s97.json?service_date=2026-09-07T00:00:00.000)); the dataset's rows were last updated November 20, 2026. September 7, 2026 was Labor Day, which the prompt did not mention; the row's `day_type` is `U` (Sunday/holiday).
+
+![Swarm plot of CTA rail boardings estimates with the actual value, 270,972 boardings, marked below it](cta-rail-boardings-estimates-and-actual-2026.png)
+
+*Not shown: two estimates, of 90,000,000 and 13,000,000 boardings. The median and n include them.*
 
 ## Disclaimers
 

@@ -68,9 +68,9 @@ The open-ended questions come in three types: project approaches, attention chec
     ![An equilateral triangle on a golden-ratio canvas.](/assets/triangles/00-triangle-best.svg){: style="max-width: 300px; width: 100%;"}
 
 - George Box wrote, "Essentially, all models are wrong, but some are useful" (Box and Draper, 1987). What does this mean? What makes a wrong model useful?
-- On Homework 8, the class median estimate of Illinois voter turnout was 49.6%, and the provisional actual turnout was 46.4%. Is the class median a model? Explain why or why not.
+- On Homework 8, the class median estimate of Illinois voter turnout was 49.6%, and the actual turnout was 46.0%. Is the class median a model? Explain why or why not.
 
-    ![Swarm plot of 66 class estimates of Illinois voter turnout for November 3, 2026, one orange dot per estimate on an axis from 20% to 100%. Most dots cluster between about 43% and 56%, with single outliers near 36% and at 100%. A vertical line marks the class median, 49.6%, and below the dots a short interval spanning 44.4% to 47.9% marks the provisional actual turnout, 46.4%.](/assets/estimation-visuals/vox-classis-turnout-actual.svg){: style="max-width: 600px; width: 100%;"}
+    ![Swarm plot of 66 class estimates of Illinois voter turnout for November 3, 2026, one orange dot per estimate on an axis from 20% to 100%. Most dots cluster between about 43% and 56%, with single outliers near 36% and at 100%. A vertical line marks the class median, 49.6%, and below the dots a black diamond marks the actual turnout, 46.0%.](/assets/estimation-visuals/vox-classis-turnout-actual.svg){: style="max-width: 600px; width: 100%;"}
 
 - What is the difference between a network and a community?
 - What is a weak tie, and why do weak ties matter?

@@ -620,7 +620,7 @@ Jack Bandy, 2026
 - 66 estimates, class median 49.6%
 
 ::: {.fragment fragment-index=1}
-- Provisional actual: 46.4%
+- Actual: 46.0%
 :::
 :::
 
@@ -629,12 +629,12 @@ Jack Bandy, 2026
 <img class="figure" src="../assets/estimation-visuals/vox-classis-turnout.svg" alt="Swarm plot of 66 estimates of Illinois voter turnout on November 3, 2026, one orange dot per estimate on an axis from 20% to 100%. Most dots cluster between about 43% and 56%, with a few as high as 70% and one at 100%. A vertical line marks the median, 49.6%.">
 
 ::: {.fragment fragment-index=1}
-<img class="figure" src="../assets/estimation-visuals/vox-classis-turnout-actual.svg" alt="The same turnout estimates and class median, 49.6%, now with the provisional actual turnout, 46.4%, marked below the dots as a short interval spanning 44.4% to 47.9%.">
+<img class="figure" src="../assets/estimation-visuals/vox-classis-turnout-actual.svg" alt="The same turnout estimates and class median, 49.6%, now with the actual turnout, 46.0%, marked below the dots as a black diamond.">
 :::
 :::::
 
 ::: {.caption}
-Provisional actual: NBC governor vote count (November 4, 2026) and UF Election Lab voting-eligible population. See [GitHub](https://github.com/jackbandy/data-science-fun/tree/main/datasets/galton-vox-populi-1907/vox-classis) for sources.
+Actual: official ballots counted over voting-eligible population, UF Election Lab (Illinois State Board of Elections). See [GitHub](https://github.com/jackbandy/data-science-fun/tree/main/datasets/galton-vox-populi-1907/vox-classis) for sources.
 :::
 :::
 
