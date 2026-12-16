@@ -57,6 +57,18 @@ You are welcome to work together with other students on this exercise if you wan
 
 ## How it's graded
 
+I made all of these mistakes myself, so check for them before you submit:
+
+- Replace the placeholder text in 2.4-2.6, I made all three charts but never replaced the headline and description text. Search your notebook for "enter your" before you export it.
+- Scroll through the whole PDF, my `plotly` charts were cut off. If that happens to you, use `html_to_pdf.py`.
+- Count your words, some answers ask for 100-150 words, and mine were about half that. Paste your answer into a word counter to check.
+- Tag the page your answer is on, the notebook has a lot of instructions, so Question 2.4 can be more than 30 pages in. Click each question in Gradescope and make sure the right page shows up.
+- End every plot with `plt.show()`, I left it out once, and my bar chart showed up under the next cell with the wrong axis label.
+- Use the same labels in every chart, I called season 1 "Spring" in one chart and "Winter" in another. Set your labels once at the top and reuse them.
+- Check for overlapping labels, if the names on your x-axis run into each other, make the figure wider or shorten the names.
+
+
+
 There is no autograder for this exercise. Everything is graded by hand from your PDF, so a plot that does not show up in the PDF does not count.
 
 Part 2 is open-ended and is graded on the completeness of your plots and the insights you draw from them. Questions 2.4-2.6 are graded on whether they offer an interesting insight, follow visualization principles, and have an appropriate headline. A strong plot has a title, labelled and appropriately scaled axes, a legend if applicable, a carefully selected color scheme, and a main point accentuated through design choices. State any assumptions you make.
