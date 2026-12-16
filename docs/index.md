@@ -46,7 +46,7 @@ extra_css:
     {%- for row in week.items %}
     <tr>
       {%- if forloop.first %}
-      <th scope="row" rowspan="{{ week.items | size }}"><span class="{{ dotclass }}" data-label="{{ dot | escape }}" aria-label="{{ dot | escape }}" tabindex="0">{{ week.name | escape }}</span></th>
+      <th scope="row" rowspan="{{ week.items | size }}"><a class="{{ dotclass }}" href="#week-{{ week.name | slugify }}" data-label="{{ dot | escape }}" aria-label="{{ dot | escape }}">{{ week.name | escape }}</a></th>
       {%- endif %}
       <td>{{ row["Class Day"] | escape }}<span class="schedule-day-date">({{ row["Date"] | date: "%b %-d" | replace: "Sep ", "Sept " }})</span></td>
       <td>{{ row["Topic"] | escape }}</td>
