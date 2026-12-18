@@ -10,7 +10,6 @@
 - Sketch the Data-Information-Knowledge-Wisdom (DIKW) pyramid and label each level.
 - Draw the garden of forking data for a series of coin flips.
 - Draw a box plot and label each mark with the five-number summary value it corresponds to.
-- Name the Python type of a value for each built-in type covered in class: numbers, strings, lists, tuples, dictionaries, sets, and booleans.
 - Write one example of a descriptive statistic and one example of an inferential statistic, and explain the difference.
 - Draw the “data tree” used to visualize the different kinds of data, and label each branch.
 - Write down Cathy O'Neil's quote about “opinions.”
@@ -22,7 +21,6 @@
 - Sketch the three steps of “group by.”
 - Sketch a pivot: one key on the rows, the other on the columns, one cell per combination.
 - Draw the two scope visuals: data that covers the rows a question is about, and data that only partly overlaps them.
-- List the data file formats discussed in class.
 
 ## Unit 2: Exploring
 
@@ -30,7 +28,6 @@
 
 - Write what EDA stands for, who promoted it, and how it differs from its alternative.
 - List the six conventional steps of EDA.
-- Name the exploratory methods (and the attribute) built into Polars and pandas for a first look at a dataframe.
 - List the six typical steps of scraping a web page.
 - Write Bayes' law, and define the prior and the posterior.
 - Sketch each common shape of a distribution, and mark where the mean and median fall.
@@ -74,7 +71,7 @@
 - Sketch where $K$-means ends up after a good run and after a bad run stuck in a local optimum; explain why not to pick the $K$ with the lowest SSE, and name one method for choosing $K$.
 - Explain the difference between partitional and hierarchical clustering, and read a dendrogram: which points are most similar, and how many clusters a cut makes.
 - Sketch two clusters with high cohesion and high separation, and two with low cohesion and low separation.
-- Write two reasons to reduce the number of dimensions in a dataset, and explain who names a principal component: you or PCA.
+- Write two reasons to reduce the number of dimensions in a dataset.
 - Write accuracy, precision, recall, and specificity in terms of the confusion matrix cells; name the cell that precision and recall both ignore, and the other name for recall.
 - Label the axes of the ROC and precision-recall curves, and draw a perfect classifier, random guessing, and a “typical” classifier on each; give the AUC of the perfect classifier and of random guessing.
 
@@ -97,4 +94,3 @@
 - Explain the difference between a network, a community, and a clique.
 - Explain the meaning of a weak tie, and why weak ties can be important.
 - Sketch the data science lifecycle from memory.
-- For each project presentation, note at least one finding that stood out and at least one question for the group.

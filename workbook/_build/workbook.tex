@@ -8,7 +8,7 @@
 \usepackage{amssymb}
 \usepackage{xcolor}
 \usepackage[paperwidth=8.5in,paperheight=11in,
-            top=0.72in,bottom=0.5in,inner=0.8in,outer=0.5in,headheight=38pt,headsep=12pt,footskip=12pt]{geometry}
+            top=0.95in,bottom=0.5in,inner=0.8in,outer=0.5in,headheight=38pt,headsep=12pt,footskip=12pt]{geometry}
 \usepackage{fancyhdr}
 \usepackage{multicol}
 \usepackage{tikz}
@@ -20,8 +20,6 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \setlength{\columnsep}{22pt}
-
-\pagestyle{plain}
 
 % Strip pages use the fancy style; pages that carry no route strip (contents,
 % glossary, extra notes) get plain: the page number alone, in the same spot
@@ -40,6 +38,10 @@
   \fancyhead[RO]{\headerline{r}}%
   \renewcommand{\headrulewidth}{0pt}%
   \renewcommand{\footrulewidth}{0pt}}
+
+% Set only after plain is redefined above, so the contents page numbers like
+% every other page.
+\pagestyle{plain}
 
 % The Orange Line itself, drawn across the top of every unit and notes page:
 % the route from Harold Washington Library (left) to Midway (right) with one
@@ -155,6 +157,22 @@
   \noindent\hangafter=1\hangindent=1.4em{\bfseries #1}\enspace #2\par
   \vspace{7pt}}
 
+% One reading on a unit's readings page; a sub-item sits one indent in.
+\newcommand{\ritem}[1]{%
+  \par{\noindent\hangindent=1.4em\hangafter=1 #1\par}\vspace{4pt}}
+\newcommand{\rsubitem}[1]{%
+  \par{\noindent\leftskip=1.4em\hangindent=1.4em\hangafter=1 #1\par}%
+  \vspace{4pt}}
+
+% A class day's heading on a readings page; it keeps to its first reading.
+\newcommand{\rday}[1]{%
+  \par\addvspace{8pt}\noindent{\bfseries #1}\par\nobreak\vspace{4pt}}
+
+% One entry in the references, with its link (if any) on a line of its own.
+\newcommand{\refentry}[2]{%
+  \par{\noindent\hangindent=1.4em\hangafter=1 #1%
+  \ifx\relax#2\relax\else\\{\footnotesize #2}\fi\par}\vspace{6pt}}
+
 % The letter that opens a run of glossary entries. It keeps to the entry
 % below it rather than stranding at the foot of a column.
 \newcommand{\gletter}[1]{%
@@ -200,46 +218,57 @@
 {\large CS 418 at UIC, Winter 2027}
 \end{center}}{%
 \begin{center}
-{\footnotesize Harold Washington Library to Midway}
+{\normalsize Harold Washington Library to Midway}
 \end{center}}{}
 {\displayfont\Huge\bfseries Contents}\par\vspace{10pt}
 \noindent\textbf{Unit 1: Wrangling}\ \dotfill\ \pageref{pag:u1}\par
 \vspace{5pt}
 \noindent\hspace{1.6em}{\small Weeks 1-3, Harold Washington Library to Quincy}\ \dotfill\ \pageref{pag:u1}\par
 \vspace{5pt}
+\noindent\hspace{1.6em}{\small Readings}\ \dotfill\ \pageref{pag:u1r}\par
+\vspace{5pt}
 \noindent\hspace{1.6em}{\small Guiding questions}\ \dotfill\ \pageref{pag:u1q}\par
 \vspace{5pt}
-\noindent\hspace{1.6em}{\small Station notes}\ \dotfill\ \pageref{pag:u1n}\par
+\noindent\hspace{1.6em}{\small Notes}\ \dotfill\ \pageref{pag:u1n}\par
 \vspace{5pt}
 \vspace{9pt}
 \noindent\textbf{Unit 2: Exploring}\ \dotfill\ \pageref{pag:u2}\par
 \vspace{5pt}
 \noindent\hspace{1.6em}{\small Weeks 4-7, Washington/Wells to Adams/Wabash}\ \dotfill\ \pageref{pag:u2}\par
 \vspace{5pt}
+\noindent\hspace{1.6em}{\small Readings}\ \dotfill\ \pageref{pag:u2r}\par
+\vspace{5pt}
 \noindent\hspace{1.6em}{\small Guiding questions}\ \dotfill\ \pageref{pag:u2q}\par
 \vspace{5pt}
-\noindent\hspace{1.6em}{\small Station notes}\ \dotfill\ \pageref{pag:u2n}\par
+\noindent\hspace{1.6em}{\small Notes}\ \dotfill\ \pageref{pag:u2n}\par
 \vspace{5pt}
 \vspace{9pt}
 \noindent\textbf{Unit 3: Modeling}\ \dotfill\ \pageref{pag:u3}\par
 \vspace{5pt}
 \noindent\hspace{1.6em}{\small Weeks 8-10, Roosevelt to Ashland}\ \dotfill\ \pageref{pag:u3}\par
 \vspace{5pt}
+\noindent\hspace{1.6em}{\small Readings}\ \dotfill\ \pageref{pag:u3r}\par
+\vspace{5pt}
 \noindent\hspace{1.6em}{\small Guiding questions}\ \dotfill\ \pageref{pag:u3q}\par
 \vspace{5pt}
-\noindent\hspace{1.6em}{\small Station notes}\ \dotfill\ \pageref{pag:u3n}\par
+\noindent\hspace{1.6em}{\small Notes}\ \dotfill\ \pageref{pag:u3n}\par
 \vspace{5pt}
 \vspace{9pt}
 \noindent\textbf{Unit 4: Adventuring}\ \dotfill\ \pageref{pag:u4}\par
 \vspace{5pt}
 \noindent\hspace{1.6em}{\small Weeks 11-15, 35th/Archer to Midway}\ \dotfill\ \pageref{pag:u4}\par
 \vspace{5pt}
+\noindent\hspace{1.6em}{\small Readings}\ \dotfill\ \pageref{pag:u4r}\par
+\vspace{5pt}
 \noindent\hspace{1.6em}{\small Guiding questions}\ \dotfill\ \pageref{pag:u4q}\par
 \vspace{5pt}
-\noindent\hspace{1.6em}{\small Station notes}\ \dotfill\ \pageref{pag:u4n}\par
+\noindent\hspace{1.6em}{\small Notes}\ \dotfill\ \pageref{pag:u4n}\par
 \vspace{5pt}
 \vspace{9pt}
 \noindent\textbf{Glossary}\ \dotfill\ \pageref{pag:gloss}\par
+\vspace{5pt}
+\vspace{9pt}
+\noindent\textbf{References}\ \dotfill\ \pageref{pag:refs}\par
 \vspace{5pt}
 \clearpage
 \pagestyle{fancy}
@@ -250,34 +279,67 @@
 {\large Unit 1 (Weeks 1-3)}
 \end{center}}{%
 \begin{center}
-{\footnotesize Harold Washington Library to Quincy}
+{\normalsize Harold Washington Library to Quincy}
 \end{center}}{\label{pag:u1}}
 \renewcommand{\stopindex}{0}\renewcommand{\stopname}{Week 1, Harold Washington Library}
+\label{pag:u1r}
+{\displayfont\Huge\bfseries Unit 1: Wrangling}\par\vspace{10pt}
+\begin{multicols}{2}\raggedcolumns\small
+{\large Readings}\par\vspace{10pt}
+\ritem{\textbf{The Art of Data Science}, Chapter 1: Data Analysis as Art}
+\ritem{\textbf{The Art of Data Science}, Chapter 2: Epicycles of Analysis}
+\ritem{\textbf{The Art of Data Science}, Section 2.4: Collecting Information}
+\ritem{\textbf{The Art of Data Science}, Chapter 3: Stating and Refining the Question}
+\ritem{\textbf{Ethics in Data Science} (course mini-book), Chapter 1: Working Toward Wisdom}
+\ritem{\textbf{Ethics in Data Science} (course mini-book), Chapter 2: Ethics in Asking Questions}
+\ritem{\textbf{Ethics in Data Science} (course mini-book), Chapter 3: Ethics in Obtaining Data}
+\ritem{\textbf{Computational and Inferential Thinking}, Chapter 1: What is Data Science?}
+\ritem{\textbf{Learning Data Science}, Chapter 1: The Data Science Lifecycle}
+\ritem{\textbf{Learning Data Science}, Chapter 2: Questions and Data Scope}
+\ritem{\textbf{Learning Data Science}, Chapter 4: Modeling with Summary Statistics}
+\ritem{\textbf{Learning Data Science}, Chapter 6: Working with Dataframes Using pandas}
+\ritem{\textbf{Learning Data Science}, Chapter 8: Wrangling Files}
+\ritem{\textbf{Learning Data Science}, Chapter 9: Wrangling Dataframes}
+\ritem{\textbf{Learning Data Science}, Section 10.1: Feature Types}
+\ritem{\textbf{Learning Data Science}, Chapter 14: Data Exchange}
+\ritem{\textbf{Principles of Data Science}, Section 1.1: What Is Data Science?}
+\ritem{\textbf{Principles of Data Science}, Section 2.1: Overview of Data Collection Methods}
+\ritem{\textbf{Principles of Data Science}, Section 2.4: Data Cleaning and Preprocessing}
+\ritem{Leek, Jeffery T., and Roger D. Peng. 2015. “What Is the Question?” \textbf{Science} 347 (6228): 1314--15.}
+\ritem{Cross, Charles, and Floris Roelofsen. 2026. “Questions.” In \textbf{The Stanford Encyclopedia of Philosophy}, Summer 2026, edited by Edward N. Zalta and Uri Nodelman. Metaphysics Research Lab, Stanford University.}
+\ritem{\textbf{Calling Bullshit}, 4.2: Means and Medians (video, 15 min)}
+\ritem{\textbf{Calling Bullshit}, 5.3: Big Data Hubris (video, 6 min)}
+\ritem{\textbf{Data Science: A First Introduction}, Chapter 1: Python and Pandas}
+\ritem{\textbf{Data Science: A First Introduction}, Chapter 2: Reading in data locally and from the web}
+\ritem{\textbf{Data Science: A First Introduction}, Chapter 3: Cleaning and Wrangling Data}
+\ritem{Polars user guide}
+\end{multicols}
+\clearpage
 \label{pag:u1q}
 {\displayfont\Huge\bfseries Unit 1: Wrangling}\par\vspace{10pt}
 \begin{multicols}{2}\raggedcolumns
-{\large Guiding questions}\par\vspace{14pt}
-\qitem{Sketch Drew Conway's ``data science Venn diagram'' and label each circle.}
+{\large Guiding questions}\par\vspace{6pt}
+{\small\itshape A sample of the kinds of questions you will be able to address if you pay attention during this unit.}\par\vspace{14pt}
+\qitem{Sketch Drew Conway's “data science Venn diagram” and label each circle.}
 \qitem{Sketch the stages of the data science lifecycle as a cycle or flow.}
 \qitem{Sketch the 2x2 grid for Pasteur's quadrant and label each quadrant.}
 \qitem{Sketch the Data-Information-Knowledge-Wisdom (DIKW) pyramid and label each level.}
 \qitem{Draw the garden of forking data for a series of coin flips.}
 \qitem{Draw a box plot and label each mark with the five-number summary value it corresponds to.}
-\qitem{Name the Python type of a value for each built-in type covered in class: numbers, strings, lists, tuples, dictionaries, sets, and booleans.}
 \qitem{Write one example of a descriptive statistic and one example of an inferential statistic, and explain the difference.}
-\qitem{Draw the ``data tree'' used to visualize the different kinds of data, and label each branch.}
-\qitem{Write down Cathy O'Neil's quote about ``opinions.''}
+\qitem{Draw the “data tree” used to visualize the different kinds of data, and label each branch.}
+\qitem{Write down Cathy O'Neil's quote about “opinions.”}
 \qitem{Draw the target population, access frame, and sample as nested circles, and label each one.}
 \qitem{List the three main ways of obtaining data, in the order you should try them.}
 \qitem{Sketch a dataframe in wide format and in long format; on each, draw an arrow showing the direction it grows as new data is added.}
 \qitem{List the types of data quality issues.}
 \qitem{Draw the granularity scale from fine-grained to coarse-grained data, with an example at each end.}
-\qitem{Sketch the three steps of ``group by.''}
+\qitem{Sketch the three steps of “group by.”}
 \qitem{Sketch a pivot: one key on the rows, the other on the columns, one cell per combination.}
 \qitem{Draw the two scope visuals: data that covers the rows a question is about, and data that only partly overlaps them.}
-\qitem{List the data file formats discussed in class.}
 \end{multicols}
 \clearpage
+\notepage
 \notespage{0}{Week 1, Harold Washington Library}{u1n}
 \notespage{0}{Week 1, Harold Washington Library}{}
 \notespage{0}{Week 1, Harold Washington Library}{}
@@ -298,22 +360,77 @@
 {\large Unit 2 (Weeks 4-7)}
 \end{center}}{%
 \begin{center}
-{\footnotesize Washington/Wells to Adams/Wabash}
+{\normalsize Washington/Wells to Adams/Wabash}
 \end{center}}{\label{pag:u2}}
 \renewcommand{\stopindex}{3}\renewcommand{\stopname}{Week 4, Washington/Wells}
+\label{pag:u2r}
+{\displayfont\Huge\bfseries Unit 2: Exploring}\par\vspace{10pt}
+\begin{multicols}{2}\raggedcolumns\small
+{\large Readings}\par\vspace{10pt}
+\ritem{Tukey, John W. 1980. “We Need Both Exploratory and Confirmatory.” \textbf{The American Statistician} 34 (1): 23--25.}
+\ritem{\textbf{Learning Data Science}, Chapter 3: Simulation and Data Design}
+\ritem{\textbf{Learning Data Science}, Chapter 4: Modeling with Summary Statistics}
+\ritem{\textbf{Learning Data Science}, Chapter 10: Exploratory Data Analysis}
+\ritem{\textbf{Learning Data Science}, Section 10.2: What to Look For in a Distribution}
+\ritem{\textbf{Learning Data Science}, Section 10.5: Guidelines for Exploration}
+\ritem{\textbf{Learning Data Science}, Chapter 11: Data Visualization}
+\ritem{\textbf{Learning Data Science}, Section 11.1: Choosing Scale to Reveal Structure}
+\ritem{\textbf{Learning Data Science}, Section 11.2: Smoothing and Aggregating Data (bin width, bandwidth, smoothing)}
+\ritem{\textbf{Learning Data Science}, Section 11.3: Facilitating Meaningful Comparisons}
+\ritem{\textbf{Learning Data Science}, Section 11.5: Adding Context}
+\ritem{\textbf{Learning Data Science}, Chapter 17: Theory for Inference and Prediction}
+\ritem{\textbf{The Art of Data Science}, Chapter 4: Exploratory Data Analysis}
+\ritem{\textbf{The Art of Data Science}, Chapter 6: Inference --- A Primer}
+\ritem{\textbf{The Art of Data Science}, Chapter 10: Communication}
+\ritem{\textbf{Principles of Data Science}, Section 3.1: Measures of Center}
+\ritem{\textbf{Principles of Data Science}, Section 4.2: Hypothesis Testing}
+\ritem{\textbf{Principles of Data Science}, Section 9.1: Encoding Univariate Data}
+\ritem{\textbf{Computational and Inferential Thinking}, Chapter 7: Visualization}
+\ritem{\textbf{Computational and Inferential Thinking}, Chapter 9: Randomness}
+\ritem{\textbf{Computational and Inferential Thinking}, Chapter 10: Sampling and Empirical Distributions}
+\ritem{\textbf{Computational and Inferential Thinking}, Chapter 11: Testing Hypotheses}
+\ritem{\textbf{Computational and Inferential Thinking}, Chapter 13: Estimation}
+\ritem{\textbf{Computational and Inferential Thinking}, Chapter 14: Why the Mean Matters}
+\ritem{\textbf{Computational and Inferential Thinking}, Section 14.2: Variability (standard deviation, standard units, Chebychev's bounds)}
+\ritem{\textbf{Computational and Inferential Thinking}, Section 14.3: The SD and the Normal Curve (68-95-99.7)}
+\ritem{\textbf{Computational and Inferential Thinking}, Chapter 18: Updating Predictions (prior, likelihood, evidence, posterior)}
+\ritem{\textbf{Think Stats} (3rd ed.), Chapter 1: Exploratory Data Analysis}
+\ritem{\textbf{Think Stats} (3rd ed.), Section 1.6: Summary Statistics}
+\ritem{\textbf{Think Stats} (3rd ed.), Chapter 2: Distributions}
+\ritem{\textbf{Think Stats} (3rd ed.), Section 2.3: Outliers}
+\ritem{\textbf{Think Stats} (3rd ed.), Section 4.4: Percentile-Based Statistics (quartiles, box plots, robustness)}
+\ritem{Matejka, Justin, and George Fitzmaurice. 2017. “Same Stats, Different Graphs: Generating Datasets with Varied Appearance and Identical Statistics through Simulated Annealing.” \textbf{Proceedings of the 2017 CHI Conference on Human Factors in Computing Systems}, 1290--94 (datasets).}
+\ritem{\textbf{Data Science: A First Introduction}, Chapter 4: Effective Data Visualization}
+\ritem{\textbf{Data Science: A First Introduction}, Chapter 10: Statistical Inference}
+\ritem{\textbf{Fundamentals of Data Visualization}, Chapter 2: Visualizing Data --- Mapping Data onto Aesthetics}
+\ritem{\textbf{Fundamentals of Data Visualization}, Chapter 5: Directory of Visualizations}
+\ritem{\textbf{Fundamentals of Data Visualization}, Chapter 16: Visualizing Uncertainty}
+\ritem{\textbf{Fundamentals of Data Visualization}, Chapter 17: The Principle of Proportional Ink}
+\ritem{\textbf{Fundamentals of Data Visualization}, Chapter 23: Balance the Data and the Context}
+\ritem{\textbf{Fundamentals of Data Visualization}, Chapter 29: Telling a Story and Making a Point}
+\ritem{\textbf{Calling Bullshit}, 4.3: P Values and the Prosecutor's Fallacy (video, 12 min)}
+\ritem{\textbf{Calling Bullshit}, 6.2: Misleading Axes (video, 8 min)}
+\ritem{\textbf{Calling Bullshit}, 6.5: Glass Slippers (video, 9 min)}
+\ritem{\textbf{Calling Bullshit}, 6.6: The Principle of Proportional Ink (video, 12 min)}
+\ritem{\textbf{Calling Bullshit}, Misleading Axes on Graphs}
+\ritem{\textbf{Calling Bullshit}, The Principle of Proportional Ink}
+\ritem{\textbf{Calling Bullshit}, Case Study: The Gender Gap in 100m Running Times}
+\ritem{Hullman, Jessica, and Nick Diakopoulos. 2011. “Visualization Rhetoric: Framing Effects in Narrative Visualization.” \textbf{IEEE Transactions on Visualization and Computer Graphics} 17 (12): 2231--40.}
+\end{multicols}
+\clearpage
 \label{pag:u2q}
 {\displayfont\Huge\bfseries Unit 2: Exploring}\par\vspace{10pt}
 \begin{multicols}{2}\raggedcolumns
-{\large Guiding questions}\par\vspace{14pt}
+{\large Guiding questions}\par\vspace{6pt}
+{\small\itshape A sample of the kinds of questions you will be able to address if you pay attention during this unit.}\par\vspace{14pt}
 \qitem{Write what EDA stands for, who promoted it, and how it differs from its alternative.}
 \qitem{List the six conventional steps of EDA.}
-\qitem{Name the exploratory methods (and the attribute) built into Polars and pandas for a first look at a dataframe.}
 \qitem{List the six typical steps of scraping a web page.}
 \qitem{Write Bayes' law, and define the prior and the posterior.}
 \qitem{Sketch each common shape of a distribution, and mark where the mean and median fall.}
 \qitem{Write Chebyshev's bound on the share of data within $k$ standard deviations of the mean, and outside it.}
 \qitem{Sketch the four datasets in Anscombe's quartet, and write what all four have in common.}
-\qitem{List Bertin's seven visual variables and the ``top five'' magnitude channels in Munzner's framework.}
+\qitem{List Bertin's seven visual variables and the “top five” magnitude channels in Munzner's framework.}
 \qitem{Name a plot for one quantitative feature, for two categorical variables, and for one quantitative and one categorical variable.}
 \qitem{Sketch scatter plots for several values of Pearson's correlation coefficient.}
 \qitem{Sketch a linear, a nonlinear, and a non-monotonic relationship.}
@@ -328,6 +445,7 @@
 \qitem{Draw a DAG, and draw each of the elemental confounds (fork, pipe, collider, descendant) with $X$, $Y$, and $Z$.}
 \end{multicols}
 \clearpage
+\notepage
 \notespage{3}{Week 4, Washington/Wells}{u2n}
 \notespage{3}{Week 4, Washington/Wells}{}
 \notespage{3}{Week 4, Washington/Wells}{}
@@ -352,14 +470,53 @@
 {\large Unit 3 (Weeks 8-10)}
 \end{center}}{%
 \begin{center}
-{\footnotesize Roosevelt to Ashland}
+{\normalsize Roosevelt to Ashland}
 \end{center}}{\label{pag:u3}}
 \renewcommand{\stopindex}{7}\renewcommand{\stopname}{Week 8, Roosevelt}
+\label{pag:u3r}
+{\displayfont\Huge\bfseries Unit 3: Modeling}\par\vspace{10pt}
+\begin{multicols}{2}\raggedcolumns\small
+{\large Readings}\par\vspace{10pt}
+\ritem{\textbf{Learning Data Science}, Chapter 4: Modeling with Summary Statistics}
+\ritem{\textbf{Learning Data Science}, Chapter 15: Linear Models}
+\ritem{\textbf{Learning Data Science}, Chapter 16: Model Selection}
+\ritem{\textbf{Learning Data Science}, Chapter 19: Classification}
+\ritem{\textbf{Data Science: A First Introduction}, Chapter 5: Classification I --- Training and Predicting}
+\ritem{\textbf{Data Science: A First Introduction}, Chapter 6: Classification II --- Evaluation and Tuning}
+\ritem{\textbf{Data Science: A First Introduction}, Chapter 8: Regression II --- Linear Regression}
+\ritem{\textbf{Data Science: A First Introduction}, Chapter 9: Clustering}
+\ritem{\textbf{Principles of Data Science}, Section 4.3: Correlation and Linear Regression Analysis}
+\ritem{\textbf{Principles of Data Science}, Section 6.2: Classification Using Machine Learning}
+\ritem{\textbf{Principles of Data Science}, Section 6.4: Decision Trees}
+\ritem{\textbf{The Art of Data Science}, Chapter 7: Formal Modeling}
+\ritem{\textbf{The Art of Data Science}, Chapter 8: Inference vs. Prediction --- Implications for Modeling Strategy}
+\ritem{\textbf{Data 100 Course Notes} (UC Berkeley), Modeling \& SLR}
+\ritem{\textbf{Introduction to Modern Statistics}, Chapter 24: Inference for Linear Regression with a Single Predictor}
+\ritem{\textbf{Computational and Inferential Thinking}, Chapter 17: Classification}
+\ritem{\textbf{A Course in Machine Learning}, Chapter 1: Decision Trees}
+\ritem{\textbf{A Course in Machine Learning}, Chapter 11: Kernel Methods}
+\ritem{\textbf{Introduction to Statistical Learning}, Chapter 8: Tree-Based Methods}
+\ritem{\textbf{Introduction to Statistical Learning}, Chapter 9: Support Vector Machines}
+\ritem{\textbf{Python Data Science Handbook}, Support Vector Machines}
+\ritem{\textbf{Python Data Science Handbook}, Decision Trees and Random Forests}
+\ritem{\textbf{Python Data Science Handbook}, Principal Component Analysis}
+\ritem{\textbf{StatQuest} (Josh Starmer), Decision and Classification Trees, Clearly Explained (video, 18 min)}
+\ritem{\textbf{StatQuest} (Josh Starmer), K-nearest neighbors, Clearly Explained (video, 6 min)}
+\ritem{\textbf{Applied Machine Learning} (UBC CPSC 330, Varada Kolhatkar), 2.3: Decision Trees (video, 13 min)}
+\ritem{\textbf{Applied Machine Learning} (UBC CPSC 330, Varada Kolhatkar), 4.2: k-Nearest Neighbours (video, 13 min)}
+\ritem{\textbf{Applied Machine Learning} (UBC CPSC 330, Varada Kolhatkar), 4.3: kNNs continued (video, 8 min)}
+\ritem{\textbf{Stanford CS229: Machine Learning} (Andrew Ng, Autumn 2018), Lecture 6: Support Vector Machines (video, 81 min)}
+\ritem{\textbf{Mining of Massive Datasets}, Chapter 7: Clustering}
+\ritem{\textbf{Mining of Massive Datasets}, Chapter 11: Dimensionality Reduction}
+\ritem{\textbf{Ethics in Data Science} (course mini-book), Chapter 4: Ethics in Understanding}
+\end{multicols}
+\clearpage
 \label{pag:u3q}
 {\displayfont\Huge\bfseries Unit 3: Modeling}\par\vspace{10pt}
 \begin{multicols}{2}\raggedcolumns
-{\large Guiding questions}\par\vspace{14pt}
-\qitem{Write down a definition of a model, and George Box's quote about ``all models.''}
+{\large Guiding questions}\par\vspace{6pt}
+{\small\itshape A sample of the kinds of questions you will be able to address if you pay attention during this unit.}\par\vspace{14pt}
+\qitem{Write down a definition of a model, and George Box's quote about “all models.”}
 \qitem{Explain the difference between a mechanistic model and a statistical model.}
 \qitem{Write the average loss $L(\theta, \mathbf{y})$ and explain it in plain language; sketch squared loss and absolute loss against the error $y - \theta$.}
 \qitem{List the four steps to modeling, in order.}
@@ -379,11 +536,12 @@
 \qitem{Sketch where $K$-means ends up after a good run and after a bad run stuck in a local optimum; explain why not to pick the $K$ with the lowest SSE, and name one method for choosing $K$.}
 \qitem{Explain the difference between partitional and hierarchical clustering, and read a dendrogram: which points are most similar, and how many clusters a cut makes.}
 \qitem{Sketch two clusters with high cohesion and high separation, and two with low cohesion and low separation.}
-\qitem{Write two reasons to reduce the number of dimensions in a dataset, and explain who names a principal component: you or PCA.}
+\qitem{Write two reasons to reduce the number of dimensions in a dataset.}
 \qitem{Write accuracy, precision, recall, and specificity in terms of the confusion matrix cells; name the cell that precision and recall both ignore, and the other name for recall.}
-\qitem{Label the axes of the ROC and precision-recall curves, and draw a perfect classifier, random guessing, and a ``typical'' classifier on each; give the AUC of the perfect classifier and of random guessing.}
+\qitem{Label the axes of the ROC and precision-recall curves, and draw a perfect classifier, random guessing, and a “typical” classifier on each; give the AUC of the perfect classifier and of random guessing.}
 \end{multicols}
 \clearpage
+\notepage
 \notespage{7}{Week 8, Roosevelt}{u3n}
 \notespage{7}{Week 8, Roosevelt}{}
 \notespage{7}{Week 8, Roosevelt}{}
@@ -404,13 +562,41 @@
 {\large Unit 4 (Weeks 11-15)}
 \end{center}}{%
 \begin{center}
-{\footnotesize 35th/Archer to Midway}
+{\normalsize 35th/Archer to Midway}
 \end{center}}{\label{pag:u4}}
 \renewcommand{\stopindex}{10}\renewcommand{\stopname}{Week 11, 35th/Archer}
+\label{pag:u4r}
+{\displayfont\Huge\bfseries Unit 4: Adventuring}\par\vspace{10pt}
+\begin{multicols}{2}\raggedcolumns\small
+{\large Readings}\par\vspace{10pt}
+\ritem{\textbf{Mining of Massive Datasets}, Chapter 9: Recommendation Systems}
+\ritem{\textbf{Mining of Massive Datasets}, Chapter 10: Mining Social-Network Graphs}
+\ritem{\textbf{Ethics in Data Science} (course mini-book), Chapter 5: Ethics in Reporting, Decision-Making, and Problem-Solving}
+\ritem{\textbf{Ethics in Data Science} (course mini-book), Chapter 6: Conclusion}
+\ritem{\textbf{Network Science} (Barabási), Chapter 9: Communities}
+\ritem{Girvan, M., and M. E. J. Newman. 2002. “Community Structure in Social and Biological Networks.” \textbf{Proceedings of the National Academy of Sciences} 99 (12): 7821--26.}
+\ritem{Granovetter, Mark S. 1973. “The Strength of Weak Ties.” \textbf{American Journal of Sociology} 78 (6): 1360--80.}
+\ritem{Banerjee, Abhijit, Arun G. Chandrasekhar, Esther Duflo, and Matthew O. Jackson. 2019. “Using Gossips to Spread Information: Theory and Evidence from Two Randomized Controlled Trials.” \textbf{The Review of Economic Studies} 86 (6): 2453--90.}
+\ritem{Wilder, Bryan, Laura Onasch-Vera, Graham Diguiseppi, et al. 2021. “Clinical Trial of an AI-Augmented Intervention for HIV Prevention in Youth Experiencing Homelessness.” \textbf{Proceedings of the AAAI Conference on Artificial Intelligence} 35 (17): 14948--56.}
+\ritem{Mukherjee, Satyam, Yun Huang, Julia Neidhardt, Brian Uzzi, and Noshir Contractor. 2019. “Prior Shared Success Predicts Victory in Team Competitions.” \textbf{Nature Human Behaviour} 3 (1): 74--81.}
+\ritem{Euler, Leonhard. 1741. “Solutio problematis ad geometriam situs pertinentis.” \textbf{Commentarii academiae scientiarum Petropolitanae} 8: 128--40. The Königsberg bridges paper; video explainer: Trefor Bazett, “Euler Paths \& the 7 Bridges of Konigsberg.”}
+\ritem{Tong, Hanghang, B. Aditya Prakash, Charalampos Tsourakakis, Tina Eliassi-Rad, Christos Faloutsos, and Duen Horng Chau. 2010. “On the Vulnerability of Large Graphs.” \textbf{2010 IEEE International Conference on Data Mining}, 1091--96.}
+\ritem{Cha, Meeyoung, Hamed Haddadi, Fabricio Benevenuto, and Krishna Gummadi. 2010. “Measuring User Influence in Twitter: The Million Follower Fallacy.” \textbf{Proceedings of the International AAAI Conference on Web and Social Media} 4 (1): 10--17.}
+\ritem{Kim, Seungbae, Jyun-Yu Jiang, Masaki Nakada, Jinyoung Han, and Wei Wang. 2020. “Multimodal Post Attentive Profiling for Influencer Marketing.” \textbf{Proceedings of The Web Conference 2020}, 2878--84.}
+\ritem{\textbf{Learning Data Science}, Chapter 1: The Data Science Lifecycle}
+\ritem{\textbf{Learning Data Science}, Chapter 3: Simulation and Data Design}
+\ritem{\textbf{Computational and Inferential Thinking}, Chapter 2: Causality and Experiments}
+\ritem{\textbf{Computational and Inferential Thinking}, Chapter 12: Comparing Two Samples}
+\ritem{\textbf{Calling Bullshit}, 3.5: Common Causes (video, 10 min)}
+\ritem{\textbf{The Art of Data Science}, Section 9.1: Principles of Interpretation}
+\ritem{\textbf{The Art of Data Science}, Chapter 10: Communication}
+\end{multicols}
+\clearpage
 \label{pag:u4q}
 {\displayfont\Huge\bfseries Unit 4: Adventuring}\par\vspace{10pt}
 \begin{multicols}{2}\raggedcolumns
-{\large Guiding questions}\par\vspace{14pt}
+{\large Guiding questions}\par\vspace{6pt}
+{\small\itshape A sample of the kinds of questions you will be able to address if you pay attention during this unit.}\par\vspace{14pt}
 \qitem{Draw the graph for a set of land masses and bridges (one node per land mass, one edge per bridge), and fill in its adjacency matrix and the degree of each node.}
 \qitem{Write Euler's rule for when a walk can cross every bridge exactly once.}
 \qitem{Write a short definition or example of degree, self-loop, in-degree, and out-degree.}
@@ -426,9 +612,9 @@
 \qitem{Explain the difference between a network, a community, and a clique.}
 \qitem{Explain the meaning of a weak tie, and why weak ties can be important.}
 \qitem{Sketch the data science lifecycle from memory.}
-\qitem{For each project presentation, note at least one finding that stood out and at least one question for the group.}
 \end{multicols}
 \clearpage
+\notepage
 \notespage{10}{Week 11, 35th/Archer}{u4n}
 \notespage{10}{Week 11, 35th/Archer}{}
 \notespage{10}{Week 11, 35th/Archer}{}
@@ -455,108 +641,112 @@
 {\large From the course mini book, \textbf{Sociotechnical Glossary for Data Science} (dodatascience.fun)}\par\vspace{12pt}
 \begin{multicols}{2}\raggedcolumns\normalsize
 \gletter{A}
-\gentry{Access frame}{"the collection of elements that are accessible to you for measurement and observation." Ideally the access frame and the target population consist of the same elements. See also coverage gap.}
+\gentry{Access frame}{“the collection of elements that are accessible to you for measurement and observation.” Ideally the access frame and the target population consist of the same elements. See also coverage gap. {\small [Source: Lau et al. 2023, sec. 2.2]}}
 \gentry{Accuracy}{The fraction of observations a classifier labels correctly: $\frac{TP + TN}{TP + FP + TN + FN}$. Accuracy can mislead when some error types matter more than others; see precision and recall.}
-\gentry{Adjacency matrix}{A matrix that describes a graph: "The entry in row $i$ and column $j$ is 1 if there is an edge between nodes $i$ and $j$, and 0 otherwise."}
+\gentry{Adjacency matrix}{A matrix that describes a graph: “The entry in row $i$ and column $j$ is 1 if there is an edge between nodes $i$ and $j$, and 0 otherwise.” {\small [Source: Leskovec et al. 2020, sec. 10.9]}}
 \gentry{Alternative hypothesis ($H_a$)}{The hypothesis that contradicts the null hypothesis.}
-\gentry{Aristotle's four causes}{Four different ways that one thing can explain another thing: the \textbf{material cause}, \textbf{formal cause}, \textbf{efficient cause}, and \textbf{final cause}}
+\gentry{Aristotle's four causes}{Four different ways that one thing can explain another thing: the \textbf{material cause}, \textbf{formal cause}, \textbf{efficient cause}, and \textbf{final cause} {\small [Source: Falcon 2023]}}
 \gletter{B}
-\gentry{Bayes' theorem}{A rule relating a conditional probability to its reverse: $P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}$.}
-\gentry{Bipartite graph}{A graph with two groups of nodes, and edges only between the groups. It is the $k = 2$ case of a $k$-partite graph, which "consists of $k$ disjoint sets of nodes, with no edges between nodes of the same set." See also complete bipartite graph.}
+\gentry{Bayes' theorem}{A mathematical rule for inverting conditional probabilities: $P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}$.}
+\gentry{Bipartite graph}{A graph with two groups of nodes, and edges only between the groups. It is the $k = 2$ case of a $k$-partite graph, which “consists of $k$ disjoint sets of nodes, with no edges between nodes of the same set.” See also complete bipartite graph. {\small [Source: Leskovec et al. 2020, sec. 10.1.4]}}
 \gletter{C}
-\gentry{Campbell's Law}{The notion that social indicator metrics often become corrupt and unreliable when used for high-stakes social decision-making. Examples include standardized test scores (Campbell's example), mortality scorecards for surgeons, and sales quotas tied to compensation.}
-\gentry{Causation without pattern}{Occasions when one-time causes and effects cannot be replicated, e.g. the meteor which caused the dinosaur extinction. Similarly, one can claim that communication issues caused the Space Shuttle \textbf{Challenger} disaster: the decision to launch was made despite known issues and concerns about rubber O-ring performance in cold temperatures. However, this specific event only happened one time, and we have no patterns or repetitions with which to perform more extensive causal analysis (although Nathan Fielder might have ideas).}
-\gentry{Clique}{"a set of nodes with edges between any two of them," e.g. five friends who all know one another.}
-\gentry{Cohesion}{How similar the observations within a cluster are to one another.}
-\gentry{Common causes}{Cases in which an underlying third factor is driving two effects, e.g. summer weather, ice cream sales, drownings.}
-\gentry{Common knowledge}{Shared awareness about what other people know. That is, not just knowing a proposition/fact, but also having awareness that others know that proposition/fact too (as well as others knowing that \textbf{you} know that proposition/fact). Often conflated with mutual knowledge.}
-\gentry{Community}{A small set of nodes in a graph with "a much higher density of edges than the average density." Communities often overlap; see overlapping communities.}
+\gentry{Campbell's Law}{The notion that social indicator metrics often become corrupt and unreliable when used for high-stakes social decision-making. Examples include standardized test scores (Campbell's example), mortality scorecards for surgeons, and sales quotas tied to compensation. {\small [Source: Campbell 1979; Dranove et al. 2003; Consumer Financial Protection Bureau 2016]}}
+\gentry{Causation without pattern}{Occasions when one-time causes and effects cannot be replicated, e.g. the meteor which caused the dinosaur extinction. Similarly, one can claim that communication issues caused the Space Shuttle \textbf{Challenger} disaster: the decision to launch was made despite known issues and concerns about rubber O-ring performance in cold temperatures. However, this specific event only happened one time, and we have no patterns or repetitions with which to perform more extensive causal analysis (although Nathan Fielder might have ideas). {\small [Source: Andreas and Guenther 2026]}}
+\gentry{Classifier}{A classifier assigns an observation without a known class (e.g., a new patient) to a class (e.g., diseased or healthy), often on the basis of how similar it is to other observations for which we \textbf{do} know the class (e.g., previous patients with known diseases and symptoms). In this context, \textbf{classification} means “using one or more variables to predict the value of a categorical variable of interest.” See supervised learning and training set. {\small [Source: Timbers et al. 2024, ch. 5]}}
+\gentry{Clique}{“a set of nodes with edges between any two of them,” e.g. five friends who all know one another. {\small [Source: Leskovec et al. 2020, sec. 10.3.1]}}
+\gentry{Cohesion}{Within a cluster, cohesion refers to how similar the observations are to one another.}
+\gentry{Common causes}{Cases in which an underlying third factor is driving two effects, e.g. summer weather, ice cream sales, drownings. {\small [Source: Andreas and Guenther 2026]}}
+\gentry{Common knowledge}{Shared awareness about what other people know. That is, not just knowing a proposition/fact, but also having awareness that others know that proposition/fact too (as well as others knowing that \textbf{you} know that proposition/fact). Often conflated with mutual knowledge. {\small [Source: Vanderschraaf and Sillari 2023]}}
+\gentry{Community}{In graph theory or network theory, a community is a small set of nodes with a much higher density of edges between them, compared to the rest of the graph. Communities often overlap; see overlapping communities. {\small [Source: Leskovec et al. 2020, sec. 10.9]}}
 \gentry{Complementary events}{Two events where one occurs if and only if the other does not, e.g. heads and tails on a single coin flip.}
-\gentry{Complete bipartite graph ($K_{s,t}$)}{A graph that "has two groups of nodes, all possible edges between pairs of nodes chosen one from each group, and no edges between nodes of the same group." $K_{s,t}$ has $s$ nodes in one group and $t$ in the other.}
+\gentry{Complete bipartite graph ($K_{s,t}$)}{A graph that “has two groups of nodes, all possible edges between pairs of nodes chosen one from each group, and no edges between nodes of the same group.” $K_{s,t}$ has $s$ nodes in one group and $t$ in the other. {\small [Source: Leskovec et al. 2020, sec. 10.9]}}
 \gentry{Conditional probability}{The probability of an event $A$ given that another event $B$ has already happened: $P(A \mid B) = \frac{P(A \cap B)}{P(B)}$.}
-\gentry{Consent}{Permission that is freely given, reversible, informed, enthusiastic, and specific.}
-\gentry{Covariate}{A variable used to help predict an outcome, e.g. weekday, holiday, or weather when predicting daily transit ridership. Lau et al. list "response and covariate" as one of several name pairs for an outcome and its predictor.}
+\gentry{Consent}{Permission that is freely given, reversible, informed, enthusiastic, and specific. {\small [Source: Lee and Toliver 2017]}}
+\gentry{Covariate}{A variable used to help predict an outcome, e.g. weekday, holiday, or weather when predicting daily transit ridership. Lau et al. list “response and covariate” as one of several name pairs for an outcome and its predictor(s). {\small [Source: Lau et al. 2023, sec. 15.1]}}
 \gentry{Coverage gap}{The part of the target population that the access frame cannot reach. See also sampling gap.}
-\gentry{Cross-validation}{A method for choosing a model that repeatedly splits the training set, fitting a model on one part and evaluating it on the held-out part. In $k$-fold cross-validation, the training set is divided into $k$ folds of roughly equal size; each fold in turn acts as a validation set. Typically 5 or 10 folds are used.}
+\gentry{Cross-validation}{A method for choosing a model that repeatedly splits the training set, fitting a model on one part and evaluating it on the held-out part. In $k$-fold cross-validation, the training set is divided into $k$ folds of roughly equal size; each fold in turn acts as a validation set. {\small [Source: Lau et al. 2023, sec. 16.3]}}
 \gletter{D}
 \gentry{Data}{Multiple datum.}
-\gentry{Data science lifecycle}{The stages of a data science project. Lau et al. divide it into four stages: "Ask a Question, Obtain Data, Understand the Data, and Understand the World." This book adds a fifth stage for reports, decisions, and solutions; see the Preface.}
-\gentry{Data visceralization}{An attempt to make data sensory, bodily, or experientially felt in some way.}
+\gentry{Data science lifecycle}{A non-linear workflow that involves asking questions, obtaining data, exploring and understanding data, understanding the world, and communicating about results, decisions, and solutions. [Based on Lau et al. 2023, sec. 1.1]}
+\gentry{Data visceralization}{An attempt to make data sensory, bodily, or experientially felt in some way. {\small [Source: MIT Media Lab 2014; Wernimont 2022]}}
 \gentry{Datum}{A single data point, such as a number or symbol.}
-\gentry{Degree}{The number of edges at a node. A self-loop adds 2 to its node's degree. See also in-degree and out-degree.}
-\gentry{Degree matrix}{"The degree matrix for a graph has $d$ in the $i$th diagonal entry if $d$ is the degree of the $i$th node. Off the diagonal, all entries are 0."}
+\gentry{Degree}{In graph theory, degree refers to the number of edges connected to a node. A self-loop adds 2 to its node's degree. See also in-degree and out-degree.}
+\gentry{Degree matrix}{“The degree matrix for a graph has $d$ in the $i$th diagonal entry if $d$ is the degree of the $i$th node. Off the diagonal, all entries are 0.” {\small [Source: Leskovec et al. 2020, sec. 10.9]}}
 \gentry{Dendrogram}{A tree diagram of the nested clusters found by hierarchical clustering. Cutting the tree at any height gives a partitional clustering.}
 \gentry{Density}{The fraction of possible edges that are present in a graph, that is, the number of edges present divided by the total number of possible edges.}
 \gentry{Descriptive statistics}{Statistics that summarize real data (e.g. through measures of center, spread, and position)}
-\gentry{Designed data}{Data collected specifically to address your own research question(s), e.g. through surveys, sensors, experiments, or instruments you control. Contrast with found data.}
-\gentry{DIKW pyramid}{The data-information-knowledge-wisdom hierarchy, which stacks data, information, knowledge, and wisdom as successive layers.}
-\gentry{Directed graph}{A graph in which each edge has a direction, $u \to v$. Leskovec et al. call directed edges "arcs": "A directed graph has a set of nodes and a set of arcs; the latter is a pair of nodes written $u \to v$." See also in-degree and out-degree.}
-\gentry{Directionality}{Relevant when determining which of two correlated things is the cause and which is the effect, e.g. train's speed and its speedometer needle.}
+\gentry{Designed data}{Data collected specifically to address a research question(s), e.g. through surveys, sensors, experiments, or instruments you control. Contrast with found data.}
+\gentry{DIKW pyramid}{The data-information-knowledge-wisdom hierarchy, which stacks data, information, knowledge, and wisdom as successive layers. {\small [Source: Rowley 2007]}}
+\gentry{Directed graph}{A graph in which each edge has a direction, $u \to v$. Leskovec et al. call directed edges “arcs”: “A directed graph has a set of nodes and a set of arcs; the latter is a pair of nodes written $u \to v$.” See also in-degree and out-degree. {\small [Source: Leskovec et al. 2020, sec. 10.8.1]}}
+\gentry{Directionality}{Relevant when determining which of two correlated things is the cause and which is the effect, e.g. train's speed and its speedometer needle. {\small [Source: Andreas and Guenther 2026]}}
 \gletter{E}
 \gentry{Edge}{A connection joining two nodes in a graph.}
-\gentry{Efficient cause}{The source of change or rest, e.g. for a bronze statue, the art of bronze-casting. One of Aristotle's four causes.}
-\gentry{Ethics}{Acting well in the world.}
-\gentry{Extrinsic good}{Something good for the sake of something else to which it is related, not for its own sake; derivatively good. An \textbf{instrumental good} is the common special case in which the relation is a means to an end. Contrast intrinsic good.}
-\gentry{Eudaimonia}{Often translated "happiness" or "flourishing." The highest human good, the telos which Aristotle argues is the aim of all human activity: "Every art and every inquiry, and similarly every action and pursuit, is thought to aim at some good" (\textbf{Nicomachean Ethics} I.1, 1094a). More than pleasure or satisfaction or a specific state of feeling. "Human good turns out to be activity of soul in accordance with virtue" (\textbf{Nicomachean Ethics} I.7, 1097b--1098a).}
-\gentry{Event}{A subset of the sample space $S$, i.e. a set of one or more outcomes we care about, e.g. heads on the first of 14 coin flips.}
-\gentry{Experiment}{A procedure or process with more than one possible outcome.}
+\gentry{Efficient cause}{The source of change or rest, e.g. for a bronze statue, the art of bronze-casting. One of Aristotle's four causes. {\small [Source: Falcon 2023]}}
+\gentry{Ethics}{“Ethics as a discipline explores how the world should be understood, and how people ought to act.” {\small [Source: Burton et al. 2017]}}
+\gentry{Extrinsic good}{Something good for the sake of something else to which it is related, not for its own sake; derivatively good. An \textbf{instrumental good} is the common special case in which the relation is a means to an end. Contrast intrinsic good. {\small [Source: Zimmerman 2026]}}
+\gentry{Eudaimonia}{Often translated “happiness” or “flourishing.” The highest human good, the telos which Aristotle argues is the aim of all human activity: “Every art and every inquiry, and similarly every action and pursuit, is thought to aim at some good” (\textbf{Nicomachean Ethics} I.1, 1094a). More than pleasure or satisfaction or a specific state of feeling. “Human good turns out to be activity of soul in accordance with virtue” (\textbf{Nicomachean Ethics} I.7, 1097b--1098a). {\small [Source: Aristotle 1925]}}
+\gentry{Event}{A subset of the sample space $S$, i.e. a set of one or more outcomes we care about, e.g. a coin landing on heads on the first of 14 coin flips.}
+\gentry{Experiment}{A designed procedure or process with more than one possible outcome.}
 \gletter{F}
-\gentry{Final cause}{A thing's purpose or end, what it is good for. One of Aristotle's four causes.}
-\gentry{Formal cause}{A thing's real-world essence. E.g. for a bronze statue, the actual shape of the bronze. One of Aristotle's four causes.}
-\gentry{Found data}{Data that someone else collected, such as logs, scrapes, or administrative records. Found data are cheap and often easier to use, but they may address a different research question than your own. Contrast with designed data.}
+\gentry{Final cause}{A thing's purpose or end, what it is good for. One of Aristotle's four causes. {\small [Source: Falcon 2023]}}
+\gentry{Formal cause}{A thing's real-world essence. E.g. for a bronze statue, the actual shape of the bronze. One of Aristotle's four causes. {\small [Source: Falcon 2023]}}
+\gentry{Found data}{Data that someone else collected, such as logs, scrapes, or administrative records. Found data are often easier to use, but they may address a different research question than your own. Contrast with designed data.}
 \gletter{G}
-\gentry{Goodhart's Law}{The notion that a measure can stop being a helpful measure when it becomes a target. E.g. acceptance rates, student-teacher ratios, and reported SAT scores can all be moved directly once schools are ranked on them (but that may or may not improve the actual school quality).}
-\gentry{Granularity}{What each record in a dataset represents, e.g. one tap-in, one station-day, or one line-month. Lau et al. "use the term granularity to describe what each row in the table represents." Two tables need the same granularity before they can be merged.}
-\gentry{Graph}{A set of nodes (vertices) $V$ and a set of edges $E$, each edge joining two nodes, written $G = (V, E)$.}
+\gentry{Goodhart's Law}{The notion that a measure can stop being a helpful measure when it becomes a target. E.g. acceptance rates, student-teacher ratios, and reported SAT scores can all be moved directly once schools are ranked on them (but that may or may not improve the actual school quality). {\small [Source: Goodhart 1984]}}
+\gentry{Granularity}{What each record in a dataset represents, e.g. one tap-in, one station-day, or one line-month. Two tables need the same granularity before they can be merged. {\small [Source: Lau et al. 2023, sec. 8.6]}}
+\gentry{Graph}{A set of nodes (vertices) $V$ and a set of edges $E$, each edge joining two nodes, written $G = (V, E)$. When a graph models a network, “The entities are the nodes, and an edge connects two nodes if the nodes are related by the relationship that characterizes the network.” {\small [Source: Leskovec et al. 2020, sec. 10.1.2]}}
 \gentry{Ground truth}{The correct label for each observation, recorded by someone who checked, e.g. the species recorded for each penguin at Palmer Station.}
 \gletter{H}
-\gentry{Hierarchical clustering}{Clustering that finds a set of nested clusters, which can be drawn as a tree (a dendrogram). Contrast with partitional clustering.}
+\gentry{Hierarchical clustering}{An approach to clustering that finds a set of nested clusters, which can be drawn as a tree (a dendrogram). Contrast with partitional clustering.}
 \gletter{I}
 \gentry{In-degree}{In a directed graph, the number of edges pointing into a node.}
 \gentry{Inferential statistics}{Statistics that use a sample to conclude something about the population it was drawn from, e.g. through hypothesis testing and confidence intervals.}
 \gentry{Intercept}{In simple linear regression, $\hat{y} = \theta_0 + \theta_1 x$, the intercept $\theta_0$ is the predicted value of $y$ when $x$ is zero.}
-\gentry{Intrinsic good}{Something good in its own right, "for its own sake," and not for the sake of something else to which it is related; nonderivatively good. Contrast extrinsic good.}
+\gentry{Intrinsic good}{Something good in its own right, “for its own sake,” and not for the sake of something else to which it is related. Contrast extrinsic good. {\small [Source: Zimmerman 2026]}}
 \gletter{J}
 \gentry{Jaccard similarity}{A similarity score for binary features: $\frac{N_{11}}{N_{01} + N_{10} + N_{11}}$, where $N_{11}$ counts attributes where both $a$ and $b$ are 1 and $N_{10}$, $N_{01}$ count the attributes where they disagree. Attributes where both are 0 ($N_{00}$) do not count. Compare the simple matching coefficient.}
 \gletter{L}
 \gentry{Long format}{A table layout with one row per measurement, using key and value columns (e.g. \texttt{id}, \texttt{year}, \texttt{value}). In Polars, \texttt{df.unpivot()} turns wide format into long format.}
 \gletter{M}
-\gentry{Material cause}{What a thing is made of. E.g. for a bronze statue, the bronze. One of Aristotle's four causes.}
+\gentry{Material cause}{What a thing is made of. E.g. for a bronze statue, the bronze. One of Aristotle's four causes. {\small [Source: Falcon 2023]}}
+\gentry{Modularity}{A score for a partition of a network into communities: “systematic deviations from a random configuration allow us to define a quantity called modularity, that measures the quality of each partition.” “The higher is M for a partition, the better is the corresponding community structure,” and “the modularity of a partition cannot exceed one.” The Louvain algorithm (see overlapping communities) finds communities by optimizing modularity. {\small [Source: Barabási 2016, sec. 9.4]}}
 \gentry{Multimodal}{Describes a distribution with multiple modes (peaks).}
-\gentry{Multiple necessary conditions}{Describes when several conditions are required for a given outcome (which one counts as "the" cause?). E.g. a fire needs heat, fuel, and oxygen.}
-\gentry{Mutual knowledge}{A proposition is mutual knowledge among people when each person knows that proposition. Often conflated with common knowledge.}
+\gentry{Multiple necessary conditions}{Describes a case in which several conditions are required for a given outcome (which one counts as “the” cause?). E.g. a fire needs heat, fuel, and oxygen.}
+\gentry{Mutual knowledge}{A proposition is mutual knowledge among people when each person knows that proposition. Often conflated with common knowledge. {\small [Source: Vanderschraaf and Sillari 2023]}}
 \gletter{N}
-\gentry{Negative right}{A right that entitles its holder to non-interference, obligating others not to act in certain ways, e.g. a right against assault. Contrast positive right.}
-\gentry{Neighborhood of radius $d$}{"The neighborhood of radius $d$ for a node $v$ in a directed or undirected graph is the set of nodes reachable from $v$ along paths of length at most $d$."}
+\gentry{Negative right}{A right that entitles its holder to non-interference, obligating others not to act in certain ways, e.g. a right against assault. Contrast positive right. {\small [Source: Wenar 2026]}}
+\gentry{Neighborhood of radius $d$}{“The neighborhood of radius $d$ for a node $v$ in a directed or undirected graph is the set of nodes reachable from $v$ along paths of length at most $d$.” {\small [Source: Leskovec et al. 2020, sec. 10.9]}}
+\gentry{Network}{Leskovec et al. give three “essential characteristics” of a social network: “There is a collection of entities that participate in the network”; “There is at least one relationship between entities of the network”; and “There is an assumption of nonrandomness or locality.” Social networks “are naturally modeled as graphs”; see graph. {\small [Source: Leskovec et al. 2020, sec. 10.1.1--10.1.2]}}
 \gentry{Node}{One of the entities in a graph, also called a vertex.}
 \gentry{Null hypothesis ($H_0$)}{The hypothesis assumed true unless the evidence says otherwise.}
 \gletter{O}
-\gentry{Obligation}{A moral requirement to perform or refrain from some action. In the Hohfeldian analysis, an obligation (duty) is the correlative of a right: A has a claim-right that B $\phi$ just when B has an obligation to A to $\phi$. See positive right and negative right.}
+\gentry{Obligation}{A moral requirement to perform or refrain from some action. In the Hohfeldian analysis, an obligation (duty) is the correlative of a right: A has a claim-right that B $\phi$ just when B has an obligation to A to $\phi$. See positive right and negative right. {\small [Source: Wenar 2026]}}
+\gentry{Ontology}{“As a first approximation, ontology is the study of what there is.” Its first task is to “say what there is, what exists, what the stuff of reality is made out of.” {\small [Source: Hofweber 2026]}}
 \gentry{Out-degree}{In a directed graph, the number of edges pointing out of a node.}
 \gentry{Outcome}{A single possible result of an experiment.}
-\gentry{Overdetermination}{Describes situations in which two sufficient causes may occur at once, e.g. two people each empty a full bucket of water onto a small campfire.}
-\gentry{Overlapping communities}{Communities that share members. In social networks, "Typically, individuals are members of several communities." Some community detection algorithms (e.g. the Louvain algorithm) still put each node in exactly one community.}
-\gletter{\#}
-\gentry{$p$-value}{The probability of seeing evidence at least as extreme as the observed evidence, if the null hypothesis $H_0$ were true. A result is often considered "statistically significant" when its $p$-value falls below the significance level $\alpha$.}
+\gentry{Overdetermination}{Describes situations in which two sufficient causes may occur at once, e.g. two people each empty a full bucket of water onto a small campfire. Which one “caused” the fire to go out?}
+\gentry{Overlapping communities}{Communities that share members. In social networks, “Typically, individuals are members of several communities.” Many community detection algorithms, including modularity-based ones such as the Louvain algorithm, “force each node into a single community.” {\small [Source: Leskovec et al. 2020, sec. 10.9; Barabási 2016, sec. 9.4--9.5]}}
 \gletter{P}
+\gentry{$p$-value}{The probability of seeing evidence at least as extreme as the observed evidence, if the null hypothesis $H_0$ were true. A result is often considered “statistically significant” when its $p$-value falls below the significance level $\alpha$.}
 \gentry{Partitional clustering}{Clustering that divides the observations into one flat set of non-overlapping clusters, as k-means does. Contrast with hierarchical clustering.}
-\gentry{Pasteur's quadrant}{Donald Stokes's 2$\times$2 grid that classifies research by two questions: is it a quest for fundamental understanding, and does it consider use? Pasteur's quadrant (yes to both) is use-inspired basic research; Bohr's quadrant is pure basic research, and Edison's is pure applied research.}
+\gentry{Pasteur's quadrant}{Donald Stokes's 2$\times$2 grid that classifies research by two questions: (1) is it a quest for fundamental understanding, and (2) does it consider uses and applications? Pasteur's quadrant (yes to both) is use-inspired basic research; Bohr's quadrant is pure basic research, and Edison's is pure applied research.}
 \gentry{Percentile}{One of 100 equal divisions of a dataset; i.e. $n$\% of the data is at or below the $n$th percentile.}
 \gentry{Population}{The entire group that a statistical sample is drawn from and used to make inferences about. See also target population.}
-\gentry{Positive right}{A right that entitles its holder to the provision of some good or service, obligating others to do something for them, e.g. a right to welfare assistance. Contrast negative right.}
+\gentry{Positive right}{A right that entitles its holder to the provision of some good or service, obligating others to do something for them, e.g. a right to breathable air and potable water. Contrast negative right. {\small [Source: Wenar 2026]}}
 \gentry{Precision}{The fraction of positive predictions that are correct: $\frac{TP}{TP + FP}$.}
-\gentry{Predictor variable}{The variable used to predict the response in a regression, also called the explanatory variable. Lau et al. recommend avoiding the independent/dependent names, noting that many such name pairs "connote a causal relationship."}
-\gentry{Presupposition}{A background claim that must be true in order for a question to have a meaningful answer.}
-\gentry{Provenance}{Tracing data through the lifecycle, back to where each value came from. See "Licensing and provenance" in Chapter 3.}
+\gentry{Predictor variable}{The variable used to predict the response in a regression, also called the explanatory variable. Lau et al. recommend avoiding the independent/dependent names, noting that many such name pairs “connote a causal relationship.” {\small [Source: Lau et al. 2023, sec. 15.1]}}
+\gentry{Presupposition}{A background claim that must be true in order for a question to have a meaningful answer. {\small [Source: Cross and Roelofsen 2026]}}
+\gentry{Principal component analysis (PCA)}{An unsupervised statistical method for dimensionality reduction; data are transformed onto a new coordinate system such that the directions (i.e. the principal components) that capture the largest variation in the data can be easily identified. “The projection of each data point onto the principal axes are the ‘principal components' of the data.” See unsupervised learning. {\small [Source: VanderPlas 2016, sec. 5.9]}}
+\gentry{Provenance}{A chronological record of ownership, custody, and/or location of an object. In the context of data science, data scientists are responsible for tracing knowledge and information back to its sources in data (or even to an individual datum), which can be thought of as provenance.}
 \gletter{Q}
 \gentry{Quartile}{One of four equal divisions of a dataset --- $Q_1$ (25th percentile), $Q_2$ (50th, the median), and $Q_3$ (75th percentile).}
 \gletter{R}
-\gentry{Reachable}{"A node $v$ can reach node $u$ if $u$ is in the neighborhood of $v$ for some radius." See transitive closure.}
+\gentry{Reachable}{“A node $v$ can reach node $u$ if $u$ is in the neighborhood of $v$ for some radius.” See transitive closure. {\small [Source: Leskovec et al. 2020, sec. 10.9]}}
 \gentry{Recall}{The fraction of positive observations that are classified correctly: $\frac{TP}{TP + FN}$. Also called sensitivity or the true positive rate.}
 \gentry{Response variable}{The variable being modeled or predicted in a regression, also called the outcome. See predictor variable.}
-\gentry{Right}{An entitlement, e.g. "entitlements (not) to perform certain actions, or (not) to be in certain states; or entitlements that others (not) perform certain actions or (not) be in certain states." A right corresponds to an obligation in others. See positive right and negative right.}
+\gentry{Right}{An entitlement, e.g. “entitlements (not) to perform certain actions, or (not) to be in certain states; or entitlements that others (not) perform certain actions or (not) be in certain states.” A right corresponds to an obligation in others. See positive right and negative right. {\small [Source: Wenar 2026]}}
 \gletter{S}
-\gentry{Sample}{The actual data at hand, as opposed to the population it is drawn from. Lau et al. define it as "the subset of units taken from the access frame to observe and measure."}
+\gentry{Sample}{The actual data at hand, as opposed to the population it is drawn from. Lau et al. define it as “the subset of units taken from the access frame to observe and measure.” {\small [Source: Lau et al. 2023, sec. 2.2]}}
 \gentry{Sample space}{The set of all possible outcomes of an experiment.}
 \gentry{Sampling gap}{The part of the access frame that could be reached but was not measured. See also coverage gap.}
 \gentry{Self-loop}{An edge from a node to itself. A self-loop adds 2 to its node's degree.}
@@ -566,30 +756,101 @@
 \gentry{Skewed}{Describes a distribution where one tail is longer than the other (right-skewed or left-skewed).}
 \gentry{Slope}{In simple linear regression, $\hat{y} = \theta_0 + \theta_1 x$, the slope $\theta_1$ is how much the predicted value of $y$ changes for every one-unit increase in $x$.}
 \gentry{Specificity}{The fraction of negative observations classified correctly: $\frac{TN}{TN + FP}$. Also called the true negative rate.}
-\gentry{Spurious regularities}{Used to describe when things consistently occur together without one causing the other, e.g. rooster crows every morning before sunrise.}
+\gentry{Spurious regularities}{Used to describe when things consistently occur together without one causing the other, e.g. rooster crows every morning before sunrise. {\small [Source: Andreas and Guenther 2026]}}
 \gentry{Statistically significant}{Describes a result whose p-value falls below the significance level.}
 \gentry{Statistics}{Learning from data under uncertainty.}
 \gentry{Supervised learning}{Predicting the value of a particular variable (the target) based on the values of other variables. Contrast with unsupervised learning.}
 \gentry{Symmetric}{Describes a distribution that looks the same on the left and right sides.}
 \gletter{T}
-\gentry{Target population}{"the collection of elements comprising the population that you ultimately intend to describe and draw conclusions about." See also access frame and sample.}
-\gentry{Teleology}{Explanation of something based on its end or purpose, not what came before it to "cause" it. "Nature is a cause, a cause that operates for a purpose" (\textbf{Physics} II.8, 199b). Rosenblueth, Wiener, and Bigelow ask what a model or metric "aims" at.}
-\gentry{Telos}{The "end," "goal," or "completion" toward which a thing is directed (root of \textbf{teleology}). Another name for the "final cause," the fourth of Aristotle's four causes: "in the sense of end or 'that for the sake of which' a thing is done, e.g. health is the cause of walking about" \textbf{Physics} II.3, 194b.}
-\gentry{Testing set}{Observations held back from training and used only once, after a model is chosen, to assess how well it predicts new data. "The test data provides an assessment of the prediction error for new observations. It is crucial to use the test set only once, after we have committed to a model." See also training set and validation set.}
-\gentry{Tidy data}{Data arranged so that "1. Each variable forms a column. 2. Each observation forms a row. 3. Each type of observational unit forms a table."}
-\gentry{Training set}{The observations used to fit a model. In a train-test split, Lau et al. set aside a portion of the data as the testing set to stand in for new data, and use the remainder to build the model. See also cross-validation.}
-\gentry{Transitive closure}{"The transitive closure of a graph is the set of pairs of nodes $(v, u)$ such that $v$ can reach $u$." It "can have a number of facts equal to the square of the number of nodes of a graph."}
-\gentry{Triadic closure}{The tendency for two nodes that share a neighbor to gain an edge between them, e.g. two people with a mutual friend becoming friends.}
+\gentry{Target population}{“the collection of elements comprising the population that you ultimately intend to describe and draw conclusions about.” See also access frame and sample. {\small [Source: Lau et al. 2023, sec. 2.2]}}
+\gentry{Teleology}{Explanation of something based on its end or purpose, not what came before it to “cause” it. “Nature is a cause, a cause that operates for a purpose” (\textbf{Physics} II.8, 199b). Rosenblueth, Wiener, and Bigelow ask what a model or metric “aims” at. {\small [Source: Aristotle 1930, \textbf{Physics} II.8, 199b; Rosenblueth et al. 1943]}}
+\gentry{Telos}{The “end,” “goal,” or “completion” toward which a thing is directed (root of \textbf{teleology}). Another name for the “final cause,” the fourth of Aristotle's four causes: “in the sense of end or ‘that for the sake of which' a thing is done, e.g. health is the cause of walking about” \textbf{Physics} II.3, 194b. {\small [Source: Aristotle 1930, \textbf{Physics} II.3, 194b]}}
+\gentry{Testing set}{Observations held back from training and used only once, after a model is chosen, to assess how well it predicts new data. “The test data provides an assessment of the prediction error for new observations. It is crucial to use the test set only once, after we have committed to a model.” See also training set and validation set. {\small [Source: Lau et al. 2023, sec. 16.2]}}
+\gentry{Tidy data}{Data arranged so that “1. Each variable forms a column. 2. Each observation forms a row. 3. Each type of observational unit forms a table.” {\small [Source: Wickham 2014]}}
+\gentry{Training set}{The observations used to fit a model. In a train-test split, Lau et al. set aside a portion of the data as the testing set to stand in for new data, and use the remainder to build the model. See also cross-validation. {\small [Source: Lau et al. 2023, sec. 16.2]}}
+\gentry{Transitive closure}{“The transitive closure of a graph is the set of pairs of nodes $(v, u)$ such that $v$ can reach $u$.” It “can have a number of facts equal to the square of the number of nodes of a graph.” {\small [Source: Leskovec et al. 2020, sec. 10.9]}}
+\gentry{Triadic closure}{The tendency for two nodes that share a neighbor to gain an edge between them: “If two people in a social network have a friend in common, then there is an increased likelihood that they will become friends themselves at some point in the future.” {\small [Source: Easley and Kleinberg 2010, sec. 3.1]}}
 \gentry{Type I error}{Rejecting $H_0$ when it is true: a false positive, with probability $\alpha$. E.g. calling a fair coin biased, or thinking there is a wolf when there's actually no wolf.}
 \gentry{Type II error}{Failing to reject $H_0$ when it is false: a false negative, with probability $\beta$. E.g. missing a coin that is biased, or thinking there is no wolf when there actually is a wolf.}
 \gletter{U}
 \gentry{Unimodal}{Describes a distribution with a single mode (peak).}
 \gentry{Unsupervised learning}{Learning that aims to identify patterns and relationships in data, with no target variable and no explicit feedback about whether outputs are correct. Cluster analysis is one example.}
 \gletter{V}
-\gentry{Validation set}{Observations held back from training and used to select among candidate models or settings, such as a polynomial's degree, rather than to fit the model or to make a final assessment. In cross-validation, each held-out fold plays the role of a validation set. Lau et al. describe tools that "break the data into training and validation sets and find the model that has the lowest average validation error across the folds." Contrast with the testing set, reserved for a single final assessment.}
+\gentry{Validation set}{Observations held back from training and used to select among candidate models or settings, such as a polynomial's degree, rather than to fit the model or to make a final assessment. In cross-validation, each held-out fold plays the role of a validation set. Lau et al. describe tools that “break the data into training and validation sets and find the model that has the lowest average validation error across the folds.” Contrast with the testing set, reserved for a single final assessment. {\small [Source: Lau et al. 2023, sec. 16.3]}}
 \gletter{W}
 \gentry{Weighted graph}{A graph in which each edge carries a number.}
-\gentry{Well-being}{How well a person's life is going for that person: "what is non-instrumentally or ultimately good for a person," the goods that make their life worth living. Also called prudential value or welfare. See intrinsic good.}
+\gentry{Well-being}{How well a person's life is going for that person: “what is non-instrumentally or ultimately good for a person,” the goods that make their life worth living. Also called prudential value or welfare. See intrinsic good. {\small [Source: Crisp 2026]}}
+\end{multicols}
+\clearpage
+\label{pag:refs}
+{\displayfont\Huge\bfseries References}\par\vspace{10pt}
+{\large Readings come from the course schedule (dodatascience.fun/schedule.html); glossary references from the course mini book.}\par\vspace{12pt}
+\begin{multicols}{2}\raggedcolumns\small
+{\large\bfseries Readings}\par\vspace{8pt}
+\refentry{\textbf{A Course in Machine Learning}: Chs. 1, 11}{http:/\allowbreak{}/\allowbreak{}ciml.\allowbreak{}info/\allowbreak{}}
+\refentry{\textbf{Applied Machine Learning} (UBC CPSC 330, Varada Kolhatkar): videos 2.3, 4.2, 4.3}{https:/\allowbreak{}/\allowbreak{}www.\allowbreak{}youtube.\allowbreak{}com/\allowbreak{}@appliedmachinelearningubc}
+\refentry{Banerjee, Abhijit, Arun G. Chandrasekhar, Esther Duflo, and Matthew O. Jackson. 2019. “Using Gossips to Spread Information: Theory and Evidence from Two Randomized Controlled Trials.” \textbf{The Review of Economic Studies} 86 (6): 2453--90.}{https:/\allowbreak{}/\allowbreak{}doi.\allowbreak{}org/\allowbreak{}10.\allowbreak{}1093/\allowbreak{}restud/\allowbreak{}rdz008}
+\refentry{\textbf{Calling Bullshit}: videos 3.5, 4.2, 4.3, 5.3, 6.2, 6.5, 6.6; Misleading Axes on Graphs; The Principle of Proportional Ink; Case Study: The Gender Gap in 100m Running Times}{https:/\allowbreak{}/\allowbreak{}callingbullshit.\allowbreak{}org/\allowbreak{}}
+\refentry{Cha, Meeyoung, Hamed Haddadi, Fabricio Benevenuto, and Krishna Gummadi. 2010. “Measuring User Influence in Twitter: The Million Follower Fallacy.” \textbf{Proceedings of the International AAAI Conference on Web and Social Media} 4 (1): 10--17.}{https:/\allowbreak{}/\allowbreak{}doi.\allowbreak{}org/\allowbreak{}10.\allowbreak{}1609/\allowbreak{}icwsm.\allowbreak{}v4i1.\allowbreak{}14033}
+\refentry{\textbf{Computational and Inferential Thinking}: Chs. 1, 2, 7, 9--14, 17, 18; §14.2, 14.3}{https:/\allowbreak{}/\allowbreak{}inferentialthinking.\allowbreak{}com/\allowbreak{}}
+\refentry{Cross, Charles, and Floris Roelofsen. 2026. “Questions.” In \textbf{The Stanford Encyclopedia of Philosophy}, Summer 2026, edited by Edward N. Zalta and Uri Nodelman. Metaphysics Research Lab, Stanford University.}{https:/\allowbreak{}/\allowbreak{}plato.\allowbreak{}stanford.\allowbreak{}edu/\allowbreak{}archives/\allowbreak{}sum2026/\allowbreak{}entries/\allowbreak{}questions/\allowbreak{}}
+\refentry{\textbf{Data 100 Course Notes} (UC Berkeley): Modeling \& SLR}{https:/\allowbreak{}/\allowbreak{}ds100.\allowbreak{}org/\allowbreak{}course-\allowbreak{}notes/\allowbreak{}}
+\refentry{\textbf{Data Science: A First Introduction}: Chs. 1--6, 8--10}{https:/\allowbreak{}/\allowbreak{}python.\allowbreak{}datasciencebook.\allowbreak{}ca/\allowbreak{}}
+\refentry{\textbf{Ethics in Data Science} (course mini-book): Chs. 1--6}{https:/\allowbreak{}/\allowbreak{}dodatascience.\allowbreak{}fun/\allowbreak{}ethics-\allowbreak{}in-\allowbreak{}data-\allowbreak{}science/\allowbreak{}book/\allowbreak{}}
+\refentry{Euler, Leonhard. 1741. “Solutio problematis ad geometriam situs pertinentis.” \textbf{Commentarii academiae scientiarum Petropolitanae} 8: 128--40. The Königsberg bridges paper; video explainer: Trefor Bazett, “Euler Paths \& the 7 Bridges of Konigsberg.”}{https:/\allowbreak{}/\allowbreak{}scholarlycommons.\allowbreak{}pacific.\allowbreak{}edu/\allowbreak{}euler-\allowbreak{}works/\allowbreak{}53/\allowbreak{}}
+\refentry{\textbf{Fundamentals of Data Visualization}: Chs. 2, 5, 16, 17, 23, 29}{https:/\allowbreak{}/\allowbreak{}clauswilke.\allowbreak{}com/\allowbreak{}dataviz/\allowbreak{}}
+\refentry{Girvan, M., and M. E. J. Newman. 2002. “Community Structure in Social and Biological Networks.” \textbf{Proceedings of the National Academy of Sciences} 99 (12): 7821--26.}{https:/\allowbreak{}/\allowbreak{}doi.\allowbreak{}org/\allowbreak{}10.\allowbreak{}1073/\allowbreak{}pnas.\allowbreak{}122653799}
+\refentry{Granovetter, Mark S. 1973. “The Strength of Weak Ties.” \textbf{American Journal of Sociology} 78 (6): 1360--80.}{https:/\allowbreak{}/\allowbreak{}doi.\allowbreak{}org/\allowbreak{}10.\allowbreak{}1086/\allowbreak{}225469}
+\refentry{Hullman, Jessica, and Nick Diakopoulos. 2011. “Visualization Rhetoric: Framing Effects in Narrative Visualization.” \textbf{IEEE Transactions on Visualization and Computer Graphics} 17 (12): 2231--40.}{https:/\allowbreak{}/\allowbreak{}ieeexplore.\allowbreak{}ieee.\allowbreak{}org/\allowbreak{}abstract/\allowbreak{}document/\allowbreak{}6064988}
+\refentry{\textbf{Introduction to Modern Statistics}: Ch. 24}{https:/\allowbreak{}/\allowbreak{}openintro-\allowbreak{}ims.\allowbreak{}netlify.\allowbreak{}app/\allowbreak{}}
+\refentry{\textbf{Introduction to Statistical Learning}: Chs. 8, 9}{https:/\allowbreak{}/\allowbreak{}www.\allowbreak{}statlearning.\allowbreak{}com/\allowbreak{}}
+\refentry{Kim, Seungbae, Jyun-Yu Jiang, Masaki Nakada, Jinyoung Han, and Wei Wang. 2020. “Multimodal Post Attentive Profiling for Influencer Marketing.” \textbf{Proceedings of The Web Conference 2020}, 2878--84.}{https:/\allowbreak{}/\allowbreak{}doi.\allowbreak{}org/\allowbreak{}10.\allowbreak{}1145/\allowbreak{}3366423.\allowbreak{}3380052}
+\refentry{\textbf{Learning Data Science}: Chs. 1--4, 6, 8--11, 14--17, 19; §10.1, 10.2, 10.5, 11.1--11.3, 11.5}{https:/\allowbreak{}/\allowbreak{}learningds.\allowbreak{}org/\allowbreak{}}
+\refentry{Leek, Jeffery T., and Roger D. Peng. 2015. “What Is the Question?” \textbf{Science} 347 (6228): 1314--15.}{https:/\allowbreak{}/\allowbreak{}www.\allowbreak{}science.\allowbreak{}org/\allowbreak{}doi/\allowbreak{}abs/\allowbreak{}10.\allowbreak{}1126/\allowbreak{}science.\allowbreak{}aaa6146}
+\refentry{Matejka, Justin, and George Fitzmaurice. 2017. “Same Stats, Different Graphs: Generating Datasets with Varied Appearance and Identical Statistics through Simulated Annealing.” \textbf{Proceedings of the 2017 CHI Conference on Human Factors in Computing Systems}, 1290--94 (datasets).}{https:/\allowbreak{}/\allowbreak{}dl.\allowbreak{}acm.\allowbreak{}org/\allowbreak{}doi/\allowbreak{}10.\allowbreak{}1145/\allowbreak{}3025453.\allowbreak{}3025912}
+\refentry{\textbf{Mining of Massive Datasets}: Chs. 7, 9--11}{http:/\allowbreak{}/\allowbreak{}www.\allowbreak{}mmds.\allowbreak{}org/\allowbreak{}}
+\refentry{Mukherjee, Satyam, Yun Huang, Julia Neidhardt, Brian Uzzi, and Noshir Contractor. 2019. “Prior Shared Success Predicts Victory in Team Competitions.” \textbf{Nature Human Behaviour} 3 (1): 74--81.}{https:/\allowbreak{}/\allowbreak{}www.\allowbreak{}nature.\allowbreak{}com/\allowbreak{}articles/\allowbreak{}s41562-\allowbreak{}018-\allowbreak{}0460-\allowbreak{}y}
+\refentry{\textbf{Network Science} (Barabási): Ch. 9}{https:/\allowbreak{}/\allowbreak{}networksciencebook.\allowbreak{}com/\allowbreak{}}
+\refentry{Polars user guide}{https:/\allowbreak{}/\allowbreak{}docs.\allowbreak{}pola.\allowbreak{}rs}
+\refentry{\textbf{Principles of Data Science}: §1.1, 2.1, 2.4, 3.1, 4.2, 4.3, 6.2, 6.4, 9.1}{https:/\allowbreak{}/\allowbreak{}openstax.\allowbreak{}org/\allowbreak{}details/\allowbreak{}books/\allowbreak{}principles-\allowbreak{}data-\allowbreak{}science}
+\refentry{\textbf{Python Data Science Handbook}: Support Vector Machines; Decision Trees and Random Forests; Principal Component Analysis}{https:/\allowbreak{}/\allowbreak{}jakevdp.\allowbreak{}github.\allowbreak{}io/\allowbreak{}PythonDataScienceHandbook/\allowbreak{}}
+\refentry{\textbf{Stanford CS229: Machine Learning} (Andrew Ng, Autumn 2018): Lecture 6: Support Vector Machines}{https:/\allowbreak{}/\allowbreak{}www.\allowbreak{}youtube.\allowbreak{}com/\allowbreak{}watch?\allowbreak{}v=\allowbreak{}lDwow4aOrtg}
+\refentry{\textbf{StatQuest} (Josh Starmer): Decision and Classification Trees, Clearly Explained; K-nearest neighbors, Clearly Explained}{https:/\allowbreak{}/\allowbreak{}statquest.\allowbreak{}org/\allowbreak{}}
+\refentry{\textbf{The Art of Data Science}: Chs. 1--4, 6--8, 10; §2.4, 9.1}{https:/\allowbreak{}/\allowbreak{}bookdown.\allowbreak{}org/\allowbreak{}rdpeng/\allowbreak{}artofdatascience/\allowbreak{}}
+\refentry{\textbf{Think Stats} (3rd ed.): Chs. 1, 2; §1.6, 2.3, 4.4}{https:/\allowbreak{}/\allowbreak{}allendowney.\allowbreak{}github.\allowbreak{}io/\allowbreak{}ThinkStats/\allowbreak{}}
+\refentry{Tong, Hanghang, B. Aditya Prakash, Charalampos Tsourakakis, Tina Eliassi-Rad, Christos Faloutsos, and Duen Horng Chau. 2010. “On the Vulnerability of Large Graphs.” \textbf{2010 IEEE International Conference on Data Mining}, 1091--96.}{https:/\allowbreak{}/\allowbreak{}doi.\allowbreak{}org/\allowbreak{}10.\allowbreak{}1109/\allowbreak{}ICDM.\allowbreak{}2010.\allowbreak{}54}
+\refentry{Tukey, John W. 1980. “We Need Both Exploratory and Confirmatory.” \textbf{The American Statistician} 34 (1): 23--25.}{https:/\allowbreak{}/\allowbreak{}www.\allowbreak{}jstor.\allowbreak{}org/\allowbreak{}stable/\allowbreak{}2682991}
+\refentry{Wilder, Bryan, Laura Onasch-Vera, Graham Diguiseppi, et al. 2021. “Clinical Trial of an AI-Augmented Intervention for HIV Prevention in Youth Experiencing Homelessness.” \textbf{Proceedings of the AAAI Conference on Artificial Intelligence} 35 (17): 14948--56.}{https:/\allowbreak{}/\allowbreak{}doi.\allowbreak{}org/\allowbreak{}10.\allowbreak{}1609/\allowbreak{}aaai.\allowbreak{}v35i17.\allowbreak{}17754}
+\par\addvspace{10pt}
+{\large\bfseries Glossary references}\par\vspace{8pt}
+\refentry{Andreas, Holger, and Mario Guenther. 2026. “Regularity and Inferential Theories of Causation.” In \textbf{The Stanford Encyclopedia of Philosophy}, Spring 2026, edited by Edward N. Zalta and Uri Nodelman. https:/\allowbreak{}/\allowbreak{}plato.\allowbreak{}stanford.\allowbreak{}edu/\allowbreak{}archives/\allowbreak{}spr2026/\allowbreak{}entries/\allowbreak{}causation-\allowbreak{}regularity/\allowbreak{}; Metaphysics Research Lab, Stanford University.}{}
+\refentry{Aristotle. 1925. \textbf{Nicomachean Ethics}. Translated by W. D. Ross. Clarendon Press. http:/\allowbreak{}/\allowbreak{}classics.\allowbreak{}mit.\allowbreak{}edu/\allowbreak{}Aristotle/\allowbreak{}nicomachaen.\allowbreak{}html.}{}
+\refentry{Aristotle. 1930. \textbf{Physics}. Translated by R. P. Hardie and R. K. Gaye. Clarendon Press. http:/\allowbreak{}/\allowbreak{}classics.\allowbreak{}mit.\allowbreak{}edu/\allowbreak{}Aristotle/\allowbreak{}physics.\allowbreak{}html.}{}
+\refentry{Barabási, Albert-László. 2016. “Communities.” Chap. 9 in \textbf{Network Science}. Cambridge University Press. https:/\allowbreak{}/\allowbreak{}networksciencebook.\allowbreak{}com/\allowbreak{}chapter/\allowbreak{}9.}{}
+\refentry{Buneman, Peter, Sanjeev Khanna, and Wang-Chiew Tan. 2001. “Why and Where: A Characterization of Data Provenance.” \textbf{Database Theory --- ICDT 2001}, Lecture notes in computer science, vol. 1973: 316--30. https:/\allowbreak{}/\allowbreak{}doi.\allowbreak{}org/\allowbreak{}10.\allowbreak{}1007/\allowbreak{}3-\allowbreak{}540-\allowbreak{}44503-\allowbreak{}X\_\allowbreak{}20.}{}
+\refentry{Burton, Emanuelle, Judy Goldsmith, Sven Koenig, Benjamin Kuipers, Nicholas Mattei, and Toby Walsh. 2017. “Ethical Considerations in Artificial Intelligence Courses.” \textbf{AI Magazine} 38 (2): 22--34. https:/\allowbreak{}/\allowbreak{}doi.\allowbreak{}org/\allowbreak{}10.\allowbreak{}1609/\allowbreak{}aimag.\allowbreak{}v38i2.\allowbreak{}2731.}{}
+\refentry{Campbell, Donald T. 1979. “Assessing the Impact of Planned Social Change.” \textbf{Evaluation and Program Planning} 2 (1): 67--90. https:/\allowbreak{}/\allowbreak{}doi.\allowbreak{}org/\allowbreak{}10.\allowbreak{}1016/\allowbreak{}0149-\allowbreak{}7189(79)90048-\allowbreak{}X.}{}
+\refentry{Consumer Financial Protection Bureau. 2016. \textbf{Consent Order: Wells Fargo Bank, n.a.} Administrative Proceeding File No. 2016-CFPB-0015. https:/\allowbreak{}/\allowbreak{}files.\allowbreak{}consumerfinance.\allowbreak{}gov/\allowbreak{}f/\allowbreak{}documents/\allowbreak{}092016\_\allowbreak{}cfpb\_\allowbreak{}WFBconsentorder.\allowbreak{}pdf.}{}
+\refentry{Crisp, Roger. 2026. “Well-Being.” In \textbf{The Stanford Encyclopedia of Philosophy}, Spring 2026, edited by Edward N. Zalta and Uri Nodelman. https:/\allowbreak{}/\allowbreak{}plato.\allowbreak{}stanford.\allowbreak{}edu/\allowbreak{}archives/\allowbreak{}spr2026/\allowbreak{}entries/\allowbreak{}well-\allowbreak{}being/\allowbreak{}; Metaphysics Research Lab, Stanford University.}{}
+\refentry{Cross, Charles, and Floris Roelofsen. 2026. “Questions.” In \textbf{The Stanford Encyclopedia of Philosophy}, Summer 2026, edited by Edward N. Zalta and Uri Nodelman. https:/\allowbreak{}/\allowbreak{}plato.\allowbreak{}stanford.\allowbreak{}edu/\allowbreak{}archives/\allowbreak{}sum2026/\allowbreak{}entries/\allowbreak{}questions/\allowbreak{}; Metaphysics Research Lab, Stanford University.}{}
+\refentry{Dranove, David, Daniel Kessler, Mark McClellan, and Mark Satterthwaite. 2003. “Is More Information Better? The Effects of “Report Cards” on Health Care Providers.” \textbf{Journal of Political Economy} 111 (3): 555--88. https:/\allowbreak{}/\allowbreak{}doi.\allowbreak{}org/\allowbreak{}10.\allowbreak{}1086/\allowbreak{}374180.}{}
+\refentry{Easley, David, and Jon Kleinberg. 2010. “Strong and Weak Ties.” Chap. 3 in \textbf{Networks, Crowds, and Markets: Reasoning about a Highly Connected World}. Cambridge University Press. https:/\allowbreak{}/\allowbreak{}doi.\allowbreak{}org/\allowbreak{}10.\allowbreak{}1017/\allowbreak{}CBO9780511761942.}{}
+\refentry{Falcon, Andrea. 2023. “Aristotle on Causality.” In \textbf{The Stanford Encyclopedia of Philosophy}, Spring 2023, edited by Edward N. Zalta and Uri Nodelman. https:/\allowbreak{}/\allowbreak{}plato.\allowbreak{}stanford.\allowbreak{}edu/\allowbreak{}archives/\allowbreak{}spr2023/\allowbreak{}entries/\allowbreak{}aristotle-\allowbreak{}causality/\allowbreak{}; Metaphysics Research Lab, Stanford University.}{}
+\refentry{Goodhart, Charles A. E. 1984. “Problems of Monetary Management: The UK Experience.” In \textbf{Monetary Theory and Practice}. Macmillan Education UK. https:/\allowbreak{}/\allowbreak{}doi.\allowbreak{}org/\allowbreak{}10.\allowbreak{}1007/\allowbreak{}978-\allowbreak{}1-\allowbreak{}349-\allowbreak{}17295-\allowbreak{}5\_\allowbreak{}4.}{}
+\refentry{Hofweber, Thomas. 2026. “Logic and Ontology.” In \textbf{The Stanford Encyclopedia of Philosophy}, Winter 2026, edited by Edward N. Zalta and Uri Nodelman. https:/\allowbreak{}/\allowbreak{}plato.\allowbreak{}stanford.\allowbreak{}edu/\allowbreak{}archives/\allowbreak{}win2026/\allowbreak{}entries/\allowbreak{}logic-\allowbreak{}ontology/\allowbreak{}; Metaphysics Research Lab, Stanford University.}{}
+\refentry{Lau, Sam, Joseph Gonzalez, and Deborah Nolan. 2023. \textbf{Learning Data Science: Data Wrangling, Exploration, Visualization, and Modeling with Python}. O’Reilly Media. https:/\allowbreak{}/\allowbreak{}learningds.\allowbreak{}org/\allowbreak{}ch/\allowbreak{}01/\allowbreak{}lifecycle\_\allowbreak{}intro.\allowbreak{}html.}{}
+\refentry{Lee, Una, and Dann Toliver. 2017. “Building Consentful Tech.” https:/\allowbreak{}/\allowbreak{}www.\allowbreak{}consentfultech.\allowbreak{}io/\allowbreak{}wp-\allowbreak{}content/\allowbreak{}uploads/\allowbreak{}2019/\allowbreak{}10/\allowbreak{}Building-\allowbreak{}Consentful-\allowbreak{}Tech.\allowbreak{}pdf.}{}
+\refentry{Leskovec, Jure, Anand Rajaraman, and Jeffrey David Ullman. 2020. “Mining Social-Network Graphs.” Chap. 10 in \textbf{Mining of Massive Datasets}, 3rd ed. Cambridge University Press. https:/\allowbreak{}/\allowbreak{}doi.\allowbreak{}org/\allowbreak{}10.\allowbreak{}1017/\allowbreak{}9781108684163.}{}
+\refentry{MIT Media Lab. 2014. “Kelly Dobson: Body-Based Wellness Machines and the Essential Self.” January 21. https:/\allowbreak{}/\allowbreak{}www.\allowbreak{}media.\allowbreak{}mit.\allowbreak{}edu/\allowbreak{}events/\allowbreak{}kelly-\allowbreak{}dobson-\allowbreak{}body-\allowbreak{}based-\allowbreak{}wellness-\allowbreak{}machines-\allowbreak{}and-\allowbreak{}essential-\allowbreak{}self/\allowbreak{}.}{}
+\refentry{Rosenblueth, Arturo, Norbert Wiener, and Julian Bigelow. 1943. “Behavior, Purpose and Teleology.” \textbf{Philosophy of Science} 10 (1): 18--24. https:/\allowbreak{}/\allowbreak{}doi.\allowbreak{}org/\allowbreak{}10.\allowbreak{}1086/\allowbreak{}286788.}{}
+\refentry{Rowley, J. E. 2007. “The Wisdom Hierarchy: Representations of the DIKW Hierarchy.” \textbf{Journal of Information Science} 33 (2): 163--80. https:/\allowbreak{}/\allowbreak{}doi.\allowbreak{}org/\allowbreak{}10.\allowbreak{}1177/\allowbreak{}0165551506070706.}{}
+\refentry{Timbers, Tiffany, Trevor Campbell, Melissa Lee, Joel Ostblom, and Lindsey Heagy. 2024. \textbf{Data Science: A First Introduction with Python}. CRC Press. https:/\allowbreak{}/\allowbreak{}python.\allowbreak{}datasciencebook.\allowbreak{}ca/\allowbreak{}classification1.\allowbreak{}html.}{}
+\refentry{VanderPlas, Jake. 2016. “In Depth: Principal Component Analysis.” In \textbf{Python Data Science Handbook}. O’Reilly Media. https:/\allowbreak{}/\allowbreak{}jakevdp.\allowbreak{}github.\allowbreak{}io/\allowbreak{}PythonDataScienceHandbook/\allowbreak{}05.\allowbreak{}09-\allowbreak{}principal-\allowbreak{}component-\allowbreak{}analysis.\allowbreak{}html.}{}
+\refentry{Vanderschraaf, Peter, and Giacomo Sillari. 2023. “Common Knowledge.” In \textbf{The Stanford Encyclopedia of Philosophy}, Winter 2023, edited by Edward N. Zalta and Uri Nodelman. https:/\allowbreak{}/\allowbreak{}plato.\allowbreak{}stanford.\allowbreak{}edu/\allowbreak{}archives/\allowbreak{}win2023/\allowbreak{}entries/\allowbreak{}common-\allowbreak{}knowledge/\allowbreak{}; Metaphysics Research Lab, Stanford University.}{}
+\refentry{Wenar, Leif. 2026. “Rights.” In \textbf{The Stanford Encyclopedia of Philosophy}, Spring 2026, edited by Edward N. Zalta and Uri Nodelman. https:/\allowbreak{}/\allowbreak{}plato.\allowbreak{}stanford.\allowbreak{}edu/\allowbreak{}archives/\allowbreak{}spr2026/\allowbreak{}entries/\allowbreak{}rights/\allowbreak{}; Metaphysics Research Lab, Stanford University.}{}
+\refentry{Wernimont, Jacqueline. 2022. “Pandemic Death Counts Are Numbing. There’s Another Way to Process.” July 21. https:/\allowbreak{}/\allowbreak{}www.\allowbreak{}wired.\allowbreak{}com/\allowbreak{}story/\allowbreak{}covid19-\allowbreak{}data-\allowbreak{}visceralization-\allowbreak{}death-\allowbreak{}statistics/\allowbreak{}.}{}
+\refentry{Wickham, Hadley. 2014. “Tidy Data.” \textbf{Journal of Statistical Software} 59 (10). https:/\allowbreak{}/\allowbreak{}doi.\allowbreak{}org/\allowbreak{}10.\allowbreak{}18637/\allowbreak{}jss.\allowbreak{}v059.\allowbreak{}i10.}{}
+\refentry{Zimmerman, Michael J. 2026. “Intrinsic vs. Extrinsic Value.” In \textbf{The Stanford Encyclopedia of Philosophy}, Spring 2026, edited by Edward N. Zalta and Uri Nodelman. https:/\allowbreak{}/\allowbreak{}plato.\allowbreak{}stanford.\allowbreak{}edu/\allowbreak{}archives/\allowbreak{}spr2026/\allowbreak{}entries/\allowbreak{}value-\allowbreak{}intrinsic-\allowbreak{}extrinsic/\allowbreak{}; Metaphysics Research Lab, Stanford University.}{}
 \end{multicols}
 \clearpage
 \end{document}

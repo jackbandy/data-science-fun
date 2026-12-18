@@ -34,6 +34,9 @@ Campbell's Law
 Causation without pattern
 : Occasions when one-time causes and effects cannot be replicated, e.g. the meteor which caused the dinosaur extinction. Similarly, one can claim that communication issues caused the Space Shuttle *Challenger* disaster: the decision to launch was made despite known issues and concerns about rubber O-ring performance in cold temperatures. However, this specific event only happened one time, and we have no patterns or repetitions with which to perform more extensive causal analysis (although Nathan Fielder might have ideas). See @sec-statistical-worldviews. [Source: @sep-causation-regularity]
 
+[Classifier]{#classifier}
+: "Generally, a classifier assigns an observation without a known class (e.g., a new patient) to a class (e.g., diseased or healthy) on the basis of how similar it is to other observations for which we do know the class (e.g., previous patients with known diseases and symptoms)." Classification means "using one or more variables to predict the value of a categorical variable of interest." See [supervised learning](#supervised-learning) and [training set](#training-set). [Source: @timbers_dsfi_python_2022, ch. 5]
+
 Clique
 : "a set of nodes with edges between any two of them," e.g. five friends who all know one another. [Source: @leskovec_social_network_graphs_2020, sec. 10.3.1]
 
@@ -128,7 +131,7 @@ Efficient cause
 : TK — the source of change or rest, e.g. for a bronze statue, the art of bronze-casting. One of [Aristotle's four causes](#four-causes). [Source: @sep-aristotle-causality]
 
 Ethics
-: Acting well in the world. [Source: @burton_computing_2023]
+: "Ethics as a discipline explores how the world should be understood, and how people ought to act." [Source: @burton_ethical_2017]
 
 [Extrinsic good]{#extrinsic-good}
 : Something good for the sake of something else to which it is related, not for its own sake; derivatively good. An *instrumental good* is the common special case in which the relation is a means to an end. Contrast [intrinsic good](#intrinsic-good). [Source: @sep-intrinsic-extrinsic-value]
@@ -159,10 +162,10 @@ Goodhart's Law
 : The notion that a measure can stop being a helpful measure when it becomes a target. E.g. see @sec-college-rankings: acceptance rates, student-teacher ratios, and reported SAT scores can all be moved directly once they are ranked on (but may or may not improve the actual school quality). See @sec-goodharts-law. [Source: @goodhart1984problems]
 
 Granularity
-: What each record in a dataset represents, e.g. one tap-in, one station-day, or one line-month. @lau_learning_2023 "use the term granularity to describe what each row in the table represents." Two tables need the same granularity before they can be merged. [Source: @lau_learning_2023, sec. 8.6;]
+: What each record in a dataset represents, e.g. one tap-in, one station-day, or one line-month. @lau_learning_2023 "use the term granularity to describe what each row in the table represents." Two tables need the same granularity before they can be merged. [Source: @lau_learning_2023, sec. 8.6]
 
 [Graph]{#graph}
-: A set of nodes (vertices) $V$ and a set of edges $E$, each edge joining two nodes, written $G = (V, E)$.
+: A set of nodes (vertices) $V$ and a set of edges $E$, each edge joining two nodes, written $G = (V, E)$. When a graph models a [network](#network), "The entities are the nodes, and an edge connects two nodes if the nodes are related by the relationship that characterizes the network." [Source: @leskovec_social_network_graphs_2020, sec. 10.1.2]
 
 Ground truth
 : The correct label for each observation, recorded by someone who checked, e.g. the species recorded for each penguin at Palmer Station.
@@ -197,6 +200,9 @@ Knowledge
 Material cause
 : What a thing is made of. E.g. for a bronze statue, the bronze. One of [Aristotle's four causes](#four-causes). [Source: @sep-aristotle-causality]
 
+Modularity
+: A score for a partition of a [network](#network) into communities: "systematic deviations from a random configuration allow us to define a quantity called modularity, that measures the quality of each partition." "The higher is M for a partition, the better is the corresponding community structure," and "the modularity of a partition cannot exceed one." The Louvain algorithm (see [overlapping communities](#overlapping-communities)) finds communities by optimizing modularity. [Source: @barabasi_network_science_2016, sec. 9.4]
+
 Multimodal
 : Describes a distribution with multiple modes (peaks).
 
@@ -212,6 +218,9 @@ Mutual knowledge
 [Neighborhood of radius $d$]{#neighborhood}
 : "The neighborhood of radius $d$ for a node $v$ in a directed or undirected graph is the set of nodes reachable from $v$ along paths of length at most $d$." [Source: @leskovec_social_network_graphs_2020, sec. 10.9]
 
+[Network]{#network}
+: Leskovec et al. give three "essential characteristics" of a social network: "There is a collection of entities that participate in the network"; "There is at least one relationship between entities of the network"; and "There is an assumption of nonrandomness or locality." Social networks "are naturally modeled as graphs"; see [graph](#graph). [Source: @leskovec_social_network_graphs_2020, sec. 10.1.1–10.1.2]
+
 Node
 : One of the entities in a [graph](#graph), also called a vertex.
 
@@ -220,6 +229,9 @@ Null hypothesis ($H_0$)
 
 [Obligation]{#obligation}
 : A moral requirement to perform or refrain from some action. In the Hohfeldian analysis, an obligation (duty) is the correlative of a [right](#right): A has a claim-right that B $\phi$ just when B has an obligation to A to $\phi$. See [positive right](#positive-right) and [negative right](#negative-right). [Source: @sep-rights]
+
+Ontology
+: "As a first approximation, ontology is the study of what there is." Its first task is to "say what there is, what exists, what the stuff of reality is made out of." [Source: @sep-logic-ontology]
 
 [Out-degree]{#out-degree}
 : In a [directed graph](#directed-graph), the number of edges pointing out of a node.
@@ -232,7 +244,7 @@ Overdetermination
 : Describes situations in which two sufficient causes may occur at once, e.g. two people each empty a full bucket of water onto a small campfire.
 
 [Overlapping communities]{#overlapping-communities}
-: Communities that share members. In social networks, "Typically, individuals are members of several communities." Some community detection algorithms (e.g. the Louvain algorithm) still put each node in exactly one community. [Source: @leskovec_social_network_graphs_2020, sec. 10.9)]
+: Communities that share members. In social networks, "Typically, individuals are members of several communities." Many community detection algorithms, including modularity-based ones such as the Louvain algorithm, "force each node into a single community." [Source: @leskovec_social_network_graphs_2020, sec. 10.9; @barabasi_network_science_2016, sec. 9.4–9.5]
 
 $p$-value
 : The probability of seeing evidence at least as extreme as the observed evidence, if the null hypothesis $H_0$ were true. A result is often considered "statistically significant" when its $p$-value falls below the significance level $\alpha$.
@@ -260,6 +272,9 @@ Population
 
 Presupposition
 : A background claim that must be true in order for a question to have a meaningful answer. [Source: @sep-questions]
+
+[Principal component analysis (PCA)]{#pca}
+: "Principal component analysis is a fast and flexible unsupervised method for dimensionality reduction in data." It finds "a list of the principal axes in the data," and "The projection of each data point onto the principal axes are the 'principal components' of the data." See [unsupervised learning](#unsupervised-learning). [Source: @vanderplas_pdsh_2016, sec. 5.9]
 
 Provenance
 : Tracing data through the lifecycle, back to where each value came from. See "Licensing and provenance" in [Chapter 3](03-ethics-in-obtaining-data.md). [Source:  @buneman_why_and_where_2001]
@@ -360,7 +375,7 @@ Tidy data
 : "The transitive closure of a graph is the set of pairs of nodes $(v, u)$ such that $v$ can reach $u$." It "can have a number of facts equal to the square of the number of nodes of a graph." [Source: @leskovec_social_network_graphs_2020, sec. 10.9]
 
 Triadic closure
-: The tendency for two nodes that share a neighbor to gain an edge between them, e.g. two people with a mutual friend becoming friends. [Source: @leskovec_social_network_graphs_2020, sec. 10.1.1]
+: The tendency for two nodes that share a neighbor to gain an edge between them: "If two people in a social network have a friend in common, then there is an increased likelihood that they will become friends themselves at some point in the future." [Source: @easley_kleinberg_networks_2010, sec. 3.1]
 
 Type I error
 : Rejecting $H_0$ when it is true: a false positive, with probability $\alpha$. E.g. calling a fair coin biased, or thinking there is a wolf when there's actually no wolf.
