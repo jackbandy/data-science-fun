@@ -1,6 +1,6 @@
 # CS 418 Workbook Glossary
 
-Print edition of the "Sociotechnical Glossary for Data Science" mini book (docs/ethics-in-data-science/07-glossary.md).
+This is essentially a late-2026 print edition of the "Sociotechnical Glossary for Data Science."
 
 ## Access frame
 "the collection of elements that are accessible to you for measurement and observation." Ideally the access frame and the [target population](#target-population) consist of the same elements. See also [coverage gap](#coverage-gap). [Source: Lau et al. 2023, sec. 2.2]
